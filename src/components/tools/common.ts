@@ -11,7 +11,7 @@ export const ct = (x: number, l: L) => `${formatNumber(x * 100, 1, l)} ${l === '
 export const jaren = (x: number, l: L) => (Number.isFinite(x) ? `${formatNumber(x, x < 10 ? 1 : 0, l)} ${T(l, 'jaar', 'years')}` : T(l, 'nooit', 'never'));
 /** Keuzelijst van leveranciers : het gemiddelde, elke leverancier met een gepubliceerd 2027-tarief, of een eigen bedrag. */
 export const leverancierOpties = (l: L) => [
-  { value: 'gem', label: T(l, `Gemiddelde (${ct(gemiddeldNetto(), l)} netto)`, `Average (${ct(gemiddeldNetto(), l)} net)`) },
+  { value: 'gem', label: T(l, 'Weet ik niet (gemiddelde)', 'Don’t know (average)') },
   ...P.leveranciers.map((x) => ({ value: x.id, label: `${x.naam} (${ct(nettoTerug(x), l)} ${T(l, 'netto', 'net')})` })),
   { value: 'eigen', label: T(l, 'Ander contract', 'Other contract') },
 ];
