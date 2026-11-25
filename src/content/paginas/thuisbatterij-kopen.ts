@@ -39,7 +39,7 @@ ${h.table(['Huishouden', 'Per jaar vanaf 2027', `Hoogste prijs (${h.num(h.P.batt
 <p>Op een thuisbatterij betaalt u 21% btw. Terugvragen kan volgens de ${h.src('btwBatterij', 'Belastingdienst')} alleen als u er als ondernemer stroom mee inkoopt en verkoopt, met een dynamisch contract en een energiebeheersysteem; u wordt dan btw-ondernemer, met aangiften. Een landelijke subsidie is er niet, schrijft ${h.src('mcBatterij', 'Milieu Centraal')}. Sommige gemeenten hebben een lening of tijdelijke regeling: vraag het na, maar reken eerst zonder.</p>
 <h2>Stap 7: plaats en veiligheid</h2>
 <p>Een lithium-batterij hoort op een droge, geventileerde plek, niet in de slaapkamer en niet in de vluchtroute. Laat de installateur een eigen groep aanleggen en meld de batterij bij uw opstalverzekeraar. Kies een batterij die met elk energiecontract werkt, zodat u later vrij kunt overstappen naar een leverancier met betere voorwaarden.</p>
-<h2>Valkuilen bij de aankoop</h2>
+<h2>Thuisbatterij kopen in 2027: de valkuilen</h2>
 <ul>
 <li><strong>Een terugverdientijd zonder huishouden.</strong> Een verkoper die « terugverdiend in vijf jaar » belooft zonder uw verbruik te vragen, rekent met iemand anders zijn huis.</li>
 <li><strong>Capaciteit zonder cycli.</strong> Een lage prijs per kWh capaciteit zegt niets als de garantie maar weinig cycli dekt.</li>
@@ -53,7 +53,7 @@ ${h.table(['Huishouden', 'Per jaar vanaf 2027', `Hoogste prijs (${h.num(h.P.batt
     title: 'Buying a Home Battery in the Netherlands 2027: Seven Steps',
     description: 'Buying a home battery in the Netherlands in 2027: seven steps from annual statement to quote, the highest price that pays back, installer questions, pitfalls.',
     h1: 'Buying a home battery: seven steps before you sign',
-    intro: 'A home battery is a purchase of thousands of euros that often does not pay back. With these steps you know before signing whether yours is different.',
+    intro: 'Buying a home battery is a purchase of thousands of euros that often does not pay back. With these steps you know before signing whether yours is different.',
     resume: (h) => `Buying a home battery does not start in a shop but with your annual statement. It holds the three figures that decide whether the purchase pays back: your use, your exports and your supplier. From 1 January 2027 Dutch net metering ends (Bulletin of Acts 2025, 17) and every kWh you store instead of exporting earns the gap between the all-in price (${h.ct(h.M.allIn('2027'))}) and your supplier's net feed-in tariff. For an average household with ${h.num(h.P.huishouden.panelen)} panels and a 5 kWh battery that is about ${h.eur(basis(h).perJaar)} a year, so a battery may cost at most ${h.eur(h.M.maxPrijs(basis(h).perJaar, h.P.batterij.aanname.levensduur_jaar))} to pay back in ${h.num(h.P.batterij.aanname.levensduur_jaar)} years. The Dutch consumer association Consumentenbond quotes shop prices of ${h.eur(h.P.batterij.prijs_laag)} to ${h.eur(h.P.batterij.prijs_hoog)}. The seven steps below help you set both figures for your own home, compare quotes and avoid the pitfalls of buying.`,
     faqs: (h) => [
       { q: 'When is the best time to buy a home battery: before or after 2027?', a: `The battery only starts earning from 1 January 2027. If you buy in 2026, that year you only lose what leaks away in charging and discharging, ${h.eur(-basis(h).zon2026)} in our example. There is no rush: waiting until you know your 2027 rates costs nothing.` },
@@ -81,7 +81,7 @@ ${h.table(['Household', 'Per year from 2027', `Highest price (${h.num(h.P.batter
 <p>You pay 21% VAT on a home battery. According to the ${h.src('btwBatterij', 'Dutch Tax Administration')} you can only reclaim it if you buy and sell power with it as a business, with a dynamic contract and an energy management system; you then become VAT-registered, with returns to file. There is no national subsidy, writes ${h.src('mcBatterij', 'Milieu Centraal')}. Some municipalities offer a loan or a temporary scheme: ask, but work it out without first.</p>
 <h2>Step 7: location and safety</h2>
 <p>A lithium battery belongs in a dry, ventilated place, not in a bedroom and not on an escape route. Have the installer fit a dedicated circuit and tell your home insurer. Choose a battery that works with any energy contract, so you can later switch freely to a supplier with better terms.</p>
-<h2>Pitfalls when buying</h2>
+<h2>Buying a home battery: the pitfalls</h2>
 <ul>
 <li><strong>A payback time without a household.</strong> A seller promising « pays back in five years » without asking your use is working with someone else's home.</li>
 <li><strong>Capacity without cycles.</strong> A low price per kWh of capacity means nothing if the warranty covers few cycles.</li>

@@ -11,7 +11,7 @@ export default definePage({
     title: 'Dynamisch energiecontract met thuisbatterij: opbrengst 2027',
     description: 'Dynamisch energiecontract met thuisbatterij: wat laden bij lage en ontladen bij hoge uurprijzen vanaf 2027 extra oplevert, naast het opslaan van zonnestroom.',
     h1: 'Dynamisch energiecontract met een thuisbatterij',
-    intro: 'Met een dynamisch contract kan de batterij ook op de winterdagen werken: laden in het goedkope uur, ontladen in het dure. Hier rekent u wat dat toevoegt.',
+    intro: 'Met een dynamisch energiecontract kan de thuisbatterij ook op de winterdagen werken: laden in het goedkope uur, ontladen in het dure. Hier rekent u wat dat toevoegt.',
     resume: (h) => `Een dynamisch energiecontract rekent per uur de groothandelsprijs van de day-aheadmarkt, plus energiebelasting, een opslag van de leverancier en btw. Een thuisbatterij kan dan op twee manieren verdienen. Eén: zonnestroom van de middag opslaan voor de avond, zoals bij elk contract. Twee: op dagen zonder zonne-overschot laden in een goedkoop uur en ontladen in een duur uur. Wij rekenen met het prijsverschil tussen het goedkoopste en het duurste uur van elke dag op de Nederlandse markt, uit de cijfers van Energy-Charts over de afgelopen twaalf maanden: gemiddeld ${h.ct(h.P.dynamisch.aanname.spread_winter)} per kWh in de winter en ${h.ct(h.P.dynamisch.aanname.spread_zomer)} in de zomer. Voor een batterij van 5 kWh voegt dat in ons voorbeeld ongeveer ${h.eur(r(h, true).dyn)} per jaar toe. Belangrijk: wat bij laden en ontladen verloren gaat, kost energiebelasting, want u koopt die stroom met belasting in. Een dynamisch contract maakt de batterij dus wel interessanter, maar zelden snel terugverdiend.`,
     faqs: (h) => [
       { q: 'Hoeveel levert handelen op uurprijzen met een thuisbatterij op?', a: `In ons voorbeeld met 5 kWh ongeveer ${h.eur(r(h, true).dyn)} per jaar extra, bovenop het opslaan van zonnestroom. We nemen één volle cyclus per dag zonder zonne-overschot (${h.num(365 - h.P.batterij.aanname.zonnecycli_per_jaar)} dagen) en het gemiddelde winterverschil tussen het goedkoopste en duurste uur. Dat is een schatting op basis van het afgelopen jaar.` },
@@ -19,7 +19,7 @@ export default definePage({
       { q: 'Kan ik de btw op de batterij terugkrijgen met een dynamisch contract?', a: 'Alleen als u met de batterij als ondernemer stroom inkoopt en verkoopt, volgens de Belastingdienst. Dat vraagt een dynamisch contract én een energiebeheersysteem dat automatisch handelt, en u wordt dan btw-ondernemer met de administratie die daarbij hoort. Voor de meeste huishoudens weegt dat niet op tegen de administratie.' },
       { q: 'Wat als de uurprijzen minder schommelen?', a: 'Dan levert handelen minder op. Meer batterijen in het net drukken de verschillen. Pas de schatting aan in de rekenhulp onder « andere gegevens » om te zien hoe gevoelig de uitkomst is. Ons cijfer is een gemiddelde over de afgelopen twaalf maanden; een rustiger jaar levert minder op, een onrustiger meer.' },
     ],
-    body: (h) => `<h2>Zonnestroom opslaan tegenover handelen</h2>
+    body: (h) => `<h2>Dynamisch energiecontract met thuisbatterij: opslaan tegenover handelen</h2>
 ${h.table(['', 'Vast of variabel', 'Dynamisch'], [
   ['Opbrengst zonnestroom per jaar', h.eur(r(h, false).zon2027), h.eur(r(h, true).zon2027)],
   ['Handelen op uurprijzen', '–', h.eur(r(h, true).dyn)],
@@ -44,7 +44,7 @@ ${h.table(['', 'Vast of variabel', 'Dynamisch'], [
       { q: 'Can I reclaim VAT on the battery with a dynamic contract?', a: 'Only if you buy and sell power with the battery as a business, according to the Dutch Tax Administration. That requires a dynamic contract and an energy management system that trades automatically, and you become a VAT-registered business with the paperwork that comes with it.' },
       { q: 'What if hourly prices swing less?', a: 'Then trading earns less. More batteries on the grid narrow the gaps. Change the estimate in the calculator under « other figures » to see how sensitive the result is. Our figure is an average over the past twelve months; a calmer year earns less, a more volatile one more.' },
     ],
-    body: (h) => `<h2>Storing solar power versus trading</h2>
+    body: (h) => `<h2>Dynamic energy contract with a home battery: storing versus trading</h2>
 ${h.table(['', 'Fixed or variable', 'Dynamic'], [
   ['Solar storage gain per year', h.eur(r(h, false).zon2027), h.eur(r(h, true).zon2027)],
   ['Trading on hourly prices', '–', h.eur(r(h, true).dyn)],

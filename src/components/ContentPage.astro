@@ -53,8 +53,8 @@ const uitgever = nl ? ' (het bedrijf achter deze site), onafhankelijk: geen leve
       </>
     ) : (
       <>
+        {page.mini && <div class="mb-4 mt-4"><MiniSim client:load kind={page.mini} lang={lang} href={homeHref} /></div>}
         <div class="mt-4"><Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-2" /></div>
-        {page.mini && <div class="mb-4 mt-3"><MiniSim client:load kind={page.mini} lang={lang} href={homeHref} /></div>}
         <p class="mb-8 text-sm text-navy-700">{nl ? 'Uitgegeven door' : 'Published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{uitgever} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
       </>
     )}

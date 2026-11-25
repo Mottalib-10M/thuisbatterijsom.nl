@@ -20,7 +20,7 @@ export default definePage({
       { q: 'Kan ik later uitbreiden van 5 naar 10 kWh?', a: 'Bij veel modulaire batterijen wel, door extra modules bij te plaatsen. Vraag het na bij de installateur: niet elke omvormer kan meer modules aan, en een uitbreiding van een ouder type is soms niet meer te krijgen. Reken eerst beide maten door: als de extra kWh bij u weinig toevoegen, verdient ook de uitbreiding zich niet terug.' },
       { q: 'Waarom levert de tweede 5 kWh minder op dan de eerste?', a: 'De eerste kWh worden elke zonnige dag gevuld en elke avond leeg gebruikt. De laatste kWh van een grote batterij worden alleen gebruikt op dagen met veel zon en veel avondverbruik tegelijk. Dat zijn er minder. De tabel hieronder laat zien hoe sterk dat afvlakken bij u is.' },
     ],
-    body: (h) => `<h2>Opbrengst per capaciteit</h2>
+    body: (h) => `<h2>Thuisbatterij 10 kWh tegenover andere maten</h2>
 ${h.table(['Capaciteit', 'Gemiddeld huishouden', 'Met warmtepomp of auto'], CAPS.map((c) => [`${h.num(c)} kWh`, h.eur(g(h, c, h.P.huishouden.verbruik, h.P.huishouden.panelen)), h.eur(g(h, c, 5000, 14))]), `Opbrengst per jaar vanaf 2027. Gemiddeld: ${h.num(h.P.huishouden.verbruik)} kWh en ${h.num(h.P.huishouden.panelen)} panelen; warmtepomp of auto: ${h.num(5000)} kWh en 14 panelen`, ['l', 'r', 'r'])}
 <p>Voor een gemiddeld huishouden voegt alles boven 5 kWh weinig toe. Bij een hoger verbruik loopt de opbrengst door tot 10 kWh en vlakt daarna af. Wie twee offertes van verschillende maat heeft, vergelijkt ze het best op prijs per geleverde kWh: ${h.a('beste-thuisbatterij', 'beste thuisbatterij')}.</p>
 <h2>Uw avondverbruik schatten</h2>
@@ -31,7 +31,7 @@ ${h.table(['Capaciteit', 'Gemiddeld huishouden', 'Met warmtepomp of auto'], CAPS
     title: '10 kWh Home Battery Netherlands 2027: Does It Suit Your Use?',
     description: '10 kWh home battery in the Netherlands from 2027: check whether it suits your use and panels, and see for 3 to 15 kWh what each extra kWh still earns.',
     h1: '10 kWh home battery: too big or just right?',
-    intro: 'Enter your use and panels. The table under the result shows what 3, 5, 7, 10 and 15 kWh earn each year.',
+    intro: 'Is a 10 kWh home battery right for you? Enter your use and panels. The table under the result shows what 3, 5, 7, 10 and 15 kWh earn each year.',
     resume: (h) => `A 10 kWh home battery is twice the common 5 kWh, but it rarely earns twice as much. A battery can only store what you have left over in the day and only deliver what you use in the evening. For an average Dutch household (${h.num(h.P.huishouden.verbruik)} kWh a year) with ${h.num(h.P.huishouden.panelen)} panels, 5 kWh earns ${h.eur(g(h, 5, h.P.huishouden.verbruik, h.P.huishouden.panelen))} a year and 10 kWh ${h.eur(g(h, 10, h.P.huishouden.verbruik, h.P.huishouden.panelen))}: evening use is the limit. For a family with a heat pump or electric car (${h.num(5000)} kWh, 14 panels) the gap is bigger: ${h.eur(g(h, 5, 5000, 14))} against ${h.eur(g(h, 10, 5000, 14))}. Milieu Centraal mentions ${h.num(h.P.batterij.mc_capaciteit)} kWh as a common size. Only choose the capacity once you know your own surplus and evening use: the calculator above sets the sizes side by side for your home, so you see where an extra kWh still adds something.`,
     faqs: (h) => [
       { q: 'How much does a 10 kWh home battery cost?', a: 'Quotes for 10 kWh sit above the Consumentenbond price band for an average battery, but are often lower per kWh of capacity. Enter the price from your quote in the calculator: it works out the payback for exactly that capacity.' },
@@ -39,7 +39,7 @@ ${h.table(['Capaciteit', 'Gemiddeld huishouden', 'Met warmtepomp of auto'], CAPS
       { q: 'Can I expand from 5 to 10 kWh later?', a: 'With many modular batteries, yes, by adding modules. Ask the installer: not every inverter handles more modules, and an expansion for an older model is sometimes no longer available. Run the calculator for both sizes first: if the extra kWh add little in your home, the expansion will not pay back either.' },
       { q: 'Why does the second 5 kWh earn less than the first?', a: 'The first kWh are filled every sunny day and emptied every evening. The last kWh of a large battery are only used on days with lots of sun and lots of evening use at once. There are fewer of those.' },
     ],
-    body: (h) => `<h2>Gain by capacity</h2>
+    body: (h) => `<h2>10 kWh home battery against other sizes</h2>
 ${h.table(['Capacity', 'Average household', 'With heat pump or car'], CAPS.map((c) => [`${h.num(c)} kWh`, h.eur(g(h, c, h.P.huishouden.verbruik, h.P.huishouden.panelen)), h.eur(g(h, c, 5000, 14))]), `Gain per year from 2027. Average: ${h.num(h.P.huishouden.verbruik)} kWh and ${h.num(h.P.huishouden.panelen)} panels; heat pump or car: ${h.num(5000)} kWh and 14 panels`, ['l', 'r', 'r'])}
 <p>For an average household anything above 5 kWh adds little. With higher use the gain keeps rising up to 10 kWh and flattens after that. If you have two quotes of different sizes, compare them on price per kWh delivered: ${h.a('beste-thuisbatterij', 'best home battery')}.</p>
 <h2>Estimating your evening use</h2>

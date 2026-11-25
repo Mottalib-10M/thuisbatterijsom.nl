@@ -18,3 +18,13 @@
 - Restent : npm run check complet sous verrou, git init + commit, testeurs naïfs, DOMAINES.md.
 - 21 h 10 : npm run check passé jusqu'à check-url-propre (layout 0, sources 0 morte, simulateurs 0, hreflang 0). Corrigé : résumés contenaient du HTML brut (h.src dans Clamp → débordement 179 px), options de fournisseur raccourcies, premier champ des guides remonté. Restent à relancer sous verrou : premier-ecran, droits, copie, nombres, contraste, saisie, regles, motcle (verrou Playwright très encombré : 12 attentes).
 - Preview : `npx astro preview --port 6093 --host 127.0.0.1` (lancé).
+
+## Audit réglementaire (§17.4), 2026-11-25
+1. Paramètres confrontés aux sources officielles, URL + date dans params-2026.json : fin du salderen au 2027-01-01 (Stb. 2025, 17, art. V) ; minimum de 50 % du prix kaal jusqu'au 2030-01-01 (art. 2.34 lid 9 Energiewet) ; terugleverkosten par kWh sur la facture (Stcrt. 2026, 28208) ; energiebelasting 2026 0,09161 €/kWh HT (Belastingdienst), 2027 0,088 (sleuteltabel corrigée Belastingplan 2027, statut « wetsvoorstel », affiché comme tel) ; btw 21 % ; kaal CBS 85592NED octobre 2026.
+2. Texte le plus récent retenu : sleuteltabel 2027 **corrigée** (la première version avait d'autres tarifs EB).
+3. Réformes datées : fin du salderen codée avec l'année (2026 contre 2027) ; tarifs nettarieven par heure (ACM, 2029) cités, non calculés.
+4. Bornes sondées par les tests vitest : 0 panneau (pas de stockage solaire), 0 kWh de capacité, surplus > besoin du soir (plafond par tekort/η), capacité ×200 cycles, net négatif ou nul, 2026 = seule perte de rendement.
+5. Pas d'interface officielle de calcul à comparer (aucune pour la batterie domestique).
+6. Pages relues contre le moteur : chaque chiffre est calculé (h.M / h.P), aucune valeur de paramètre en dur ; mois CBS tiré de P.kaal.maand.
+7. Hypothèses non officielles (rendement 90 %, 15 ans, 6 000 cycles, 200 cycles solaires/an, spread Energy-Charts) dites comme telles sur la page méthode et modifiables.
+Réserve : l'EB 2027 changera si l'Eerste Kamer amende le Belastingplan → mettre à jour params et `status`.

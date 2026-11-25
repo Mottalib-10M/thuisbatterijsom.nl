@@ -19,7 +19,7 @@ export default definePage({
       { q: 'Kan ik de batterij later bij mijn bestaande panelen plaatsen?', a: 'Ja. Een batterij met een eigen omvormer (AC-gekoppeld) werkt naast elke bestaande installatie. Een hybride omvormer die panelen en batterij samen regelt, is efficiënter maar vaak alleen zinvol als de oude omvormer toch vervangen moet worden. Vraag de installateur welke van de twee bij uw installatie past voor u prijzen vergelijkt.' },
       { q: 'Moet ik eerst meer panelen nemen of eerst een batterij?', a: 'Reken beide. Een extra paneel kost veel minder per kWh dan opslag, maar na 2027 is de extra teruglevering weinig waard. Als u al veel teruglevert, levert opslaan meer op dan nog een paneel. Uw jaarafrekening laat zien hoeveel u al teruglevert, en dat getal beslist.' },
     ],
-    body: (h) => `<h2>Opbrengst per aantal panelen</h2>
+    body: (h) => `<h2>Batterij bij zonnepanelen: opbrengst per aantal panelen</h2>
 ${h.table(['Panelen', 'Overschot per jaar', 'In de batterij', 'Per jaar vanaf 2027'], [4, 6, 8, 10, 14, 20].map((p) => { const x = met(h, p); return [h.num(p), `${h.num(x.overschot)} kWh`, `${h.num(x.geladen)} kWh`, h.eur(x.perJaar)]; }), `Verbruik ${h.num(h.P.huishouden.verbruik)} kWh, batterij 5 kWh, gemiddelde netto vergoeding`, ['r', 'r', 'r', 'r'])}
 <p>Boven een bepaald aantal panelen groeit de opbrengst niet meer: de batterij is vol of het avondverbruik is gedekt. Een grotere batterij helpt dan alleen als u 's avonds meer verbruikt, zie ${h.a('thuisbatterij-10-kwh', 'thuisbatterij 10 kWh')}.</p>
 <h2>Het overschot uit uw jaarafrekening</h2>
@@ -30,7 +30,7 @@ ${h.table(['Panelen', 'Overschot per jaar', 'In de batterij', 'Per jaar vanaf 20
     title: 'Battery for Solar Panels Netherlands 2027: How Many Panels?',
     description: 'Battery with solar panels in the Netherlands from 2027: what your home battery earns with your number of panels, and why storing is pointless without surplus.',
     h1: 'Battery with solar panels: how many panels do you need?',
-    intro: 'A battery can only store what your panels have left over. Enter your panels and use and see how much fits in the battery each year.',
+    intro: 'A battery for solar panels can only store what your panels have left over. Enter your panels and use and see how much fits in the battery each year.',
     resume: (h) => `A home battery next to solar panels earns money from the surplus: the solar power you do not use at the moment it is generated. Without a surplus there is nothing to store, and with a small one the battery sits half empty most of the year. Milieu Centraal counts roughly ${h.num(h.P.huishouden.opbrengst_per_paneel)} kWh per panel per year, and a household without a battery uses about ${h.pct(h.P.huishouden.zelfverbruik)} of its solar power straight away. With ${h.num(h.P.huishouden.panelen)} panels the surplus is ${h.num(met(h, h.P.huishouden.panelen).overschot)} kWh; with 4 panels it is ${h.num(met(h, 4).overschot)} kWh. A 5 kWh battery earns ${h.eur(met(h, h.P.huishouden.panelen).perJaar)} and ${h.eur(met(h, 4).perJaar)} a year in those two cases once Dutch net metering ends on 1 January 2027. Without panels a battery can only earn on a dynamic contract. The calculator above puts your own situation next to one without panels.`,
     faqs: (h) => [
       { q: 'Does a home battery make sense without solar panels?', a: `Only on a dynamic contract, to charge in cheap hours and discharge in dear ones. On a fixed or variable contract it earns nothing. In our example a 5 kWh battery without panels on a dynamic contract earns ${h.eur(h.M.batterij({ verbruik: h.P.huishouden.verbruik, panelen: 0, capaciteit: 5, prijs: 5000, netto: h.M.gemiddeldNetto(), dynamisch: true }).perJaar)} a year.` },
@@ -38,7 +38,7 @@ ${h.table(['Panelen', 'Overschot per jaar', 'In de batterij', 'Per jaar vanaf 20
       { q: 'Can I add a battery to my existing panels later?', a: 'Yes. A battery with its own inverter (AC-coupled) works next to any existing system. A hybrid inverter that handles panels and battery together is more efficient, but often only worth it if the old inverter needs replacing anyway. Ask the installer which of the two suits your system before you compare prices.' },
       { q: 'More panels first, or a battery first?', a: 'Work out both. An extra panel costs far less per kWh than storage, but after 2027 the extra export is worth little. If you already export a lot, storing earns more than another panel. Your annual statement shows how much you already export, which is the figure that decides it.' },
     ],
-    body: (h) => `<h2>Gain by number of panels</h2>
+    body: (h) => `<h2>Battery for solar panels: gain by number of panels</h2>
 ${h.table(['Panels', 'Surplus per year', 'Into the battery', 'Per year from 2027'], [4, 6, 8, 10, 14, 20].map((p) => { const x = met(h, p); return [h.num(p), `${h.num(x.overschot)} kWh`, `${h.num(x.geladen)} kWh`, h.eur(x.perJaar)]; }), `Use ${h.num(h.P.huishouden.verbruik)} kWh, 5 kWh battery, average net feed-in tariff`, ['r', 'r', 'r', 'r'])}
 <p>Above a certain number of panels the gain stops growing: the battery is full or evening use is covered. A bigger battery then only helps if you use more in the evening, see ${h.a('thuisbatterij-10-kwh', '10 kWh home battery')}.</p>
 <h2>Your surplus from the annual statement</h2>
