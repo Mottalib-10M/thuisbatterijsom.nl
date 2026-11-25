@@ -53,21 +53,21 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
     [T(l, 'Minder geld voor teruggeleverde stroom (2027)', 'Less money for exported power (2027)'), ecart(-r.geladen * netto, l)],
     ...(contract === 'dyn' ? [[T(l, 'Laden en ontladen op uurprijzen', 'Charging and discharging on hourly prices'), eur(r.dyn, l)] as [string, string]] : []),
     [T(l, 'Opbrengst per jaar vanaf 2027', 'Gain per year from 2027'), eur(r.perJaar, l), true],
-    [T(l, 'Als u de batterij in 2026 al had (nog salderen): verlies bij laden', 'If you had the battery in 2026 (still netting): charging loss'), ecart(r.zon2026, l)],
+    [T(l, 'Ter vergelijking, telt niet mee: dezelfde batterij in 2026, met salderen', 'For comparison, not counted: the same battery in 2026, with netting'), ecart(r.zon2026, l)],
     [T(l, `Saldo na ${duur} jaar`, `Balance after ${duur} years`), ecart(r.saldoLevensduur, l), true],
   ];
   const form = (
     <>
       <MentionExemple lang={l} touched={touched} modifiables={6} suppose={T(l, `Voorbeeld: gemiddeld huishouden (${kwh(P.huishouden.verbruik, l)} per jaar), ${panelen} zonnepanelen, batterij van ${capaciteit} kWh`, `Example: average household (${kwh(P.huishouden.verbruik, l)} a year), ${panelen} solar panels, ${capaciteit} kWh battery`)} />
       <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
-        <NumberField id={`${id}-v`} lang={l} label={T(l, 'Uw stroomverbruik per jaar', 'Your electricity use per year')} unit="kWh" value={verbruik} max={50000} onChange={(x) => { setVerbruik(x); t('v'); }} help={T(l, `Op de jaarafrekening: levering normaal plus dal. Geen afrekening? Gemiddeld ${kwh(P.huishouden.verbruik, l)}`, `On your annual bill: normal plus off-peak supply. No bill yet? Average ${kwh(P.huishouden.verbruik, l)}`)} />
+        <NumberField id={`${id}-v`} lang={l} label={T(l, 'Uw stroomverbruik per jaar', 'Your electricity use per year')} unit="kWh" value={verbruik} max={50000} onChange={(x) => { setVerbruik(x); t('v'); }} help={T(l, `Op uw jaarafrekening bij « levering » (normaal en dal samen). Weet u het niet? Laat ${kwh(P.huishouden.verbruik, l)} staan, het gemiddelde`, `On your annual bill under « supply » (normal and off-peak together). Not sure? Keep ${kwh(P.huishouden.verbruik, l)}, the average`)} />
         <NumberField id={`${id}-p`} lang={l} label={T(l, 'Aantal zonnepanelen', 'Number of solar panels')} value={pan} max={100} onChange={(x) => { setPan(x); t('p'); }} help={T(l, `Elk paneel ≈ ${kwh(P.huishouden.opbrengst_per_paneel, l)} per jaar; 0 = geen panelen`, `Each panel ≈ ${kwh(P.huishouden.opbrengst_per_paneel, l)} a year; 0 = no panels`)} />
         <NumberField id={`${id}-cap`} lang={l} label={T(l, 'Grootte van de batterij', 'Battery size')} unit="kWh" value={cap} max={100} decimals={1} onChange={(x) => { setCap(x); t('cap'); }} help={T(l, 'Bruikbare capaciteit, staat op de offerte. Geen offerte? Laat 5 kWh staan, een gangbare maat', 'Usable capacity, in your quote. No quote? Keep 5 kWh, a common size')} />
         <NumberField id={`${id}-k`} lang={l} label={T(l, 'Prijs inclusief installatie en btw', 'Price including installation and VAT')} unit="€" value={kost} max={100000} onChange={(x) => { setKost(x); t('k'); }} help={T(l, 'Geen offerte? Laat het voorbeeld staan', 'No quote? Keep the example')} />
       </div>
       <SelectField id={`${id}-lev`} label={T(l, 'Uw energieleverancier in 2027', 'Your energy supplier in 2027')} value={lev} options={leverancierOpties(l)} onChange={(x) => { setLev(x); t('lev'); }} help={T(l, 'Kies uw leverancier: wat u netto krijgt voor teruggeleverde stroom verschilt sterk. Niet zeker of niet in de lijst? Laat « Weet ik niet » staan.', 'Choose your supplier: what you get net for exported power differs a lot. Not sure or not listed? Keep « Don’t know ».')} />
       {lev === 'eigen' && <NumberField id={`${id}-e`} lang={l} label={T(l, 'Netto per teruggeleverde kWh', 'Net per kWh fed back')} unit="ct" decimals={1} value={eigen} max={100} onChange={(x) => { setEigen(x); t('e'); }} help={T(l, 'Vergoeding min terugleverkosten, in cent; negatief kan niet in dit veld, vul dan 0 in', 'Tariff minus feed-in costs, in cents; enter 0 if negative')} />}
-      <Toggle id={`${id}-c`} label={T(l, 'Betaalt u per uur een andere prijs?', 'Do you pay a different price each hour?')} value={contract} onChange={(x) => { setContract(x); t('c'); }} options={[{ value: 'vast', label: T(l, 'Nee', 'No') }, { value: 'dyn', label: T(l, 'Ja', 'Yes') }]} />
+      <Toggle id={`${id}-c`} label={T(l, 'Dynamisch contract (prijs wisselt elk uur)? Niet zeker: Nee', 'Dynamic contract (price changes hourly)? Not sure: No')} value={contract} onChange={(x) => { setContract(x); t('c'); }} options={[{ value: 'vast', label: T(l, 'Nee', 'No') }, { value: 'dyn', label: T(l, 'Ja', 'Yes') }]} />
       <details className="rounded-lg border border-navy-200 px-3 py-2">
         <summary className="cursor-pointer text-sm font-medium text-navy-900">{T(l, 'Andere gegevens aanpassen (facultatief, voorbeeldwaarden staan al ingevuld)', 'Change the other figures (optional, example values already filled in)')}</summary>
         <div className="mt-3 grid gap-x-4 gap-y-5 sm:grid-cols-2">
@@ -80,7 +80,7 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
   );
   const result = (
     <>
-      <Head label={T(l, 'Terugverdientijd zonder salderen', 'Payback time without net metering')} value={jaren(r.terugverdientijd, l)} sub={T(l, `Opbrengst ${eur(r.perJaar, l)} per jaar vanaf 2027`, `Gain ${eur(r.perJaar, l)} a year from 2027`)} />
+      <Head label={T(l, 'Terugverdientijd zonder salderen', 'Payback time without net metering')} value={jaren(r.terugverdientijd, l)} sub={T(l, `Opbrengst ${eur(r.perJaar, l)} per jaar vanaf 2027. Een batterij gaat ± ${duur} jaar mee`, `Gain ${eur(r.perJaar, l)} a year from 2027. A battery lasts about ${duur} years`)} />
       <p className={`mt-2 text-sm font-semibold ${r.terugverdiend ? 'text-green-800' : 'text-rood'}`} data-verdict>{verdict}</p>
       <Rows rows={rows} />
       <Note>{T(l, `All-in stroomprijs 2027: ${ct(r.pIn27, l)} per kWh (kale prijs plus energiebelasting 2027 uit het Belastingplan, met btw). Teruglevering: ${ct(netto, l)} netto per kWh.`, `All-in power price 2027: ${ct(r.pIn27, l)} per kWh (bare price plus 2027 energy tax from the Tax Plan, with VAT). Feed-in: ${ct(netto, l)} net per kWh.`)} {methodHref && <a href={methodHref} className="underline">{T(l, 'Zo rekenen we', 'How we calculate')}</a>}</Note>
