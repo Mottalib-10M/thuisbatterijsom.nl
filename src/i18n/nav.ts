@@ -14,6 +14,6 @@ export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id
 const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id, lang) });
 const inGroup = (g: Group, lang: Locale) => PAGES.filter((p) => p.group === g).sort((a, b) => a.order - b.order).map((p) => link(p.id, lang));
 export const navCategories = (lang: Locale): NavCategory[] => GROUPS.map((g) => ({ label: GROUP_LABEL[lang][g], links: inGroup(g, lang) })).filter((c) => c.links.length);
-export const navDirect = (_lang: Locale): NavLink[] => [];
+export const navDirect = (lang: Locale): NavLink[] => [link('home', lang)];
 export const footerColumns = (lang: Locale): NavCategory[] => [...navCategories(lang), { label: lang === 'nl' ? 'De site' : 'Site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) }];
 export const popularLinks = (_lang: Locale): NavLink[] => [];
