@@ -16,3 +16,5 @@
 - Favicon/logo plein cadre dessinés (batterie blanche, charge orange, coin rouge sur bleu NL), gen-icons + og faits.
 - check-seo/unique/trame/liens à 0 ; check-layout (Playwright) en cours de correction : bascule « Vast/variabel », aide CBS raccourcie, débordement mobile sur thuisbatterij-kosten à trouver, hauteurs 51/61 px à 320 px.
 - Restent : npm run check complet sous verrou, git init + commit, testeurs naïfs, DOMAINES.md.
+- 21 h 10 : npm run check passé jusqu'à check-url-propre (layout 0, sources 0 morte, simulateurs 0, hreflang 0). Corrigé : résumés contenaient du HTML brut (h.src dans Clamp → débordement 179 px), options de fournisseur raccourcies, premier champ des guides remonté. Restent à relancer sous verrou : premier-ecran, droits, copie, nombres, contraste, saisie, regles, motcle (verrou Playwright très encombré : 12 attentes).
+- Preview : `npx astro preview --port 6093 --host 127.0.0.1` (lancé).
