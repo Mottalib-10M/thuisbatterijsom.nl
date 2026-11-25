@@ -11,7 +11,7 @@
 ## État au 2026-11-25 ~23 h
 - Étapes 1 à 5 et 8 faites. `npm run check` exit 0 (commit 3f3691b) : seo, unique, trame, liens, layout, sources (39, 0 morte, 1 bloquée aux robots : Coolblue, à vérifier à la main), simulateurs, hreflang, contraste, nombres, saisie, premier-écran, motcle tous à 0 ; vitest 63/63.
 - 26 pages indexables (13 nl + 13 en), 45 HTML au total (noindex, embeds, 404).
-- Testeurs : tour 1 (1ae24a6) 7/7/8 · 7/7/8 · 6/6/8 ; tour 2 (fd155a2) 7/7/8 · 8/8/7 · 7/6/8 ; corrections dans `reports/archives/test-naif-tour*/synthese.md`. Tour 3 lancé sur 3f3691b (captures tb/capt3).
+- Testeurs : tour 1 (1ae24a6) 7/7/8 · 7/7/8 · 6/6/8 ; tour 2 (fd155a2) 7/7/8 · 8/8/7 · 7/6/8 ; corrections dans `reports/archives/test-naif-tour*/synthese.md`. Tour 3 (3f3691b) 7/6/8 · 7/7/8 · 7/7/9 ; tour 4 (8e40730) 6/6/8 · 7/7/8 · 7/7/9 ; tour 5 (7c3fb43) 7/6/8 · 7/8/8 · 6/6/9. Tour 6 lancé sur le commit des corrections du tour 5 (captures tb/capt6).
 - Étape 6 : volumes page par page non mesurés (Keyword Planner non utilisé : Chrome partagé) ; requêtes cibles dans le CSV de l'étape 1.
 - Défaut trame trouvé : lien direct du menu (BaseLayout) en text-navy-600 sur bandeau bleu → contraste 1.2:1 dès que navDirect n'est pas vide.
 
