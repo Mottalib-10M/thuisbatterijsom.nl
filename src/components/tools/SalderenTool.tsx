@@ -27,7 +27,7 @@ export default function SalderenTool({ lang: l, id, methodHref }: Props) {
         <NumberField id={`${id}-v`} lang={l} label={T(l, 'Uw stroomverbruik per jaar', 'Your electricity use per year')} unit="kWh" value={verbruik} max={50000} onChange={(x) => { setVerbruik(x); setTouched((t) => ({ ...t, v: true })); }} help={T(l, 'Alles wat u verbruikt, ook de eigen zonnestroom', 'Everything you use, own solar power included')} />
         <NumberField id={`${id}-p`} lang={l} label={T(l, 'Aantal zonnepanelen', 'Number of solar panels')} value={pan} max={100} onChange={(x) => { setPan(x); setTouched((t) => ({ ...t, p: true })); }} help={T(l, `Elk paneel ≈ ${kwh(P.huishouden.opbrengst_per_paneel, l)} per jaar`, `Each panel ≈ ${kwh(P.huishouden.opbrengst_per_paneel, l)} a year`)} />
       </div>
-      <SelectField id={`${id}-lev`} label={T(l, 'Uw energieleverancier in 2027', 'Your energy supplier in 2027')} value={lev} options={leverancierOpties(l)} onChange={(x) => { setLev(x); setTouched((t) => ({ ...t, lev: true })); }} />
+      <SelectField id={`${id}-lev`} label={T(l, 'Uw energieleverancier', 'Your energy supplier')} value={lev} options={leverancierOpties(l)} onChange={(x) => { setLev(x); setTouched((t) => ({ ...t, lev: true })); }} />
       {lev === 'eigen' && <NumberField id={`${id}-e`} lang={l} label={T(l, 'Netto per teruggeleverde kWh', 'Net per kWh fed back')} unit="ct" decimals={1} value={eigen} max={100} onChange={setEigen} />}
     </>
   );

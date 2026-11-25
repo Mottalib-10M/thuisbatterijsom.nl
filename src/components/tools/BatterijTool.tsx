@@ -50,7 +50,7 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
   const rows: Array<[string, string] | [string, string, boolean]> = [
     [T(l, 'Zonnestroom die de batterij per jaar opslaat', 'Solar power the battery stores per year'), kwh(r.geladen, l)],
     [T(l, 'Minder stroom inkopen (2027)', 'Less power bought (2027)'), eur(r.geleverd * r.pIn27, l)],
-    [T(l, 'Min: wat u voor die stroom niet krijgt (2027)', 'Minus: lost export pay (2027)'), eur(r.geladen * netto, l)],
+    [T(l, 'Min: wat de leverancier u anders voor die stroom betaalde', 'Minus: lost export pay (2027)'), eur(r.geladen * netto, l)],
     ...(contract === 'dyn' ? [[T(l, 'Laden en ontladen op uurprijzen', 'Charging and discharging on hourly prices'), eur(r.dyn, l)] as [string, string]] : []),
     [T(l, 'Opbrengst per jaar vanaf 2027', 'Gain per year from 2027'), eur(r.perJaar, l), true],
     [T(l, `Saldo na ${duur} jaar`, `Balance after ${duur} years`), ecart(r.saldoLevensduur, l), true],
@@ -64,7 +64,7 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
         <NumberField id={`${id}-cap`} lang={l} label={T(l, 'Grootte van de batterij', 'Battery size')} unit="kWh" value={cap} max={100} decimals={1} onChange={(x) => { setCap(x); t('cap'); }} help={T(l, 'Hoeveel stroom de batterij kan opslaan, staat op de offerte. Geen offerte? Laat 5 kWh staan, een gangbare maat', 'Storage size, in your quote. No quote? Keep 5 kWh, a common size')} />
         <NumberField id={`${id}-k`} lang={l} label={T(l, 'Prijs inclusief installatie en btw', 'Price including installation and VAT')} unit="€" value={kost} max={100000} onChange={(x) => { setKost(x); t('k'); }} help={T(l, 'Geen offerte? Laat het voorbeeld staan', 'No quote? Keep the example')} />
       </div>
-      <SelectField id={`${id}-lev`} label={T(l, 'Uw energieleverancier in 2027', 'Your energy supplier in 2027')} value={lev} options={leverancierOpties(l)} onChange={(x) => { setLev(x); t('lev'); }} help={T(l, 'Kies uw leverancier: wat u netto krijgt voor teruggeleverde stroom verschilt sterk. Niet zeker of niet in de lijst? Laat « Weet ik niet » staan.', 'Choose your supplier: what you get net for exported power differs a lot. Not sure or not listed? Keep « Don’t know ».')} />
+      <SelectField id={`${id}-lev`} label={T(l, 'Uw energieleverancier', 'Your energy supplier')} value={lev} options={leverancierOpties(l)} onChange={(x) => { setLev(x); t('lev'); }} help={T(l, 'Kies uw leverancier: wat u netto krijgt voor teruggeleverde stroom verschilt sterk. Niet zeker of niet in de lijst? Laat « Weet ik niet » staan.', 'Choose your supplier: what you get net for exported power differs a lot. Not sure or not listed? Keep « Don’t know ».')} />
       {lev === 'eigen' && <NumberField id={`${id}-e`} lang={l} label={T(l, 'Netto per teruggeleverde kWh', 'Net per kWh fed back')} unit="ct" decimals={1} value={eigen} max={100} onChange={(x) => { setEigen(x); t('e'); }} help={T(l, 'Vergoeding min terugleverkosten, in cent; negatief kan niet in dit veld, vul dan 0 in', 'Tariff minus feed-in costs, in cents; enter 0 if negative')} />}
       <Toggle id={`${id}-c`} label={T(l, 'Dynamisch contract (prijs wisselt elk uur)? Niet zeker: Nee', 'Dynamic contract (price changes hourly)? Not sure: No')} value={contract} onChange={(x) => { setContract(x); t('c'); }} options={[{ value: 'vast', label: T(l, 'Nee', 'No') }, { value: 'dyn', label: T(l, 'Ja', 'Yes') }]} />
       <details className="rounded-lg border border-navy-200 px-3 py-2">
@@ -79,10 +79,10 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
   );
   const result = (
     <>
-      <Head label={r.terugverdiend ? T(l, 'Ja, terugverdiend na', 'Yes, pays back after') : T(l, 'Nee, niet op tijd terugverdiend: pas na', 'No, does not pay back in time: only after')} value={jaren(r.terugverdientijd, l)} sub={T(l, `Een batterij gaat ± ${duur} jaar mee. Opbrengst ${eur(r.perJaar, l)} per jaar vanaf 2027`, `A battery lasts about ${duur} years. Gain ${eur(r.perJaar, l)} a year from 2027`)} />
+      <Head label={r.terugverdiend ? T(l, 'Ja, terugverdiend na', 'Yes, pays back after') : T(l, `Nee: een batterij gaat ± ${duur} jaar mee, deze verdient zich pas terug na`, `No: a battery lasts about ${duur} years, this one pays back only after`)} value={jaren(r.terugverdientijd, l)} sub={T(l, `Opbrengst ${eur(r.perJaar, l)} per jaar vanaf 2027`, `Gain ${eur(r.perJaar, l)} a year from 2027`)} />
       <p className={`mt-2 text-sm font-semibold ${r.terugverdiend ? 'text-green-800' : 'text-rood'}`} data-verdict>{verdict}</p>
       <Rows rows={rows} />
-      <Note>{T(l, `All-in stroomprijs 2027: ${ct(r.pIn27, l)} per kWh (kale prijs plus energiebelasting 2027 uit het Belastingplan, met btw). Teruglevering: ${ct(netto, l)} netto per kWh.`, `All-in power price 2027: ${ct(r.pIn27, l)} per kWh (bare price plus 2027 energy tax from the Tax Plan, with VAT). Feed-in: ${ct(netto, l)} net per kWh.`)} {methodHref && <a href={methodHref} className="underline">{T(l, 'Zo rekenen we', 'How we calculate')}</a>}</Note>
+      <Note>{T(l, `Stroom kost in 2027 ${ct(r.pIn27, l)} per kWh (alles inbegrepen); teruglevering levert ${ct(netto, l)} op.`, `Worked out with ${ct(r.pIn27, l)} per kWh you pay for power in 2027 (all included) and ${ct(netto, l)} per kWh you keep for exports.`)} {methodHref && <a href={methodHref} className="underline">{T(l, 'Zo rekenen we', 'How we calculate')}</a>}</Note>
     </>
   );
   let after = null;
