@@ -8,12 +8,14 @@
 - Domaines LIBRE (passé vierge) au 2026-11-25 : thuisbatterijsom.nl (préférée), rekenthuisbatterij.nl, thuisbatterijuitrekenen.nl, batterijnasalderen.nl, thuisbatterijloontzich.nl.
 - Recherche des paramètres officiels : `reports/recherche-nl-batterij.json` (EB 2026 voté, EB 2027 en projet 8,80 ct HT, Stb. 2025, 17, Stcrt. 2026, 28208, 4 fournisseurs avec tarif 2027 publié).
 
-## État au 2026-11-25 ~23 h
-- Étapes 1 à 5 et 8 faites. `npm run check` exit 0 (commit 3f3691b) : seo, unique, trame, liens, layout, sources (39, 0 morte, 1 bloquée aux robots : Coolblue, à vérifier à la main), simulateurs, hreflang, contraste, nombres, saisie, premier-écran, motcle tous à 0 ; vitest 63/63.
-- 26 pages indexables (13 nl + 13 en), 45 HTML au total (noindex, embeds, 404).
-- Testeurs : tour 1 (1ae24a6) 7/7/8 · 7/7/8 · 6/6/8 ; tour 2 (fd155a2) 7/7/8 · 8/8/7 · 7/6/8 ; corrections dans `reports/archives/test-naif-tour*/synthese.md`. Tour 3 (3f3691b) 7/6/8 · 7/7/8 · 7/7/9 ; tour 4 (8e40730) 6/6/8 · 7/7/8 · 7/7/9 ; tour 5 (7c3fb43) 7/6/8 · 7/8/8 · 6/6/9. Tour 6 lancé sur le commit des corrections du tour 5 (captures tb/capt6).
-- Étape 6 : volumes page par page non mesurés (Keyword Planner non utilisé : Chrome partagé) ; requêtes cibles dans le CSV de l'étape 1.
-- Défaut trame trouvé : lien direct du menu (BaseLayout) en text-navy-600 sur bandeau bleu → contraste 1.2:1 dès que navDirect n'est pas vide.
+## État final au 2026-11-25 (fin de nuit)
+- **Non validé** : 6 tours de testeurs naïfs, dernier tour (cbd3f57) 7/6/8 · 7/8/8 · 7/6/9 → check-test-naif : Facilité 6 chez 2 testeurs, moyenne Facilité 6,7. Détail : `reports/test-naif-2026-11-25/synthese.md` et `reports/archives/`.
+- Ce qui bloque la Facilité : la structure (accueil pilier long avec sources et tableaux fiscaux, menu de 10 pages aux noms proches, même calculateur sur la page kosten). Ce sont des règles de la trame (pilier sourcé, une page par requête, simulateur partout) : arbitrage de l'éditeur nécessaire.
+- Pistes restantes : retirer la ligne « Min: … » du détail ; ligne « Haast is niet nodig: vóór 2027 levert een batterij bijna niets op » sous le verdict ; « Voorbeeld » dans l'encadré du verdict ; phrase « Staat uw leverancier er niet bij? Die heeft zijn tarief 2027 nog niet gepubliceerd » ; page terugleververgoeding en nombre de panneaux.
+- `npm run check` exit 0 sur cbd3f57 (seo, unique, trame, liens, layout, sources 39 / 0 morte / 1 bloquée aux robots : Coolblue, simulateurs, hreflang, contraste, nombres, saisie, premier-écran, motcle, regles à 0 ; vitest 63/63).
+- 26 pages indexables (13 nl + 13 en), 45 HTML au total.
+- Étape 6 : volumes page par page non mesurés (Keyword Planner non utilisé).
+- Défauts trame trouvés : NumberField/MiniSim en LOCALE_TAG unique (EN affiche « 2.430 » et lit mal « 3,500 ») ; navy-500/600 du modèle ; pas de routes/nav/pages dans le modèle ; formatEcart nl-NL « € +120 » ; Clamp échappe le HTML sans prévenir (débordement) ; lien direct du menu (BaseLayout) text-navy-600 sur bandeau bleu = contraste 1,2:1 ; check-layout et npm run check lancent Playwright sans verrou ; verrou Playwright très encombré ; scratchpad partagé entre agents.
 
 ## Audit réglementaire (§17.4), 2026-11-25
 1. Paramètres confrontés aux sources officielles, URL + date dans params-2026.json : fin du salderen au 2027-01-01 (Stb. 2025, 17, art. V) ; minimum de 50 % du prix kaal jusqu'au 2030-01-01 (art. 2.34 lid 9 Energiewet) ; terugleverkosten par kWh sur la facture (Stcrt. 2026, 28208) ; energiebelasting 2026 0,09161 €/kWh HT (Belastingdienst), 2027 0,088 (sleuteltabel corrigée Belastingplan 2027, statut « wetsvoorstel », affiché comme tel) ; btw 21 % ; kaal CBS 85592NED octobre 2026.
