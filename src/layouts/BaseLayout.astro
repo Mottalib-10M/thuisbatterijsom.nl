@@ -128,7 +128,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
               </div>
             </div>
           ))}
-          {direct.map((l) => <a href={l.href} class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-navy-600 hover:bg-navy-50 hover:text-navy-900">{l.label}</a>)}
+          {direct.map((l) => <a href={l.href} class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-accent-700">{l.label}</a>)}
           {otherLocales.map((l) => <a href={alts ? alts[l] : route('home', l)} hreflang={l} class="whitespace-nowrap ml-2 rounded-lg border border-white/70 px-2.5 py-1.5 text-xs font-semibold uppercase text-white hover:bg-accent-700">{l}</a>)}
         </div>
         <div class="flex items-center gap-2 lg:hidden">
