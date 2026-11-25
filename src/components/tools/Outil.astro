@@ -1,0 +1,15 @@
+---
+/** Wissel naar de hoofdrekenhulp van een pagina (src/content : `tool` en `outil`). */
+import BatterijTool from './BatterijTool';
+import LeverancierTool from './LeverancierTool';
+import SalderenTool from './SalderenTool';
+import VergelijkTool from './VergelijkTool';
+import type { Tool } from '../../lib/guide-types';
+interface Props { tool: Tool; lang: 'nl' | 'en'; id: string; opts?: Record<string, unknown>; methodHref?: string }
+const { tool, lang, id, opts = {}, methodHref } = Astro.props;
+const o = opts as any;
+---
+{tool === 'batterij' && <BatterijTool client:load lang={lang} id={id} methodHref={methodHref} {...o} />}
+{tool === 'leverancier' && <LeverancierTool client:load lang={lang} id={id} methodHref={methodHref} {...o} />}
+{tool === 'salderen' && <SalderenTool client:load lang={lang} id={id} methodHref={methodHref} />}
+{tool === 'vergelijk' && <VergelijkTool client:load lang={lang} id={id} methodHref={methodHref} />}

@@ -1,0 +1,69 @@
+---
+/** Methode en bronnen (vertrouwenspagina, RECETTE §8.2) : model, bedragen 2026/2027, aannames, tests, grenzen. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { helpers } from '../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const nl = lang === 'nl';
+const h = helpers(lang);
+const title = nl ? 'Thuisbatterij na salderen: onze methode en bronnen 2027' : 'Home battery after net metering: our method, NL 2027';
+const description = nl ? 'Onze methode: zonnebalans per jaar, rendement, cycli, all-in prijs 2026 en 2027, netto terugleververgoeding per leverancier, dynamisch contract en aannames.' : 'Our method: yearly solar balance, efficiency, cycles, all-in price 2026 and 2027, net feed-in tariff per supplier, dynamic contract, assumptions and tests.';
+const h1 = nl ? 'Methode en bronnen' : 'Method and sources';
+const path = route('method', lang);
+const r = M.batterij({ verbruik: P.huishouden.verbruik, panelen: P.huishouden.panelen, capaciteit: 5, prijs: 5000, netto: M.gemiddeldNetto() });
+const sources = Object.values(P.sources);
+const A = P.batterij.aanname;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: nl ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {nl ? (
+  <div class="prose prose-slate max-w-none">
+    <p>Alle bedragen staan in één bestand, <code>src/data/params-2026.json</code>, gecontroleerd op {h.date(P.retrieved_at)}. Geen pagina typt een getal met de hand: elke tabel en elke zin rekent met dezelfde motor als de rekenhulp.</p>
+    <h2>1. Zonnebalans per jaar</h2>
+    <p>Opbrengst = aantal panelen × {h.num(P.huishouden.opbrengst_per_paneel)} kWh (Milieu Centraal). Direct verbruik = {h.pct(P.huishouden.zelfverbruik)} van de opbrengst, nooit meer dan het verbruik. Overschot = opbrengst min direct verbruik. Tekort = verbruik min direct verbruik: wat u nog uit het net haalt. Voorbeeld: {h.num(P.huishouden.panelen)} panelen geven {h.num(r.productie)} kWh, overschot {h.num(r.overschot)} kWh, tekort {h.num(r.tekort)} kWh.</p>
+    <h2>2. Wat de batterij verschuift</h2>
+    <p>Geladen per jaar = het kleinste van: het overschot; het tekort gedeeld door het rendement; de capaciteit × {h.num(A.zonnecycli_per_jaar)} volle cycli. Geleverd = geladen × rendement ({h.pct(A.rendement)}). Voorbeeld met 5 kWh: {h.num(r.geladen)} kWh geladen, {h.num(r.geleverd)} kWh geleverd.</p>
+    <h2>3. Waarde in 2027 en in 2026</h2>
+    <p>All-in prijs = (kale prijs + energiebelasting) × (1 + btw). Kaal: CBS-gemiddelde {h.ct(P.kaal.gemiddeld_excl)} ({h.maand(P.kaal.maand)}). Energiebelasting {h.ct(P.eb['2026'].tarief_excl)} in 2026 (Belastingdienst) en {h.ct(P.eb['2027'].tarief_excl)} in 2027 (Belastingplan 2027, gecorrigeerde sleuteltabel, nog niet door de Eerste Kamer). All-in: {h.ct(M.allIn('2026'))} en {h.ct(M.allIn('2027'))}.</p>
+    <p>2027: opbrengst = geleverd × all-in prijs − geladen × netto terugleververgoeding. Netto = vergoeding min terugleverkosten van de gekozen leverancier, of het gemiddelde ({h.ct(M.gemiddeldNetto())}) van de leveranciers met een gepubliceerd 2027-tarief. 2026: met salderen is een teruggeleverde kWh even veel waard als een gekochte, dus de batterij kost alleen het verlies: (geleverd − geladen) × all-in prijs 2026. De vermindering energiebelasting is een vast bedrag per aansluiting en verandert niet door een batterij.</p>
+    <h2>4. Dynamisch contract</h2>
+    <p>Op dagen zonder zonne-overschot (365 − {h.num(A.zonnecycli_per_jaar)}) één volle cyclus: winst per kWh = (rendement × (duur uur + energiebelasting) − (goedkoop uur + energiebelasting)) × (1 + btw), maal de capaciteit. Zo betaalt u energiebelasting en btw over het verlies. Het prijsverschil tussen goedkoopste en duurste uur per dag is onze eigen berekening op day-aheadprijzen van Energy-Charts over {P.dynamisch.aanname.periode}: winter {h.ct(P.dynamisch.aanname.spread_winter)}, zomer {h.ct(P.dynamisch.aanname.spread_zomer)}. Dit is een schatting, geen officieel cijfer.</p>
+    <h2>5. Terugverdientijd en levensduur</h2>
+    <p>Terugverdientijd = prijs ÷ opbrengst per jaar vanaf 2027. Levensduur = {h.num(A.levensduur_jaar)} jaar; met hooguit één cyclus per dag blijft dat binnen de {h.num(A.cycli)} cycli die gangbare garanties dekken. Hoogste prijs = opbrengst per jaar × levensduur. Rendement, levensduur, cycli en zonnecycli zijn aannames, geen officiële cijfers; u kunt ze in de rekenhulp aanpassen.</p>
+    <h2>6. Wat we niet meenemen</h2>
+    <ul><li>Prijsstijgingen of -dalingen na 2027: niemand kent ze.</li><li>Tijdsafhankelijke nettarieven: de ACM werkt eraan vanaf 2029, de bedragen liggen niet vast.</li><li>Abonnementen voor de sturing: trek ze zelf af van de opbrengst.</li><li>Subsidies en btw-teruggave: alleen in uitzonderlijke gevallen.</li></ul>
+    <h2>7. Tests</h2>
+    <p>De motor heeft automatische tests: geen opslag zonder overschot, geen opbrengst in 2026 behalve verlies, opbrengst stijgt met een lagere netto vergoeding, afvlakking bij grotere capaciteit, all-in prijs gelijk aan de formule. Een wijziging die ze niet doorstaat, wordt niet gepubliceerd.</p>
+    <h2>8. Bronnen</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label.nl}</a>{s.published ? `, gepubliceerd ${h.date(s.published)}` : ''}, gelezen {h.date(P.retrieved_at)}</li>)}</ul>
+    <p>Fout gezien? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>All figures live in one file, <code>src/data/params-2026.json</code>, checked on {h.date(P.retrieved_at)}. No page types a number by hand: every table and sentence uses the same engine as the calculator.</p>
+    <h2>1. Yearly solar balance</h2>
+    <p>Yield = number of panels × {h.num(P.huishouden.opbrengst_per_paneel)} kWh (Milieu Centraal). Direct use = {h.pct(P.huishouden.zelfverbruik)} of yield, never more than consumption. Surplus = yield minus direct use. Shortfall = consumption minus direct use: what you still import. Example: {h.num(P.huishouden.panelen)} panels give {h.num(r.productie)} kWh, surplus {h.num(r.overschot)} kWh, shortfall {h.num(r.tekort)} kWh.</p>
+    <h2>2. What the battery shifts</h2>
+    <p>Charged per year = the smallest of: the surplus; the shortfall divided by efficiency; capacity × {h.num(A.zonnecycli_per_jaar)} full cycles. Delivered = charged × efficiency ({h.pct(A.rendement)}). Example with 5 kWh: {h.num(r.geladen)} kWh charged, {h.num(r.geleverd)} kWh delivered.</p>
+    <h2>3. Value in 2027 and in 2026</h2>
+    <p>All-in price = (bare price + energy tax) × (1 + VAT). Bare: Statistics Netherlands average {h.ct(P.kaal.gemiddeld_excl)} ({h.maand(P.kaal.maand)}). Energy tax {h.ct(P.eb['2026'].tarief_excl)} in 2026 (Tax Administration) and {h.ct(P.eb['2027'].tarief_excl)} in 2027 (2027 Tax Plan, corrected key table, not yet passed by the Senate). All-in: {h.ct(M.allIn('2026'))} and {h.ct(M.allIn('2027'))}.</p>
+    <p>2027: gain = delivered × all-in price − charged × net feed-in tariff. Net = the chosen supplier's tariff minus its feed-in costs, or the average ({h.ct(M.gemiddeldNetto())}) of suppliers with a published 2027 rate. 2026: with net metering an exported kWh is worth as much as a bought one, so the battery only costs its loss: (delivered − charged) × 2026 all-in price. The energy tax reduction is a fixed amount per connection and does not change with a battery.</p>
+    <h2>4. Dynamic contract</h2>
+    <p>On days without a solar surplus (365 − {h.num(A.zonnecycli_per_jaar)}) one full cycle: gain per kWh = (efficiency × (dear hour + energy tax) − (cheap hour + energy tax)) × (1 + VAT), times capacity. That way you pay energy tax and VAT on the loss. The daily gap between the cheapest and dearest hour is our own calculation on Energy-Charts day-ahead prices over {P.dynamisch.aanname.periode.replace('tot en met', 'to')}: winter {h.ct(P.dynamisch.aanname.spread_winter)}, summer {h.ct(P.dynamisch.aanname.spread_zomer)}. This is an estimate, not an official figure.</p>
+    <h2>5. Payback and lifetime</h2>
+    <p>Payback = price ÷ yearly gain from 2027. Lifetime = {h.num(A.levensduur_jaar)} years; at most one cycle a day keeps that within the {h.num(A.cycli)} cycles common warranties cover. Highest price = yearly gain × lifetime. Efficiency, lifetime, cycles and solar cycles are assumptions, not official figures; you can change them in the calculator.</p>
+    <h2>6. What we leave out</h2>
+    <ul><li>Price rises or falls after 2027: nobody knows them.</li><li>Time-of-use network tariffs: the ACM is working on them from 2029, amounts are not set.</li><li>Subscriptions for control: subtract them from the gain yourself.</li><li>Subsidies and VAT refunds: only in exceptional cases.</li></ul>
+    <h2>7. Tests</h2>
+    <p>The engine has automated tests: no storage without a surplus, no gain in 2026 except a loss, gain rises with a lower net tariff, flattening at larger capacity, all-in price equal to the formula. A change that fails them is not published.</p>
+    <h2>8. Sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label.en}</a>{s.published ? `, published ${h.date(s.published)}` : ''}, retrieved {h.date(P.retrieved_at)}</li>)}</ul>
+    <p>Spotted an error? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+  )}
+</PageLayout>

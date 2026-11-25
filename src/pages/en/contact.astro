@@ -1,0 +1,23 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, LANG_TAGS } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Contact – Thuisbatterijsom" description="Write to the publisher of Thuisbatterijsom: report a changed tariff, an error in a rule, a question about the method, or put the calculator on your own website." lang={lang} noindex={true} showAuthor={false} breadcrumbs={[{ label: 'Contact' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Contact</h1></header>
+  <div class="prose prose-slate max-w-none">
+    
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a supplier or installer and cannot make a quote.</p>
+<h2>Report an error</h2><p>For a tariff, send the link to the tariff sheet that changed, or the calculator link with your entries. No bills with names or addresses: we do not need them. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+<h2>What we do not do</h2><p>We recommend no brand or installer and give no personal tax advice. For your situation, contact the Dutch Tax Administration or an adviser.</p>
+<h2>The calculator on your site</h2><p>Tenant associations, energy cooperatives and local media can embed the calculator free: see <a href={route('widget', lang)}>embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p class="text-sm text-navy-700">Updated: <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time>.</p>
+  </div>
+</PageLayout>

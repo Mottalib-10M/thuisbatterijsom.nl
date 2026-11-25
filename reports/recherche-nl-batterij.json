@@ -1,0 +1,569 @@
+{
+ "energiebelasting": {
+  "2026": {
+   "tarief_1e_schijf_excl_btw": {
+    "waarde": 0.09161,
+    "eenheid": "EUR/kWh",
+    "schijven": "0-2.900 en 2.901-10.000 kWh (zelfde tarief)",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/overige_belastingen/belastingen_op_milieugrondslag/energiebelasting/energiebelasting",
+    "datum": "niet zichtbaar",
+    "extrait": "2026 | € 0,09161 | € 0,09161 | € 0,06671 | € 0,03735 | € 0,00379 | € 0,00310",
+    "status": "vérifié (Belastingdienst)"
+   },
+   "tarief_1e_schijf_incl_btw": {
+    "waarde": 0.11085,
+    "eenheid": "EUR/kWh",
+    "url": "https://opendata.cbs.nl/ODataApi/odata/85592NED/TypedDataSet",
+    "extrait": "CBS 85592NED, Inclusief btw, 2026MM10, Energiebelasting = 0.11085 EUR/kWh; rijksoverheid.nl: 'is in 2026: 11,1 cent per kWh'",
+    "status": "vérifié (CBS + rijksoverheid)"
+   },
+   "belastingvermindering_excl_btw": {
+    "waarde": 519.8,
+    "eenheid": "EUR/jaar per aansluiting",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/overige_belastingen/belastingen_op_milieugrondslag/energiebelasting/energiebelasting",
+    "extrait": "Tarief verblijfsfunctie ... 2026: € 519,80",
+    "status": "vérifié"
+   },
+   "belastingvermindering_incl_btw": {
+    "waarde": 628.96,
+    "eenheid": "EUR/jaar",
+    "url": "https://www.rijksoverheid.nl/onderwerpen/energie-thuis/vraag-en-antwoord/opbouw-energierekening",
+    "extrait": "In 2026 is de vermindering energiebelasting € 629 inclusief btw (€ 519,80 exclusief btw).",
+    "note": "628,96 exact = CBS 85592NED incl btw (-628.96)",
+    "status": "vérifié"
+   }
+  },
+  "2027": {
+   "tarief_1e_schijf_excl_btw": {
+    "waarde": 0.088,
+    "eenheid": "EUR/kWh",
+    "url": "https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf",
+    "datum": "2026-09-15/16 (version 'incl correctie tarieven energiebelasting')",
+    "extrait": "Elektriciteit in eurocenten per kWh ... 0 - 2.900 8,80 ... 2.900 - 10.000 8,80",
+    "status": "source officielle (sleuteltabel Rijksfinanciën), mais projet: niveau indicatif à 2 décimales"
+   },
+   "tarief_1e_schijf_incl_btw": {
+    "waarde": 0.1065,
+    "eenheid": "EUR/kWh",
+    "calcul": "0,0880 x 1,21 = 0,10648",
+    "source_secondaire": "https://www.keuze.nl/nieuws/energiebelasting-2027-stijgt-toch (16-09-2026: 'Electricity €0.1065 per kWh', mentionne que les premiers documents contenaient des montants erronés)",
+    "status": "calcul propre; chiffre TTC non confirmé sur source primaire"
+   },
+   "belastingvermindering_excl_btw": {
+    "waarde": 519.58,
+    "eenheid": "EUR/jaar",
+    "url": "https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf",
+    "extrait": "Verhogen belastingvermindering EB per aansluiting 519,58",
+    "confirmation": "rijksoverheid.nl opbouw-energierekening: 2027 € 519,58 excl btw; 2028 € 520,15 excl btw",
+    "status": "vérifié (2 sources officielles)"
+   },
+   "belastingvermindering_incl_btw": {
+    "waarde": 628.69,
+    "eenheid": "EUR/jaar",
+    "calcul": "519,58 x 1,21",
+    "status": "calcul propre"
+   },
+   "statut_legal": "PROJET. Belastingplan 2027 (Kamerstuk 37 022) adopté par la Tweede Kamer le 12-11-2026 (76-74); Eerste Kamer: inbreng verslag 24-11-2026, pas encore voté (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027). Les tarifs EB 2027 définitifs seront fixés par la loi + indexation (Belastingdienst publiera la table début 2027). Attention: l'ancien chiffre 0,1108 TTC pour 2027 circulant (gaslicht/keuze avant correction) est erroné.",
+   "attention": "Amendement Grinwis visant à baisser l'EB rejeté à la Tweede Kamer (selon résultats de recherche, non vérifié sur source primaire)."
+  }
+ },
+ "regels2027": {
+  "einde_salderen": {
+   "wet": "Wet van 18 december 2024 tot wijziging van ... (beëindiging salderingsregeling), Kamerstuk 36 611",
+   "staatsblad": "Stb. 2025, 17",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-17.html",
+   "publicatie": "29-01-2025",
+   "extrait": "Deze wet treedt in werking met ingang van 1 januari 2027.",
+   "artikel": "Artikel V, eerste lid",
+   "status": "vérifié"
+  },
+  "minimum_terugleververgoeding": {
+   "regel": "min. 50% van de overeengekomen leveringsprijs (kale leveringstarief) tot 1-1-2030",
+   "artikel": "Energiewet art. 2.34, negende lid (ingevoegd door Stb. 2025, 17, art. I onderdeel C; amendement Grinwis)",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2025-17.html",
+   "extrait": "dan bedraagt de redelijke vergoeding, bedoeld in het zevende lid, tot 1 januari 2030 niet minder dan 50% van de voor de te leveren elektriciteit overeengekomen prijs.",
+   "note": "wetten.overheid.nl (Energiewet) bloqué par anti-bot, consolidation non vérifiée; numéro d'article vérifié via Staatsblad",
+   "status": "vérifié (Staatsblad)"
+  },
+  "energieregeling_terugleverkosten": {
+   "titel": "Regeling van de Minister van Klimaat en Groene Groei van 9 augustus 2026, nr. WJZ/106158659, tot wijziging van de Energieregeling in verband met presenteren en factureren terugleverkosten en tot wijziging van de Regeling garanties van oorsprong",
+   "stcrt": "Stcrt. 2026, 28208",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-28208.html",
+   "publicatie": "01-09-2026",
+   "inhoud": "Art. I onderdeel B: nieuw onderdeel h in art. 2.6 lid 1 Energieregeling: terugleverkosten op factuur 'uitgedrukt in € per teruggeleverde kWh', alleen voor actieve afnemers die huishoudelijk eindafnemer of micro-onderneming zijn. Vrije kostenstructuur, wel transparante berekening in aanbod.",
+   "inwerkingtreding": "Deze regeling treedt in werking met ingang van 1 januari 2027 (behalve art. I onderdeel C en art. II: dag na publicatie).",
+   "contexte": "Solar Magazine 04-09-2026: ACM-advies overgangsrecht lopende contracten niet overgenomen.",
+   "status": "vérifié"
+  }
+ },
+ "leveranciers": [
+  {
+   "naam": "Essent",
+   "terugleverkosten": {
+    "waarde": 0.03117,
+    "eenheid": "EUR/kWh",
+    "vorm": "per kWh",
+    "jaar": 2027,
+    "incl_btw": true,
+    "note_2026": "staffel per dag, bv. 1.001-1.250 kWh: EUR 0,40059/dag"
+   },
+   "terugleververgoeding": {
+    "waarde": 0.1133,
+    "eenheid": "EUR/kWh",
+    "incl_btw": "geen btw",
+    "contract": "variabel",
+    "jaar": 2027
+   },
+   "url": "https://www.essent.nl/klantenservice/alles-over-de-energieprijzen",
+   "datum": "'Nieuwe variabele tarieven vanaf 1 januari 2027'",
+   "extrait": "Nieuwe prijzen teruglevering: Terugleververgoeding: € 0,11330 per kWh (geen btw) Terugleverkosten: € 0,03117 per kWh",
+   "status": "vérifié site fournisseur (contre-vérifié 25-11-2026)"
+  },
+  {
+   "naam": "DELTA Energie",
+   "terugleverkosten": {
+    "waarde": 0.06378,
+    "eenheid": "EUR/kWh",
+    "vorm": "per kWh",
+    "jaar": 2027,
+    "incl_btw": true,
+    "note": "contracten vóór 25-09-2025: terugleverschalen tot einde contract"
+   },
+   "terugleververgoeding": {
+    "waarde": 0.09878,
+    "eenheid": "EUR/kWh",
+    "incl_btw": "btw-vrij",
+    "contract": "variabel (DELTA Groene Stroom)",
+    "jaar": 2027
+   },
+   "url": "https://www.deltaenergie.nl/media/3yynkgbq/variabele-prijzen-delta-groene-stroom-delta-gas-en-delta-mixgroen-gas.pdf",
+   "datum": "PDF 09-11-2026, 'Variabele leveringsprijzen per 1 januari 2027'",
+   "extrait": "Voor elke teruggeleverde kWh ontvangt u een vergoeding per kWh (btw-vrij). En per teruggeleverde kWh betaalt u kosten (inclusief btw).",
+   "status": "vérifié site fournisseur"
+  },
+  {
+   "naam": "Innova Energie",
+   "terugleverkosten": {
+    "waarde": 0.0983,
+    "excl_btw": 0.08124,
+    "eenheid": "EUR/kWh",
+    "vorm": "per kWh",
+    "jaar": 2027,
+    "incl_btw": true,
+    "note": "tot 1-1-2027: 0,13310 incl"
+   },
+   "terugleververgoeding": {
+    "waarde": 0.101,
+    "eenheid": "EUR/kWh",
+    "incl_btw": false,
+    "contract": "modelcontract Vast 1 jaar",
+    "jaar": "tabel niet expliciet gedateerd"
+   },
+   "url": "https://www.innovaenergie.nl/wp-content/uploads/2026/10/Innova-Tariefblad_MODELCONTRACT_VAST-per-06-10-2026-.pdf",
+   "datum": "tariefblad 06-10-2026",
+   "extrait": "Terugleveringskosten per kWh ... vanaf 1 januari 2027 € 0,08124 € 0,01706 € 0,09830",
+   "status": "vérifié site fournisseur"
+  },
+  {
+   "naam": "Coolblue Energie",
+   "terugleverkosten": {
+    "waarde": 0.0885,
+    "eenheid": "EUR/kWh",
+    "vorm": "per kWh",
+    "jaar": 2027,
+    "incl_btw": "niet vermeld",
+    "note": "modelcontract variabel: 0,1240/kWh, niet gedateerd"
+   },
+   "terugleververgoeding": {
+    "waarde": 0.0935,
+    "eenheid": "EUR/kWh",
+    "contract": "modelcontract 1 jaar vast (variabel: 0,1290 niet gedateerd)",
+    "jaar": 2027
+   },
+   "url": "https://www.coolblue.nl/energiecontracten/modelcontract",
+   "extrait": "Stroom terugleververgoeding vanaf 1/1/27 per kWh € 0.0935 ... Stroom terugleverkosten vanaf 1/1/27 per kWh € 0.0885",
+   "status": "vérifié site fournisseur"
+  },
+  {
+   "naam": "Zonneplan",
+   "terugleverkosten": {
+    "waarde": 0,
+    "vorm": "geen",
+    "jaar": 2027
+   },
+   "terugleververgoeding": {
+    "waarde": "marktprijs + Zonnebonus EUR 0,02/kWh + 10%",
+    "contract": "dynamisch",
+    "jaar": 2027
+   },
+   "url": "https://www.zonneplan.nl/salderingsregeling/terugleververgoeding-vanaf-2027",
+   "datum": "laatst bewerkt 20-11-2026",
+   "extrait": "En terugleverkosten? Die bestaan bij Zonneplan niet.",
+   "status": "vérifié site fournisseur"
+  },
+  {
+   "naam": "ANWB Energie",
+   "terugleverkosten": {
+    "waarde": 0,
+    "vorm": "geen",
+    "jaar": "2026, 2027 niet gekwantificeerd"
+   },
+   "terugleververgoeding": {
+    "waarde": "marktprijs",
+    "contract": "dynamisch"
+   },
+   "url": "https://www.anwb.nl/energie/zonnepanelen/salderen",
+   "extrait": "hoeven we geen extra terugleverkosten te rekenen",
+   "status": "vérifié site fournisseur"
+  },
+  {
+   "naam": "Budget Energie (Budget Thuis)",
+   "terugleverkosten": {
+    "waarde": "2026: staffel per dag (25 schalen, per 16-12-2025); 2027: rekenvoorbeeld EUR 0,045/kWh, variabel maandelijks vastgesteld",
+    "incl_btw": true,
+    "jaar": "2026 / 2027 voorbeeld"
+   },
+   "terugleververgoeding": {
+    "waarde": "min. 50% kale leveringstarief, geen bedrag",
+    "contract": "variabel; dynamisch = 0 TLK + 30% ZonneBonus",
+    "jaar": 2027
+   },
+   "url": "https://www.budgetthuis.nl/energie/klantenservice/groene-stroom/terugleveren-salderen/salderingsregeling-2027",
+   "extrait": "Je terugleververgoeding en je terugleverkosten per kWh stellen we vanaf dat moment ook elke maand opnieuw vast.",
+   "status": "vérifié site fournisseur (2027 = exemple seulement)"
+  },
+  {
+   "naam": "Energiedirect",
+   "terugleverkosten": {
+    "waarde": "2026 staffel per dag (bv. >=10.000 kWh: EUR 3,65069/dag); 2027 niet gepubliceerd",
+    "jaar": 2026
+   },
+   "terugleververgoeding": {
+    "waarde": null,
+    "jaar": "2027 niet gepubliceerd"
+   },
+   "url": "https://www.energiedirect.nl/klantenservice/contract/terugleverkosten",
+   "extrait": "vanaf 1 januari 2027 stopt de salderingsregeling. Daardoor worden de teruglevergoeding en terugleverkosten anders berekend.",
+   "status": "vérifié site fournisseur (2026 seulement)"
+  },
+  {
+   "naam": "Eneco",
+   "terugleverkosten": {
+    "waarde": 0.03865,
+    "eenheid": "EUR/kWh",
+    "incl_btw": true,
+    "jaar": "2027 inschatting"
+   },
+   "terugleververgoeding": {
+    "waarde": 0.05058,
+    "eenheid": "EUR/kWh",
+    "incl_btw": false,
+    "contract": "1-jarig vast (voorbeeld)",
+    "jaar": "2027 inschatting"
+   },
+   "url": "https://www.eneco.nl/klantenservice/einde-salderen/rekenvoorbeelden/",
+   "datum": "peildatum 25-02-2026",
+   "extrait": "een inschatting van terugleververgoeding en terugleverkosten per 1 januari 2027 (peildatum 25 februari 2026) ... Je kunt hier geen rechten aan ontlenen.",
+   "status": "vérifié site fournisseur (indicatif, pas un tarif); keuze.nl 4,8 / 9,25 ct non confirmé"
+  },
+  {
+   "naam": "Greenchoice",
+   "terugleverkosten": {
+    "waarde": 0.05184,
+    "eenheid": "EUR/kWh",
+    "jaar": "2027 voorbeeld; huidig 2026 = 0,15246/kWh"
+   },
+   "terugleververgoeding": {
+    "waarde": 0.05434,
+    "contract": "variabel (voorbeeld)",
+    "jaar": "2027 voorbeeld"
+   },
+   "url": "https://www.greenchoice.nl/zonnepanelen/salderen/rekenvoorbeelden/",
+   "datum": "gebaseerd op enkeltarief maart 2025",
+   "extrait": "Aan dit voorbeeld kunnen geen rechten worden ontleend.",
+   "status": "vérifié site fournisseur (indicatif); keuze.nl 8,5 / 8,74 ct non confirmé"
+  },
+  {
+   "naam": "Engie",
+   "terugleverkosten": {
+    "waarde": 0.11,
+    "incl_btw": true,
+    "jaar": "2027 indicatief"
+   },
+   "terugleververgoeding": {
+    "waarde": 0.12,
+    "incl_btw": false,
+    "jaar": "2027 indicatief"
+   },
+   "url": "https://www.engie.nl/afschaffing-salderingsregeling",
+   "extrait": "Deze tarieven zijn indicatief en gebaseerd op huidige contracten van ENGIE-klanten",
+   "status": "vérifié site fournisseur (indicatif)"
+  },
+  {
+   "naam": "Vattenfall",
+   "terugleverkosten": {
+    "waarde": "2027 per kWh, bedrag niet gepubliceerd; 2026 staffel, 0 onder 500 kWh",
+    "jaar": 2026
+   },
+   "terugleververgoeding": {
+    "waarde": -0.0631,
+    "incl_btw": true,
+    "contract": "modelcontract vast (31-03-2026)",
+    "jaar": "na 1-1-2027",
+    "note": "negatief bedrag onverklaard, waarschijnlijk netto TLV-TLK; niet publiceren zonder controle"
+   },
+   "url": "https://www.vattenfall.nl/media/_0sitewide-blokken/sales--cf-fb-as/modelcontract/contractbevestiging-modelcontracten-eg-vast.pdf",
+   "extrait": "geldt na 1 januari 2027 het volgende: Terugleververgoeding: € -0,063100 per kWh (inclusief btw)",
+   "status": "vérifié site fournisseur (forme seulement)"
+  },
+  {
+   "naam": "Oxxio",
+   "terugleverkosten": {
+    "waarde": "4,8 ct (keuze) / 5,18 ct (Zonneplan-tabel)",
+    "vorm": "vast tarief per kWh (bevestigd op site)",
+    "jaar": 2027
+   },
+   "terugleververgoeding": {
+    "waarde": "6,52 ct (Zonneplan-tabel)"
+   },
+   "url": "https://www.oxxio.nl/klantenservice/einde-salderen/",
+   "url_bedrag": "https://www.keuze.nl/nieuws/deze-tarieven-rekenen-energieleveranciers-met-zonnepanelen-compleet-overzicht",
+   "extrait": "Je betaalt een vast tarief per kWh",
+   "status": "non confirmé (montants)"
+  },
+  {
+   "naam": "Pure Energie",
+   "terugleverkosten": {
+    "waarde": "11,3 ct 2027 (keuze)",
+    "vorm": "per kWh (contracten na 1-4-2026), staffel daarvoor"
+   },
+   "terugleververgoeding": {
+    "waarde": "11,50 ct (keuze)"
+   },
+   "url": "https://pure-energie.nl/groene-stroom/tarieven/terugleverkosten/",
+   "url_bedrag": "https://www.keuze.nl/nieuws/deze-tarieven-rekenen-energieleveranciers-met-zonnepanelen-compleet-overzicht",
+   "extrait": "Hoeveel dit is, kun je terugvinden in je energiecontract.",
+   "status": "non confirmé (montants)"
+  },
+  {
+   "naam": "GewoonEnergie (Innova-groep)",
+   "terugleverkosten": {
+    "waarde": "7,1 ct 2027 / 13,3 ct 2026 (keuze)"
+   },
+   "terugleververgoeding": {
+    "waarde": null
+   },
+   "url": "https://gewoonenergie.nl/vaste-terugleveringskosten/",
+   "url_bedrag": "https://www.keuze.nl/nieuws/deze-tarieven-rekenen-energieleveranciers-met-zonnepanelen-compleet-overzicht",
+   "extrait": "Het exacte tarief per kWh vind je terug in je contract.",
+   "status": "non confirmé"
+  },
+  {
+   "naam": "Vandebron",
+   "terugleverkosten": {
+    "waarde": "8,1 ct 2027 / 15,0 ct 2026 (keuze)"
+   },
+   "terugleververgoeding": {
+    "waarde": "8,31 ct (keuze)"
+   },
+   "url": "https://www.keuze.nl/nieuws/deze-tarieven-rekenen-energieleveranciers-met-zonnepanelen-compleet-overzicht",
+   "status": "non confirmé (site vandebron.nl illisible, JS)"
+  },
+  {
+   "naam": "Frank Energie",
+   "terugleverkosten": {
+    "waarde": "1,3 ct 2026 (keuze); verkoopvergoeding 0,0127/kWh (Zonneplan-vergelijking)"
+   },
+   "terugleververgoeding": {
+    "waarde": "marktprijs",
+    "contract": "dynamisch"
+   },
+   "url": "https://www.keuze.nl/nieuws/deze-tarieven-rekenen-energieleveranciers-met-zonnepanelen-compleet-overzicht",
+   "status": "non confirmé"
+  },
+  {
+   "naam": "Tibber",
+   "terugleverkosten": {
+    "waarde": "0 (keuze) vs inkoopvergoeding 0,0248/kWh (Zonneplan-vergelijking), tegenstrijdig"
+   },
+   "terugleververgoeding": {
+    "waarde": "marktprijs",
+    "contract": "dynamisch"
+   },
+   "url": "https://www.zonneplan.nl/energie/vergelijken/tibber",
+   "status": "non confirmé"
+  },
+  {
+   "naam": "Mega",
+   "terugleverkosten": {
+    "waarde": "21,2 ct 2026 (keuze); 18,0 ct 2027 (energievergelijk)"
+   },
+   "terugleververgoeding": {
+    "waarde": "25,16 ct (keuze) / 18,5 ct (energievergelijk)"
+   },
+   "url": "https://www.energievergelijk.nl/nieuws/terugleververgoedingen-stijgen-in-2027-deze-5-leveranciers-betalen-het-meest",
+   "status": "non confirmé"
+  }
+ ],
+ "batterij": {
+  "prijs": [
+   {
+    "waarde": "een paar duizend euro voor 6 kWh incl. omvormer en installatie",
+    "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/",
+    "datum": "laatst gewijzigd 09-11-2026",
+    "status": "vérifié (Milieu Centraal, pas de prix par kWh)"
+   },
+   {
+    "waarde": "4000-6000",
+    "eenheid": "EUR per gemiddeld systeem, incl. installatie en btw",
+    "url": "https://www.consumentenbond.nl/zonnepanelen/thuisbatterij",
+    "datum": "bijgewerkt 19-10-2026",
+    "extrait": "Een gemiddeld systeem kost tussen de €4000 en €6000, inclusief installatie en btw.",
+    "status": "vérifié (Consumentenbond)"
+   },
+   {
+    "waarde": "600-1000",
+    "eenheid": "EUR/kWh",
+    "status": "non confirmé (seulement sites commerciaux/comparateurs, ex. ecoflow.com, slimster.nl)"
+   }
+  ],
+  "rendement": {
+   "waarde": "~90% round-trip",
+   "status": "non confirmé (sources commerciales). Consumentenbond donne seulement capacité utilisable 85-90% (bruikbaar) / 75-85% (nominaal): https://www.consumentenbond.nl/zonnepanelen/thuisbatterij"
+  },
+  "levensduur": {
+   "waarde": "LFP 6.000-8.000 cycli, 12-15 jaar; Zonneplan garantie 6.000 cycli / min. 70% capaciteit na 7 jaar",
+   "status": "non confirmé (sources commerciales); Consumentenbond: 'gaat meestal minder lang mee dan zonnepanelen', pas de chiffre"
+  },
+  "btw": {
+   "regel": "21% normaal tarief; nultarief alleen voor zonnepanelen. Teruggaaf alleen als ondernemer: thuisbatterij voor in- en verkoop stroom, met EMS, dynamisch contract, niet in KOR; pro rata privégebruik.",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw",
+   "extrait": "U hebt een dynamisch energiecontract om te kunnen handelen in stroom.",
+   "status": "vérifié (Belastingdienst; taux 21% implicite via exemple €12.100 incl. €2.100 btw)"
+  },
+  "subsidie": {
+   "regel": "geen rijkssubsidie",
+   "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/",
+   "extrait": "Er wordt géén rijkssubsidie gegeven op de thuisbatterij.",
+   "note": "provinciale/gemeentelijke regelingen possibles (Flevoland 2026, budget op selon sources secondaires, non confirmé)",
+   "status": "vérifié"
+  },
+  "rendabel": {
+   "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/",
+   "extrait": "zo duur dat je hem op dit moment hoogstwaarschijnlijk niet terugverdient",
+   "extra": "Zelfverbruik ~30%; met slim laden EV 'van 30% naar ruim 50%' (vergelijkbaar effect als thuisbatterij). Typische grootte ~6 kWh (2-20 kWh).",
+   "status": "vérifié"
+  }
+ },
+ "referentie": {
+  "verbruik_huishouden": {
+   "waarde": 2430,
+   "eenheid": "kWh/jaar",
+   "url": "https://www.milieucentraal.nl/energie-besparen/inzicht-in-je-energierekening/gemiddeld-energieverbruik/",
+   "datum": "laatst gewijzigd 04-09-2026",
+   "extrait": "Een Nederlands huishouden verbruikt per jaar gemiddeld: ... 2.430 kilowattuur (kWh) elektriciteit.",
+   "note": "page ne précise pas si net après panneaux; données CBS; ménages avec gaz",
+   "status": "vérifié"
+  },
+  "opbrengst_per_wp": {
+   "waarde": "0,86-0,88",
+   "eenheid": "kWh/Wp/jaar",
+   "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/",
+   "datum": "laatst gewijzigd 05-11-2026",
+   "extrait": "panelen 435 Wp: 6 panelen 2.300 kWh, 8 panelen 3.000 kWh, 10 panelen 3.800 kWh per jaar",
+   "status": "calcul propre à partir de chiffres vérifiés (MC ne donne pas kWh/Wp)"
+  },
+  "zelfverbruik_zonder_batterij": {
+   "waarde": 30,
+   "eenheid": "%",
+   "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/",
+   "extrait": "Gemiddeld verbruik je zelf ongeveer 30 procent van de stroom die je zonnepanelen opwekken.",
+   "status": "vérifié"
+  },
+  "mc_terugleververgoeding_2027": {
+   "waarde": 0.0125,
+   "eenheid": "EUR/kWh (vast/variabel contract, netto indicatie)",
+   "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/",
+   "extrait": "Bij een vast of variabel contract krijg je daar vanaf 2027 nog een klein bedrag voor van ongeveer 1,25 cent per kWh.",
+   "status": "vérifié"
+  },
+  "mc_besparing_2027": {
+   "waarde": "6 pan. €170/j, 8 pan. €190/j, 10 pan. €260/j (30% zelfverbruik, vanaf 2027)",
+   "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/",
+   "status": "vérifié"
+  }
+ },
+ "kale_prijs": {
+  "cbs_variabel_leveringstarief_okt_2026": {
+   "excl_btw": 0.1323,
+   "incl_btw": 0.1601,
+   "eenheid": "EUR/kWh",
+   "periode": "oktober 2026 (voorlopig)",
+   "url": "https://www.cbs.nl/nl-nl/cijfers/detail/85592NED",
+   "api": "https://opendata.cbs.nl/ODataApi/odata/85592NED/TypedDataSet",
+   "tabel_gewijzigd": "2026-11-10",
+   "extrait": "VariabelLeveringstariefContractprijs (Euro/kWh) 2026MM10: 0.1323 excl / 0.1601 incl btw",
+   "note": "gewogen gemiddelde van vaste + variabele contracten (nieuwe en bestaande), pas uniquement variabel; série 2026: mrt 0.1204, jun 0.1155, sep 0.1229, okt 0.1323 excl; 2025 jaar 0.1253 excl",
+   "status": "vérifié (CBS)"
+  },
+  "cbs_dynamisch_okt_2026": {
+   "excl_btw": 0.1896,
+   "incl_btw": 0.2295,
+   "eenheid": "EUR/kWh",
+   "url": "https://www.cbs.nl/nl-nl/cijfers/detail/85592NED",
+   "status": "vérifié (CBS)"
+  },
+  "day_ahead_spread_nl": {
+   "periode": "2025-11-01 t/m 2026-10-31",
+   "gemiddelde_prijs": 110.6,
+   "eenheid": "EUR/MWh",
+   "dagelijks_max_min_kwartier": 168.0,
+   "avond_17_22_min_middag_11_16": {
+    "jaar": 86.7,
+    "zomer_apr_sep": 126.5,
+    "winter_okt_mrt": 46.6
+   },
+   "dagelijks_max_min_uurgemiddelde": {
+    "zomer": 185.4,
+    "winter": 97.9
+   },
+   "dag_8_20_min_nacht_0_6": -12.6,
+   "negatieve_uren": {
+    "zomer": 369,
+    "winter": 36
+   },
+   "bron": "https://api.energy-charts.info/price?bzn=NL&start=2025-11-01&end=2026-10-31 (Fraunhofer ISE Energy-Charts, données EPEX/ENTSO-E)",
+   "status": "calcul propre sur données non officielles (pas ENTSO-E direct). Le 'jour/nuit' classique est négatif: le vrai écart exploitable est midi solaire -> soirée."
+  }
+ },
+ "netbeheer": {
+  "2027": {
+   "extrait": "Huishoudens betalen in 2027 gemiddeld per jaar €89 meer voor transport elektriciteit en €52 meer voor gastransport (~20%)",
+   "url": "https://www.acm.nl/nl/publicaties/acm-huishoudens-betalen-2027-gemiddeld-jaar-eur89-meer-voor-transport-elektriciteit-en-eur52-meer-voor-gastransport",
+   "datum": "14-09-2026",
+   "note": "aucun frais de terugleveren / invoeding pour particuliers mentionné; tarif kleinverbruik reste forfaitaire par capaciteit aansluiting; tarifs définitifs ACM attendus ~27-11-2026",
+   "status": "vérifié"
+  },
+  "toekomst": {
+   "extrait": "volume- en tijdsafhankelijke nettarieven voor huishoudens ... vanaf 1 januari 2029 (voorstel: kWh tijdsafhankelijk ~67% kosten, kW doorlaatwaarde ~33%)",
+   "url": "https://www.acm.nl/nl/publicaties/acm-publiceert-voorstel-voor-tijdsafhankelijke-nettarieven-voor-huishoudens-die-ruimte-op-het-elektriciteitsnet-moeten-vergroten",
+   "datum": "08-10-2026",
+   "note": "ontwerpbesluit; netbeheerders vragen evt. uitstel tot 2030; pas de tarif d'injection pour ménages mentionné",
+   "status": "vérifié"
+  }
+ },
+ "notes": [
+  "Energiebelasting 2027 = projet (Belastingplan 2027, 37 022, pas encore voté par l'Eerste Kamer au 25-11-2026); chiffre 8,80 ct excl. seulement à 2 décimales dans la sleuteltabel corrigée; ancien chiffre 0,1108 TTC 2027 erroné.",
+  "Fournisseurs: 4 tarifs 2027 réels sur site propre (Essent, DELTA, Innova, Coolblue) + 2 sans terugleverkosten (Zonneplan, ANWB, dynamique); Eneco/Greenchoice/Engie = exemples indicatifs; Vattenfall/Budget/Energiedirect = forme ou 2026 seulement; Oxxio/Pure/GewoonEnergie/Vandebron/Frank/Tibber/Mega = montants non confirmés (comparateurs contradictoires keuze.nl vs energievergelijk.nl).",
+  "Convention courante: terugleverkosten incl. btw, terugleververgoeding sans btw.",
+  "Milieu Centraal: 'ongeveer 1,25 cent per kWh' net pour contrat vast/variabel à partir de 2027 et 'hoogstwaarschijnlijk niet terugverdient' pour la batterie.",
+  "Rendement batterie, cycles et prix/kWh: aucune source primaire trouvée (non confirmé).",
+  "Écart jour/nuit day-ahead: calcul propre sur Energy-Charts (Fraunhofer), pas ENTSO-E direct; nuit vs jour négatif, écart utile = midi -> soirée (~87 EUR/MWh en moyenne, ~127 en été).",
+  "wetten.overheid.nl bloqué (anti-bot): texte consolidé Energiewet art. 2.34 lid 9 non relu, vérifié via Staatsblad 2025, 17.",
+  "ACM tarifs réseau 2027 définitifs attendus vers le 27-11-2026."
+ ],
+ "meta": {
+  "date_recherche": "2026-11-25",
+  "langue_extraits": "nl"
+ }
+}

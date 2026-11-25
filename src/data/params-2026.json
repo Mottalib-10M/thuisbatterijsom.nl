@@ -1,0 +1,56 @@
+{
+  "_lisezmoi": "Tous les paramètres du site (RECETTE §4). Chaque valeur relue sur sa source le 2026-11-25 (recherche complète : reports/recherche-nl-batterij.json). Les valeurs marquées aanname ne sont pas officielles : elles sont dites comme telles sur le site et modifiables dans le calculateur.",
+  "year": 2026,
+  "retrieved_at": "2026-11-25",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-31",
+  "btw": 0.21,
+  "eb": {
+    "2026": { "tarief_excl": 0.09161, "vermindering_excl": 519.80, "status": "vastgesteld", "source": "belastingdienstEB" },
+    "2027": { "tarief_excl": 0.088, "vermindering_excl": 519.58, "status": "wetsvoorstel", "source": "sleuteltabel2027" }
+  },
+  "salderen": { "einde": "2027-01-01", "min_vergoeding_aandeel": 0.5, "min_vergoeding_tot": "2030-01-01", "factuur_per_kwh_vanaf": "2027-01-01" },
+  "kaal": { "gemiddeld_excl": 0.1323, "dynamisch_excl": 0.1896, "maand": "2026-10", "source": "cbs" },
+  "huishouden": { "verbruik": 2430, "zelfverbruik": 0.30, "opbrengst_per_paneel": 380, "panelen": 10, "mc_netto_2027": 0.0125 },
+  "batterij": {
+    "prijs_laag": 4000, "prijs_hoog": 6000, "mc_capaciteit": 6,
+    "aanname": { "rendement": 0.9, "levensduur_jaar": 15, "cycli": 6000, "zonnecycli_per_jaar": 200 }
+  },
+  "dynamisch": {
+    "aanname": { "groothandel_gem": 0.1106, "spread_jaar": 0.0867, "spread_zomer": 0.1265, "spread_winter": 0.0466, "periode": "2025-11-01 tot en met 2026-10-31" }
+  },
+  "leveranciers": [
+    { "id": "essent", "naam": "Essent", "contract": { "nl": "variabel", "en": "variable" }, "vergoeding": 0.1133, "kosten": 0.03117, "source": "essent" },
+    { "id": "delta", "naam": "DELTA Energie", "contract": { "nl": "variabel", "en": "variable" }, "vergoeding": 0.09878, "kosten": 0.06378, "source": "delta" },
+    { "id": "innova", "naam": "Innova Energie", "contract": { "nl": "1 jaar vast", "en": "1-year fixed" }, "vergoeding": 0.101, "kosten": 0.0983, "source": "innova" },
+    { "id": "coolblue", "naam": "Coolblue Energie", "contract": { "nl": "1 jaar vast", "en": "1-year fixed" }, "vergoeding": 0.0935, "kosten": 0.0885, "source": "coolblue" }
+  ],
+  "dynamischeLeveranciers": [
+    { "naam": "Zonneplan", "regel": { "nl": "uurprijs plus een vaste bonus en een percentage; geen terugleverkosten", "en": "hourly price plus a fixed bonus and a percentage; no feed-in costs" }, "source": "zonneplan" },
+    { "naam": "ANWB Energie", "regel": { "nl": "uurprijs; geen terugleverkosten", "en": "hourly price; no feed-in costs" }, "source": "anwb" }
+  ],
+  "sources": {
+    "stb2025": { "url": "https://zoek.officielebekendmakingen.nl/stb-2025-17.html", "label": { "nl": "Staatsblad 2025, 17: wet beëindiging salderingsregeling (art. V, art. 2.34 lid 9 Energiewet)", "en": "Bulletin of Acts 2025, 17: act ending net metering (art. V, art. 2.34(9) Energy Act)" }, "published": "2025-01-29" },
+    "stcrt2026": { "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-28208.html", "label": { "nl": "Staatscourant 2026, 28208: Energieregeling, terugleverkosten per kWh op de factuur", "en": "Government Gazette 2026, 28208: Energy Regulation, feed-in costs per kWh on the bill" }, "published": "2026-09-01" },
+    "rijksSalderen": { "url": "https://www.rijksoverheid.nl/onderwerpen/energie-thuis/salderingsregeling", "label": { "nl": "Rijksoverheid: salderingsregeling", "en": "Dutch government: net metering scheme" } },
+    "rijksRekening": { "url": "https://www.rijksoverheid.nl/onderwerpen/energie-thuis/vraag-en-antwoord/opbouw-energierekening", "label": { "nl": "Rijksoverheid: opbouw van de energierekening", "en": "Dutch government: how the energy bill is made up" } },
+    "belastingdienstEB": { "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/overige_belastingen/belastingen_op_milieugrondslag/energiebelasting/energiebelasting", "label": { "nl": "Belastingdienst: tarieven energiebelasting", "en": "Dutch Tax Administration: energy tax rates" } },
+    "sleuteltabel2027": { "url": "https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf", "label": { "nl": "Rijksfinanciën: fiscale sleuteltabel 2027 (gecorrigeerd), Belastingplan 2027", "en": "Ministry of Finance: tax key table 2027 (corrected), Tax Plan 2027" }, "published": "2026-09-16" },
+    "eersteKamer": { "url": "https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027", "label": { "nl": "Eerste Kamer: Belastingplan 2027 (37 022), stand van behandeling", "en": "Senate: Tax Plan 2027 (37 022), progress" } },
+    "btwBatterij": { "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw", "label": { "nl": "Belastingdienst: btw op een thuisbatterij", "en": "Dutch Tax Administration: VAT on a home battery" } },
+    "cbs": { "url": "https://www.cbs.nl/nl-nl/cijfers/detail/85592NED", "label": { "nl": "CBS: gemiddelde energietarieven voor consumenten (85592NED)", "en": "Statistics Netherlands: average consumer energy prices (85592NED)" }, "published": "2026-11-10" },
+    "mcBatterij": { "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/", "label": { "nl": "Milieu Centraal: thuisbatterij", "en": "Milieu Centraal: home battery" }, "published": "2026-11-09" },
+    "mcPanelen": { "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/", "label": { "nl": "Milieu Centraal: kosten en opbrengst zonnepanelen", "en": "Milieu Centraal: cost and yield of solar panels" }, "published": "2026-11-05" },
+    "mcVerbruik": { "url": "https://www.milieucentraal.nl/energie-besparen/inzicht-in-je-energierekening/gemiddeld-energieverbruik/", "label": { "nl": "Milieu Centraal: gemiddeld energieverbruik", "en": "Milieu Centraal: average energy use" }, "published": "2026-09-04" },
+    "cbBatterij": { "url": "https://www.consumentenbond.nl/zonnepanelen/thuisbatterij", "label": { "nl": "Consumentenbond: thuisbatterij", "en": "Consumentenbond: home battery" }, "published": "2026-10-19" },
+    "acmNet": { "url": "https://www.acm.nl/nl/publicaties/acm-huishoudens-betalen-2027-gemiddeld-jaar-eur89-meer-voor-transport-elektriciteit-en-eur52-meer-voor-gastransport", "label": { "nl": "ACM: nettarieven huishoudens 2027", "en": "ACM: household network tariffs 2027" }, "published": "2026-09-14" },
+    "acmTijd": { "url": "https://www.acm.nl/nl/publicaties/acm-publiceert-voorstel-voor-tijdsafhankelijke-nettarieven-voor-huishoudens-die-ruimte-op-het-elektriciteitsnet-moeten-vergroten", "label": { "nl": "ACM: voorstel tijdsafhankelijke nettarieven", "en": "ACM: proposal for time-of-use network tariffs" }, "published": "2026-10-08" },
+    "energyCharts": { "url": "https://www.energy-charts.info/charts/price_spot_market/chart.htm?l=nl&c=NL", "label": { "nl": "Fraunhofer ISE Energy-Charts: day-aheadprijzen Nederland (eigen berekening van de spreiding)", "en": "Fraunhofer ISE Energy-Charts: Dutch day-ahead prices (spread calculated by us)" } },
+    "essent": { "url": "https://www.essent.nl/klantenservice/alles-over-de-energieprijzen", "label": { "nl": "Essent: variabele tarieven vanaf 1 januari 2027", "en": "Essent: variable tariffs from 1 January 2027" } },
+    "delta": { "url": "https://www.deltaenergie.nl/media/3yynkgbq/variabele-prijzen-delta-groene-stroom-delta-gas-en-delta-mixgroen-gas.pdf", "label": { "nl": "DELTA Energie: variabele leveringsprijzen per 1 januari 2027", "en": "DELTA Energie: variable supply prices from 1 January 2027" }, "published": "2026-11-09" },
+    "innova": { "url": "https://www.innovaenergie.nl/wp-content/uploads/2026/10/Innova-Tariefblad_MODELCONTRACT_VAST-per-06-10-2026-.pdf", "label": { "nl": "Innova Energie: tariefblad modelcontract vast", "en": "Innova Energie: model fixed contract tariff sheet" }, "published": "2026-10-06" },
+    "coolblue": { "url": "https://www.coolblue.nl/energiecontracten/modelcontract", "label": { "nl": "Coolblue Energie: modelcontract", "en": "Coolblue Energie: model contract" } },
+    "zonneplan": { "url": "https://www.zonneplan.nl/salderingsregeling/terugleververgoeding-vanaf-2027", "label": { "nl": "Zonneplan: terugleververgoeding vanaf 2027", "en": "Zonneplan: feed-in tariff from 2027" }, "published": "2026-11-20" },
+    "anwb": { "url": "https://www.anwb.nl/energie/zonnepanelen/salderen", "label": { "nl": "ANWB Energie: salderen en terugleveren", "en": "ANWB Energie: net metering and feeding in" } }
+  }
+}

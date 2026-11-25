@@ -1,0 +1,24 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, LANG_TAGS } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Editorial policy – Thuisbatterijsom" description="Where the tariffs on Thuisbatterijsom come from, how we check them, who stands behind them, how often we reread them and what happens when one is wrong." lang={lang} noindex={true} showAuthor={false} breadcrumbs={[{ label: 'Editorial policy' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Editorial policy and corrections</h1></header>
+  <div class="prose prose-slate max-w-none">
+    
+    <p>Too high a gain leads someone to spend thousands that never come back; too low a gain keeps someone from a good purchase. Here is where our figures come from and what we do when one is wrong.</p>
+<h2>Responsibility</h2><p>Radif Partners stands behind every amount and every rule summarised here. Report a figure that does not match its source to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+<h2>Sources</h2><ul><li><strong>Rules and tax</strong> from the Bulletin of Acts, the Government Gazette, the Tax Administration and the Dutch government.</li><li><strong>Prices</strong> from Statistics Netherlands, Milieu Centraal and the Consumentenbond.</li><li><strong>Supplier tariffs</strong> only from their own website or tariff sheet, with date. Figures found only on comparison sites are left out.</li></ul>
+<h2>Assumptions</h2><p>Efficiency, lifetime, cycles and the hourly price gap are not official figures. They are labelled as assumptions in the method and can be changed in the calculator.</p>
+<h2>Updates</h2><p>Tariffs are reread at least every six months and whenever one changes. We update the 2027 energy tax once the Senate adopts or amends the Tax Plan.</p>
+<h2>Errors</h2><ol><li>Check at the source.</li><li>Fix in the parameter file, new test.</li><li>New date on the affected pages.</li></ol>
+<h2>Independence</h2><p>No business tie to a supplier, battery brand or installer. Any such tie would be stated here.</p>
+    <p class="text-sm text-navy-700">Updated: <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time>.</p>
+  </div>
+</PageLayout>

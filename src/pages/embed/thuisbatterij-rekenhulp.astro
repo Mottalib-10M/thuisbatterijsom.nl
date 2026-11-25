@@ -1,0 +1,23 @@
+---
+/** Insluitbare pagina (iframe) : de rekenhulp zonder navigatie. noindex, niet in de sitemap (astro.config). */
+import '../../styles/global.css';
+import BatterijTool from '../../components/tools/BatterijTool';
+import { SITE_URL, LANG_TAGS } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thuisbatterij-rekenhulp – Widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/nl/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <BatterijTool client:load lang="nl" id="embed" />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/nl/`} target="_blank" rel="noopener" class="underline">Thuisbatterijsom</a> · tarieven gelezen op {displayDate(P.retrieved_at, LANG_TAGS['nl'])}</p>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, LANG_TAGS } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'nl';
+---
+<PageLayout title="Redactiebeleid – Thuisbatterijsom" description="Waar de tarieven op Thuisbatterijsom vandaan komen, hoe we ze controleren, wie ervoor instaat, hoe vaak we ze opnieuw lezen en wat er gebeurt als er een fout in staat." lang={lang} noindex={true} showAuthor={false} breadcrumbs={[{ label: 'Redactiebeleid' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Redactiebeleid en correcties</h1></header>
+  <div class="prose prose-slate max-w-none">
+    
+    <p>Een te hoge opbrengst laat iemand duizenden euro's uitgeven die niet terugkomen; een te lage houdt iemand van een goede aankoop af. Hier staat waar onze getallen vandaan komen en wat we doen als er een fout in zit.</p>
+<h2>Verantwoordelijkheid</h2><p>Radif Partners staat in voor elk bedrag en elke samengevatte regel. Een getal dat niet bij de bron past, meldt u op <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+<h2>Bronnen</h2><ul><li><strong>Regels en belasting</strong> uit het Staatsblad, de Staatscourant, de Belastingdienst en Rijksoverheid.</li><li><strong>Prijzen</strong> van het CBS, Milieu Centraal en de Consumentenbond.</li><li><strong>Tarieven van leveranciers</strong> alleen van hun eigen site of tariefblad, met datum. Bedragen die alleen op vergelijkingssites staan, nemen we niet op.</li></ul>
+<h2>Aannames</h2><p>Rendement, levensduur, cycli en het prijsverschil op de uurmarkt zijn geen officiële cijfers. Ze staan als aanname in de methode en zijn in de rekenhulp aan te passen.</p>
+<h2>Bijwerken</h2><p>Tarieven worden minstens elk halfjaar en bij elke wijziging opnieuw gelezen. De energiebelasting 2027 passen we aan zodra de Eerste Kamer het Belastingplan heeft aangenomen of gewijzigd.</p>
+<h2>Fouten</h2><ol><li>Controle bij de bron.</li><li>Correctie van het parameterbestand, nieuwe test.</li><li>Nieuwe datum op de pagina's.</li></ol>
+<h2>Onafhankelijkheid</h2><p>Geen zakelijke band met een leverancier, batterijmerk of installateur. Een zulke band zou hier staan.</p>
+    <p class="text-sm text-navy-700">Bijgewerkt: <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time>.</p>
+  </div>
+</PageLayout>

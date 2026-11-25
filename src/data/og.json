@@ -1,0 +1,20 @@
+{
+ "accent": "#21468B",
+ "symbol": "kWh",
+ "variants": [
+  {
+   "file": "og-nl.png",
+   "title": "Thuisbatterij 2027\nverdient hij zich terug zonder salderen?",
+   "subtitle": "Terugverdientijd · terugleverkosten per leverancier · dynamisch contract",
+   "badge": "Energiebelasting en regels Rijksoverheid, gedateerd",
+   "brand": "Thuisbatterijsom"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Home battery in the Netherlands 2027\ndoes it pay back without net metering?",
+   "subtitle": "Payback time · feed-in costs per supplier · dynamic contract",
+   "badge": "Energy tax and government rules, dated",
+   "brand": "Thuisbatterijsom"
+  }
+ ]
+}

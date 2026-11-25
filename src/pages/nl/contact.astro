@@ -1,0 +1,23 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, LANG_TAGS } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'nl';
+---
+<PageLayout title="Contact – Thuisbatterijsom" description="De uitgever van Thuisbatterijsom schrijven: een gewijzigd tarief melden, een fout in een regel, een vraag over de methode, of de rekenhulp op uw eigen site plaatsen." lang={lang} noindex={true} showAuthor={false} breadcrumbs={[{ label: 'Contact' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Contact</h1></header>
+  <div class="prose prose-slate max-w-none">
+    
+    <p>Eén adres, elke week gelezen: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wij zijn geen leverancier of installateur en kunnen geen offerte maken.</p>
+<h2>Een fout melden</h2><p>Stuur bij een tarief de link naar het tariefblad dat veranderd is, of de link van de rekenhulp met uw invoer. Geen facturen met naam of adres: die hebben we niet nodig. Zie het <a href={route('editorial', lang)}>redactiebeleid</a>.</p>
+<h2>Wat we niet doen</h2><p>We raden geen merk of installateur aan en geven geen persoonlijk belastingadvies. Voor uw situatie kunt u terecht bij de Belastingdienst of een adviseur.</p>
+<h2>De rekenhulp op uw site</h2><p>Huurdersverenigingen, energiecoöperaties en lokale media kunnen de rekenhulp gratis inbouwen: zie <a href={route('widget', lang)}>rekenhulp inbouwen</a>.</p>
+    <h2>Uitgever</h2>
+    <LegalIdentity lang={lang} />
+    <p class="text-sm text-navy-700">Bijgewerkt: <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time>.</p>
+  </div>
+</PageLayout>
