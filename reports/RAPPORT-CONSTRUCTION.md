@@ -8,16 +8,12 @@
 - Domaines LIBRE (passé vierge) au 2026-11-25 : thuisbatterijsom.nl (préférée), rekenthuisbatterij.nl, thuisbatterijuitrekenen.nl, batterijnasalderen.nl, thuisbatterijloontzich.nl.
 - Recherche des paramètres officiels : `reports/recherche-nl-batterij.json` (EB 2026 voté, EB 2027 en projet 8,80 ct HT, Stb. 2025, 17, Stcrt. 2026, 28208, 4 fournisseurs avec tarif 2027 publié).
 
-## Reste
-- Construction (étape 4), contrôles (5), volumes page par page (6), testeurs (7), DOMAINES.md (8).
-
-## État au 2026-11-25 ~21 h (reprise après compaction)
-- 10 pages de contenu (src/content/paginas) + accueil pilier + méthode + services (about, contact, rédaction, widget, embed ×2, légales générées) : 26 pages indexables, build OK.
-- Favicon/logo plein cadre dessinés (batterie blanche, charge orange, coin rouge sur bleu NL), gen-icons + og faits.
-- check-seo/unique/trame/liens à 0 ; check-layout (Playwright) en cours de correction : bascule « Vast/variabel », aide CBS raccourcie, débordement mobile sur thuisbatterij-kosten à trouver, hauteurs 51/61 px à 320 px.
-- Restent : npm run check complet sous verrou, git init + commit, testeurs naïfs, DOMAINES.md.
-- 21 h 10 : npm run check passé jusqu'à check-url-propre (layout 0, sources 0 morte, simulateurs 0, hreflang 0). Corrigé : résumés contenaient du HTML brut (h.src dans Clamp → débordement 179 px), options de fournisseur raccourcies, premier champ des guides remonté. Restent à relancer sous verrou : premier-ecran, droits, copie, nombres, contraste, saisie, regles, motcle (verrou Playwright très encombré : 12 attentes).
-- Preview : `npx astro preview --port 6093 --host 127.0.0.1` (lancé).
+## État au 2026-11-25 ~23 h
+- Étapes 1 à 5 et 8 faites. `npm run check` exit 0 (commit 3f3691b) : seo, unique, trame, liens, layout, sources (39, 0 morte, 1 bloquée aux robots : Coolblue, à vérifier à la main), simulateurs, hreflang, contraste, nombres, saisie, premier-écran, motcle tous à 0 ; vitest 63/63.
+- 26 pages indexables (13 nl + 13 en), 45 HTML au total (noindex, embeds, 404).
+- Testeurs : tour 1 (1ae24a6) 7/7/8 · 7/7/8 · 6/6/8 ; tour 2 (fd155a2) 7/7/8 · 8/8/7 · 7/6/8 ; corrections dans `reports/archives/test-naif-tour*/synthese.md`. Tour 3 lancé sur 3f3691b (captures tb/capt3).
+- Étape 6 : volumes page par page non mesurés (Keyword Planner non utilisé : Chrome partagé) ; requêtes cibles dans le CSV de l'étape 1.
+- Défaut trame trouvé : lien direct du menu (BaseLayout) en text-navy-600 sur bandeau bleu → contraste 1.2:1 dès que navDirect n'est pas vide.
 
 ## Audit réglementaire (§17.4), 2026-11-25
 1. Paramètres confrontés aux sources officielles, URL + date dans params-2026.json : fin du salderen au 2027-01-01 (Stb. 2025, 17, art. V) ; minimum de 50 % du prix kaal jusqu'au 2030-01-01 (art. 2.34 lid 9 Energiewet) ; terugleverkosten par kWh sur la facture (Stcrt. 2026, 28208) ; energiebelasting 2026 0,09161 €/kWh HT (Belastingdienst), 2027 0,088 (sleuteltabel corrigée Belastingplan 2027, statut « wetsvoorstel », affiché comme tel) ; btw 21 % ; kaal CBS 85592NED octobre 2026.
