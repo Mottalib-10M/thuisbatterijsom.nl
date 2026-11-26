@@ -58,8 +58,9 @@ describe('2. Quiz : premier passage lisible', () => {
 
 describe('3. un écart garde son signe', () => {
   it('formatEcart : + pour une hausse, signe moins pour une baisse, rien pour zéro', () => {
-    expect(formatEcart(120)).toMatch(/^\+/);
-    expect(formatEcart(-35)).toMatch(/^[-−]/);
+    // Site néerlandais : « € +120 » (convention nl-NL, exigée par tests/trame-2026-11-25.test.ts) ; le signe reste visible.
+    expect(formatEcart(120)).toMatch(/^\D*\+/);
+    expect(formatEcart(-35)).toMatch(/^\D*[-−]/);
     expect(formatEcart(0)).not.toMatch(/[+\-−]/);
     expect(formatEcart(-1.5, 1, false)).toMatch(/^[-−]1/);
   });

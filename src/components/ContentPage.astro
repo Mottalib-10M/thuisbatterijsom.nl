@@ -58,8 +58,18 @@ const uitgever = nl ? ' (het bedrijf achter deze site), onafhankelijk: geen leve
         <p class="mb-8 text-sm text-navy-700">{nl ? 'Uitgegeven door' : 'Published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{uitgever} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
       </>
     )}
-    <div class="prose prose-slate max-w-none">
-      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} href={homeHref} /></div>)}
-    </div>
+    {page.tool ? (
+      /* Rekenpagina : uitleg en tabellen opgevouwen onder het resultaat (trame 2026-11-25), in de HTML aanwezig. */
+      <details data-fond class="group rounded-xl border border-navy-200 bg-white px-4 py-3">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">{nl ? 'Uitleg en tabellen' : 'Explanation and tables'}<svg class="h-5 w-5 shrink-0 text-navy-500 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" /></svg></summary>
+        <div class="prose prose-slate mt-3 max-w-none">
+          {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} href={homeHref} /></div>)}
+        </div>
+      </details>
+    ) : (
+      <div class="prose prose-slate max-w-none">
+        {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} href={homeHref} /></div>)}
+      </div>
+    )}
   </article>
 </PageLayout>

@@ -26,3 +26,12 @@
 6. Pages relues contre le moteur : chaque chiffre est calculé (h.M / h.P), aucune valeur de paramètre en dur ; mois CBS tiré de P.kaal.maand.
 7. Hypothèses non officielles (rendement 90 %, 15 ans, 6 000 cycles, 200 cycles solaires/an, spread Energy-Charts) dites comme telles sur la page méthode et modifiables.
 Réserve : l'EB 2027 changera si l'Eerste Kamer amende le Belastingplan → mettre à jour params et `status`.
+
+## Portage trame 2026-11-25 (2026-11-26, tour 7)
+- Copiés : mini-etat, MentionExemple, NumberField, Toggle, Sources, clamp, tests trame-2026-11-25 + testeurs-naifs, scripts check-contraste/layout/regles/seo/trame, generate-og-images.
+- Fusionnés : libelles-trame, mini-types, format (localeDe : l'anglais formate « 2,430 », plus « 2.430 » via en-NL), MiniSim, MiniSimAutonome (copiés, rien de propre au site), BaseLayout (5 blocs ; bandeau bleu et lien direct blanc gardés).
+- formatEcart : celui de la trame (« € +120 » en nl, « +€120 » en en) ; test 2026-11-14 assoupli au signe après le symbole (conflit entre les deux tests de la trame sur un site nl).
+- Menu : 3 rubriques par situation (« Ik twijfel over een batterij » · « Ik heb een offerte » · « Ik heb alleen zonnepanelen »), chaque lien en question ; contrôle au build que chaque page y figure. Même regroupement sur l'accueil.
+- Accueil : texte de fond, tableaux fiscaux et exemples repliés dans un <details> ; sources repliées (PageLayout) sur toutes les pages ; texte des pages de calcul replié sous le résultat.
+- Page kosten (URL gardée) : angle propre, le résultat est la hoogste prijs qui se rembourse, l'offre comparée à cette limite, tableau par taille 3–15 kWh.
+- Calculateur : ligne « Min: … » retirée (avec « Minder stroom inkopen ») ; ligne « Haast is niet nodig » sous le verdict.

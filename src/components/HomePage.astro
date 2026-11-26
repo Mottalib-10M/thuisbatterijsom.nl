@@ -8,8 +8,7 @@ import BatterijTool from './tools/BatterijTool';
 import Clamp from './Clamp.astro';
 import { HOME } from '../content/accueil';
 import { route, type Locale } from '../i18n/routes';
-import { label } from '../i18n/nav';
-import { PAGES } from '../lib/guides';
+import { label, navCategories } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
 import { P, type SourceKey } from '../lib/engine/params';
 import { AUTHOR_NAME } from '../data/site-config';
@@ -35,12 +34,16 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
   <div data-outil class="relative -mt-12"><BatterijTool client:load lang={lang} id="accueil" methodHref={route('method', lang)} /></div>
   <p class="mt-4 text-base font-medium"><a href={route('salderingsregeling-zonnepanelen', lang)} class="text-accent-700 underline">{nl ? 'Wat kost het einde van salderen u zonder batterij? Bereken het →' : 'What does the end of net metering cost you without a battery? Work it out →'}</a></p>
   <p class="mt-3 text-sm text-navy-800">{nl ? 'Gratis en onafhankelijk: we verkopen geen batterij en geen contract en vragen geen naam, e-mail of telefoonnummer.' : 'Free and independent: we sell no battery and no contract and ask for no name, email or phone number.'}</p>
-  <p class="mt-8 border-t border-navy-200 pt-4 text-base font-medium text-navy-900">{nl ? 'Het belangrijkste staat hierboven. Hieronder: om na te lezen.' : 'The essentials are above. What follows: for further reading.'}</p>
-  <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mt-3" />
+  <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mt-8 border-t border-navy-200 pt-4" />
   <p class="mt-3 text-sm text-navy-800">{nl ? 'Uitgegeven door' : 'Published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{nl ? ' (het bedrijf achter deze site), onafhankelijk van leveranciers en batterijmerken.' : ' (the company that runs this site), independent of suppliers and battery brands.'} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
-  <nav class="mt-6 rounded-lg border border-navy-200 bg-accent-50 p-4" aria-label={nl ? 'Alle rekenhulpen' : 'All calculators'}>
-    <p class="text-sm font-semibold text-navy-900">{nl ? 'Per vraag een rekenhulp:' : 'One calculator per question:'}</p>
-    <ul class="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">{PAGES.map((p) => <li><a href={route(p.id, lang)} class="text-accent-700 underline">{p[lang].nav}</a></li>)}</ul>
+  <nav class="mt-6 rounded-lg border border-navy-200 bg-accent-50 p-4" aria-label={nl ? 'Rekenhulpen per situatie' : 'Calculators by situation'}>
+    <p class="text-sm font-semibold text-navy-900">{nl ? 'Andere vraag? Kies uw situatie:' : 'Another question? Pick your situation:'}</p>
+    <div class="mt-2 grid gap-4 sm:grid-cols-3">{navCategories(lang).map((c) => <div><p class="text-sm font-semibold text-navy-900">{c.label}</p><ul class="mt-1 space-y-1 text-sm">{c.links.filter((l) => l.href !== path).map((l) => <li><a href={l.href} class="text-accent-700 underline">{l.label}</a></li>)}</ul></div>)}</div>
   </nav>
-  <div class="prose prose-slate mt-6 max-w-none"><Fragment set:html={body} /></div>
+  {/* Texte de fond, tableaux fiscaux et exemples : repliés sous le résultat (trame 2026-11-25 ; testeurs du tour 6 :
+       « accueil long, trop juridique »). Fermé par défaut, présent dans le HTML. */}
+  <details data-fond class="group mt-6 rounded-xl border border-navy-200 bg-white px-4 py-3">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">{nl ? 'Uitleg, tabellen per leverancier en voorbeelden' : 'Explanation, tables by supplier and examples'}<svg class="h-5 w-5 shrink-0 text-navy-500 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" /></svg></summary>
+    <div class="prose prose-slate mt-3 max-w-none"><Fragment set:html={body} /></div>
+  </details>
 </PageLayout>
