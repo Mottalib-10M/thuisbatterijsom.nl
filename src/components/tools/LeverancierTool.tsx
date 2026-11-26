@@ -27,7 +27,6 @@ export default function LeverancierTool({ lang: l, id, methodHref, modus = 'verg
   const gemKosten = P.leveranciers.reduce((a, x) => a + x.kosten, 0) / P.leveranciers.length;
   const form = (
     <>
-      <MentionExemple lang={l} touched={touched} modifiables={1} suppose={T(l, `Voorbeeld: ${P.huishouden.panelen} zonnepanelen bij een gemiddeld verbruik, ${kwh(standaard, l)} teruggeleverd`, `Example: ${P.huishouden.panelen} solar panels with average use, ${kwh(standaard, l)} fed back`)} />
       <NumberField id={`${id}-t`} lang={l} label={T(l, 'Hoeveel stroom levert u per jaar terug?', 'How much power do you feed back per year?')} unit="kWh" value={terug} max={100000} onChange={(x) => { setTerug(x); setTouched({ t: true }); }} help={T(l, 'Op de jaarafrekening: teruglevering normaal plus dal. Weet u het niet? Laat het voorbeeld staan', 'On your annual bill: feed-in normal plus off-peak. Not sure? Keep the example')} />
       <div data-leveranciers>
         <table className="w-full text-sm">
@@ -48,6 +47,7 @@ export default function LeverancierTool({ lang: l, id, methodHref, modus = 'verg
   );
   const result = (
     <>
+      <MentionExemple lang={l} touched={touched} modifiables={1} suppose={T(l, `Voorbeeld: ${P.huishouden.panelen} zonnepanelen bij een gemiddeld verbruik, ${kwh(standaard, l)} teruggeleverd`, `Example: ${P.huishouden.panelen} solar panels with average use, ${kwh(standaard, l)} fed back`)} />
       {modus === 'kosten'
         ? <Head label={T(l, `Terugleverkosten per jaar, gemiddeld`, `Feed-in costs per year, on average`)} value={eur(terug * gemKosten, l)} sub={T(l, `Van ${eur(beste.jaarKosten, l)} bij ${beste.naam} tot ${eur(slechtste.jaarKosten, l)} bij ${slechtste.naam}`, `From ${eur(beste.jaarKosten, l)} at ${beste.naam} to ${eur(slechtste.jaarKosten, l)} at ${slechtste.naam}`)} />
         : <Head label={T(l, 'Zonder batterij krijgt u vanaf 2027 per jaar voor uw teruggeleverde stroom gemiddeld', 'Without a battery, from 2027 you get a year for your exported power on average')} value={ecart(terug * gem, l)} sub={T(l, `Van ${ecart(slechtste.jaarNetto, l)} bij ${slechtste.naam} tot ${ecart(beste.jaarNetto, l)} bij ${beste.naam}`, `From ${ecart(slechtste.jaarNetto, l)} at ${slechtste.naam} to ${ecart(beste.jaarNetto, l)} at ${beste.naam}`)} />}

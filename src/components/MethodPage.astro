@@ -23,7 +23,7 @@ const A = P.batterij.aanname;
   <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {nl ? (
   <div class="prose prose-slate max-w-none">
-    <p>Alle bedragen staan in één bestand, <code>src/data/params-2026.json</code>, gecontroleerd op {h.date(P.retrieved_at)}. Geen pagina typt een getal met de hand: elke tabel en elke zin rekent met dezelfde motor als de rekenhulp.</p>
+    <p>Alle bedragen staan in één centrale lijst, gecontroleerd op {h.date(P.retrieved_at)}. Geen pagina typt een getal met de hand: elke tabel en elke zin rekent met dezelfde motor als de rekenhulp.</p>
     <h2>1. Zonnebalans per jaar</h2>
     <p>Opbrengst = aantal panelen × {h.num(P.huishouden.opbrengst_per_paneel)} kWh (Milieu Centraal). Direct verbruik = {h.pct(P.huishouden.zelfverbruik)} van de opbrengst, nooit meer dan het verbruik. Overschot = opbrengst min direct verbruik. Tekort = verbruik min direct verbruik: wat u nog uit het net haalt. Voorbeeld: {h.num(P.huishouden.panelen)} panelen geven {h.num(r.productie)} kWh, overschot {h.num(r.overschot)} kWh, tekort {h.num(r.tekort)} kWh.</p>
     <h2>2. Wat de batterij verschuift</h2>
@@ -37,15 +37,15 @@ const A = P.batterij.aanname;
     <p>Terugverdientijd = prijs ÷ opbrengst per jaar vanaf 2027. Levensduur = {h.num(A.levensduur_jaar)} jaar; met hooguit één cyclus per dag blijft dat binnen de {h.num(A.cycli)} cycli die gangbare garanties dekken. Hoogste prijs = opbrengst per jaar × levensduur. Rendement, levensduur, cycli en zonnecycli zijn aannames, geen officiële cijfers; u kunt ze in de rekenhulp aanpassen.</p>
     <h2>6. Wat we niet meenemen</h2>
     <ul><li>Prijsstijgingen of -dalingen na 2027: niemand kent ze.</li><li>Tijdsafhankelijke nettarieven: de ACM werkt eraan vanaf 2029, de bedragen liggen niet vast.</li><li>Abonnementen voor de sturing: trek ze zelf af van de opbrengst.</li><li>Subsidies en btw-teruggave: alleen in uitzonderlijke gevallen.</li></ul>
-    <h2>7. Tests</h2>
-    <p>De motor heeft automatische tests: geen opslag zonder overschot, geen opbrengst in 2026 behalve verlies, opbrengst stijgt met een lagere netto vergoeding, afvlakking bij grotere capaciteit, all-in prijs gelijk aan de formule. Een wijziging die ze niet doorstaat, wordt niet gepubliceerd.</p>
+    <h2>7. Hoe we fouten voorkomen</h2>
+    <p>De berekening wordt automatisch gecontroleerd: geen opslag zonder overschot, geen opbrengst in 2026 behalve verlies, opbrengst stijgt met een lagere netto vergoeding, afvlakking bij grotere capaciteit, all-in prijs gelijk aan de formule. Een wijziging die ze niet doorstaat, wordt niet gepubliceerd.</p>
     <h2>8. Bronnen</h2>
     <ul>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label.nl}</a>{s.published ? `, gepubliceerd ${h.date(s.published)}` : ''}, gelezen {h.date(P.retrieved_at)}</li>)}</ul>
     <p>Fout gezien? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
   </div>
   ) : (
   <div class="prose prose-slate max-w-none">
-    <p>All figures live in one file, <code>src/data/params-2026.json</code>, checked on {h.date(P.retrieved_at)}. No page types a number by hand: every table and sentence uses the same engine as the calculator.</p>
+    <p>All figures live in one central list, checked on {h.date(P.retrieved_at)}. No page types a number by hand: every table and sentence uses the same engine as the calculator.</p>
     <h2>1. Yearly solar balance</h2>
     <p>Yield = number of panels × {h.num(P.huishouden.opbrengst_per_paneel)} kWh (Milieu Centraal). Direct use = {h.pct(P.huishouden.zelfverbruik)} of yield, never more than consumption. Surplus = yield minus direct use. Shortfall = consumption minus direct use: what you still import. Example: {h.num(P.huishouden.panelen)} panels give {h.num(r.productie)} kWh, surplus {h.num(r.overschot)} kWh, shortfall {h.num(r.tekort)} kWh.</p>
     <h2>2. What the battery shifts</h2>
@@ -59,8 +59,8 @@ const A = P.batterij.aanname;
     <p>Payback = price ÷ yearly gain from 2027. Lifetime = {h.num(A.levensduur_jaar)} years; at most one cycle a day keeps that within the {h.num(A.cycli)} cycles common warranties cover. Highest price = yearly gain × lifetime. Efficiency, lifetime, cycles and solar cycles are assumptions, not official figures; you can change them in the calculator.</p>
     <h2>6. What we leave out</h2>
     <ul><li>Price rises or falls after 2027: nobody knows them.</li><li>Time-of-use network tariffs: the ACM is working on them from 2029, amounts are not set.</li><li>Subscriptions for control: subtract them from the gain yourself.</li><li>Subsidies and VAT refunds: only in exceptional cases.</li></ul>
-    <h2>7. Tests</h2>
-    <p>The engine has automated tests: no storage without a surplus, no gain in 2026 except a loss, gain rises with a lower net tariff, flattening at larger capacity, all-in price equal to the formula. A change that fails them is not published.</p>
+    <h2>7. How we prevent errors</h2>
+    <p>The calculation is checked automatically: no storage without a surplus, no gain in 2026 except a loss, gain rises with a lower net tariff, flattening at larger capacity, all-in price equal to the formula. A change that fails them is not published.</p>
     <h2>8. Sources</h2>
     <ul>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label.en}</a>{s.published ? `, published ${h.date(s.published)}` : ''}, retrieved {h.date(P.retrieved_at)}</li>)}</ul>
     <p>Spotted an error? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>

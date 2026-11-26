@@ -17,7 +17,7 @@ export default (l: L): MiniSpec => ({
     const basis = { verbruik: P.huishouden.verbruik, panelen: v.p, capaciteit: v.c, prijs: 0, netto: gemiddeldNetto() };
     const zon = batterij(basis), slim = batterij({ ...basis, dynamisch: true, spread: v.s / 100 });
     return {
-      head: [T(l, 'Extra per jaar met slim sturen', 'Extra per year with smart control'), eur(slim.dyn, l)],
+      head: [T(l, 'Extra per jaar met slim sturen', 'Extra per year with smart control'), eur(Math.round(slim.perJaar) - Math.round(zon.perJaar), l)],
       rows: [
         [T(l, 'Alleen zonnestroom opslaan', 'Storing solar power only'), eur(zon.perJaar, l)],
         [T(l, 'Zonnestroom plus handelen op uurprijzen', 'Solar plus trading on hourly prices'), eur(slim.perJaar, l)],

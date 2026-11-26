@@ -30,14 +30,14 @@ export default function VergelijkTool({ lang: l, id, methodHref }: Props) {
   );
   const form = (
     <>
-      <MentionExemple lang={l} touched={touched} modifiables={10} suppose={T(l, 'Voorbeeld: twee batterijen van 5 en 10 kWh; vul de gegevens van de offertes in', 'Example: two batteries of 5 and 10 kWh; enter the figures from your quotes')} />
       {veld('A', a, setA)}
       {veld('B', b, setB)}
     </>
   );
   const result = (
     <>
-      <Head label={T(l, 'Goedkoopste per geleverde kWh', 'Cheapest per kWh delivered')} value={T(l, `Batterij ${goedkoper}`, `Battery ${goedkoper}`)} rappel={goedkoper} sub={T(l, `${ct(Math.min(ka.perKwh, kb.perKwh), l)} per kWh over de garantie`, `${ct(Math.min(ka.perKwh, kb.perKwh), l)} per kWh over the warranty`)} />
+      <MentionExemple lang={l} touched={touched} modifiables={10} suppose={T(l, 'Voorbeeld: twee batterijen van 5 en 10 kWh; vul de gegevens van de offertes in', 'Example: two batteries of 5 and 10 kWh; enter the figures from your quotes')} />
+      <Head label={Math.min(ka.perKwh, kb.perKwh) > waarde ? T(l, 'Geen van beide verdient zich terug; minst duur per geleverde kWh', 'Neither pays back; least dear per kWh delivered') : T(l, 'Goedkoopste per geleverde kWh', 'Cheapest per kWh delivered')} value={T(l, `Batterij ${goedkoper}`, `Battery ${goedkoper}`)} rappel={goedkoper} sub={T(l, `${ct(Math.min(ka.perKwh, kb.perKwh), l)} per kWh over de garantie`, `${ct(Math.min(ka.perKwh, kb.perKwh), l)} per kWh over the warranty`)} />
       <Rows rows={[
         [T(l, 'A: geleverd over de garantie', 'A: delivered over the warranty'), kwh(ka.doorvoer, l)],
         [T(l, 'A: prijs per geleverde kWh', 'A: price per kWh delivered'), ct(ka.perKwh, l), true],

@@ -22,7 +22,6 @@ export default function SalderenTool({ lang: l, id, methodHref }: Props) {
   const s = salderen({ verbruik, panelen: pan, netto });
   const form = (
     <>
-      <MentionExemple lang={l} touched={touched} modifiables={3} suppose={T(l, `Voorbeeld: gemiddeld huishouden (${kwh(P.huishouden.verbruik, l)}) met ${P.huishouden.panelen} zonnepanelen`, `Example: average household (${kwh(P.huishouden.verbruik, l)}) with ${P.huishouden.panelen} solar panels`)} />
       <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <NumberField id={`${id}-v`} lang={l} label={T(l, 'Uw stroomverbruik per jaar', 'Your electricity use per year')} unit="kWh" value={verbruik} max={50000} onChange={(x) => { setVerbruik(x); setTouched((t) => ({ ...t, v: true })); }} help={T(l, 'Alles wat u verbruikt, ook de eigen zonnestroom', 'Everything you use, own solar power included')} />
         <NumberField id={`${id}-p`} lang={l} label={T(l, 'Aantal zonnepanelen', 'Number of solar panels')} value={pan} max={100} onChange={(x) => { setPan(x); setTouched((t) => ({ ...t, p: true })); }} help={T(l, `Elk paneel ≈ ${kwh(P.huishouden.opbrengst_per_paneel, l)} per jaar`, `Each panel ≈ ${kwh(P.huishouden.opbrengst_per_paneel, l)} a year`)} />
@@ -33,12 +32,14 @@ export default function SalderenTool({ lang: l, id, methodHref }: Props) {
   );
   const result = (
     <>
-      <Head label={T(l, 'Wat u per jaar misloopt vanaf 2027', 'What you lose per year from 2027')} value={ecart(s.verschil, l)} sub={T(l, `Uw teruglevering is ${eur(s.waarde2026, l)} waard in 2026 en ${eur(s.waarde2027, l)} in 2027`, `Your feed-in is worth ${eur(s.waarde2026, l)} in 2026 and ${eur(s.waarde2027, l)} in 2027`)} />
+      <MentionExemple lang={l} touched={touched} modifiables={3} suppose={T(l, `Voorbeeld: gemiddeld huishouden (${kwh(P.huishouden.verbruik, l)}) met ${P.huishouden.panelen} zonnepanelen`, `Example: average household (${kwh(P.huishouden.verbruik, l)}) with ${P.huishouden.panelen} solar panels`)} />
+      <Head label={T(l, 'Zoveel minder krijgt u vanaf 2027 per jaar voor uw zonnestroom', 'This much less you get each year from 2027 for your solar power')} value={eur(Math.max(0, -s.verschil), l)} sub={T(l, `Uw teruglevering is ${eur(s.waarde2026, l)} waard in 2026 en ${eur(s.waarde2027, l)} in 2027`, `Your feed-in is worth ${eur(s.waarde2026, l)} in 2026 and ${eur(s.waarde2027, l)} in 2027`)} />
       <Rows rows={[
         [T(l, 'Opgewekt per jaar', 'Generated per year'), kwh(s.productie, l)],
         [T(l, 'Direct zelf verbruikt (≈ 30%)', 'Used straight away (≈ 30%)'), kwh(s.direct, l)],
         [T(l, 'Teruggeleverd', 'Fed back'), kwh(s.overschot, l)],
         [T(l, '2026: gesaldeerd tegen de volle prijs', '2026: netted at the full price'), `${kwh(s.gesaldeerd, l)} × ${ct(allIn('2026'), l)}`],
+        ...(s.overschot > s.gesaldeerd ? [[T(l, '2026: de rest tegen de netto vergoeding', '2026: the rest at the net tariff'), `${kwh(s.overschot - s.gesaldeerd, l)} × ${ct(netto, l)}`] as [string, string]] : []),
         [T(l, '2027: alles tegen de netto vergoeding', '2027: everything at the net tariff'), `${kwh(s.overschot, l)} × ${ct(netto, l)}`],
         [T(l, 'Verschil per jaar', 'Difference per year'), ecart(s.verschil, l), true],
       ]} />
