@@ -82,7 +82,8 @@ export function Head({ label, value, sub, rappel, verdict = false, reponse }: { 
   reponse?: string }) {
   const report = useContext(ChiffreCle);
   const { enExemple, lang } = useContext(EnExemple);
-  useEffect(() => { report?.({ label, value: rappel ?? reponse ?? value }); }, [report, label, value, rappel, reponse]);
+  // Site (défaut de la trame, captures tour 9) : avec `reponse`, `label` est le seuil ; la ligne de rappel montrait « Levensduur : Nee, … ».
+  useEffect(() => { report?.({ label: reponse && !rappel ? '' : label, value: rappel ?? reponse ?? value }); }, [report, label, value, rappel, reponse]);
   const masque = verdict && enExemple;
   if (reponse && !masque) return (
     <>
