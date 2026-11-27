@@ -17,7 +17,8 @@ import { formatEcart, formatNumber, localeDe, parseLocaleNumber } from '../src/l
 import { optionsDe, valeurRetenue } from '../src/lib/mini-etat';
 import { LOCALE_TAG } from '../src/data/site-config';
 
-const ETATS = [{ value: '1', label: 'Texas' }, { value: '2', label: 'Ohio' }, { value: '3', label: 'Florida' }];
+// Six États : au-delà de 5 options, un choix vide reste une liste (2026-11-26 : 5 au plus → des boutons).
+const ETATS = [{ value: '1', label: 'Texas' }, { value: '2', label: 'Ohio' }, { value: '3', label: 'Florida' }, { value: '4', label: 'Iowa' }, { value: '5', label: 'Utah' }, { value: '6', label: 'Maine' }];
 const appels: Array<Record<string, number>> = [];
 const autre: { spec: unknown } = { spec: null };
 afterEach(() => { autre.spec = null; appels.length = 0; });
@@ -38,9 +39,9 @@ const { default: NumberField } = await import('../src/components/ui/NumberField'
 
 describe('2. mention d’exemple selon les champs', () => {
   it('listes seules, chiffres seuls, les deux', () => {
-    expect(mentionExemple('en', [{ options: [] }, { options: [] }])).toEqual({ titre: 'Example answers', aide: 'Pick your own answers above to see your result.' });
-    expect(mentionExemple('en', [{}])).toEqual({ titre: 'Example figures', aide: 'Type your own figures above to see your result.' });
-    expect(mentionExemple('en', [{}, { options: [] }]).aide).toBe('Change the answers above to see your own result.');
+    expect(mentionExemple('en', [{ options: [] }, { options: [] }])).toEqual({ titre: 'Example answers', aide: 'Change the answers to see your own result.' });
+    expect(mentionExemple('en', [{}])).toEqual({ titre: 'Example figures', aide: 'Change the figures to see your own result.' });
+    expect(mentionExemple('en', [{}, { options: [] }]).aide).toBe('Change the answers to see your own result.');
     expect(mentionExemple('en', [{ options: [] }], 'Example for a partner in Ohio').titre).toBe('Example for a partner in Ohio');
   });
   it('une question Oui/Non ne parle jamais de « Zahl » (steuernselbststaendige.de)', () => {
@@ -67,7 +68,7 @@ describe('3. choix vide, mémoire, page d’un État', () => {
       expect(h).toMatch(/data-fixe[^>]*><span>Showing Ohio on this page\.<\/span><button type="button" data-changer[^>]*>Change<\/button>/);
       expect(h).toContain('Order in Ohio');
       expect(h).not.toMatch(/Set by this page|change any figure/i);
-      expect(h).toContain('Example answers</strong>. Pick your own answers above to see your result.');
+      expect(h).toContain('Example answers</strong>. Change the answers to see your own result.');
     }
   });
   it('mémoire : valeur retenue relue seulement si elle est valable ; option vide ajoutée une fois', () => {
@@ -77,8 +78,8 @@ describe('3. choix vide, mémoire, page d’un État', () => {
     expect(valeurRetenue(st, null)).toBeUndefined();
     expect(valeurRetenue(st, '0')).toBeUndefined();
     expect(valeurRetenue({ id: 'n', label: 'N', def: 0 }, '1200')).toBe(1200);
-    expect(optionsDe(st)!.map((o) => o.value)).toEqual(['0', '1', '2', '3']);
-    expect(optionsDe({ ...st, options: [{ value: '0', label: 'X' }, ...ETATS] })!).toHaveLength(4);
+    expect(optionsDe(st)!.map((o) => o.value)).toEqual(['0', '1', '2', '3', '4', '5', '6']);
+    expect(optionsDe({ ...st, options: [{ value: '0', label: 'X' }, ...ETATS] })!).toHaveLength(7);
   });
   it('stockage absent ou bloqué : le rendu ne casse pas (node n’a pas de localStorage)', () => {
     expect(() => renderToStaticMarkup(createElement(MiniSim, { kind: 'k', lang: 'en', defaults: { st: 1 } }))).not.toThrow();
@@ -89,8 +90,8 @@ describe('4. replis « Details » et « Sources » sous le résultat', () => {
   it('fermés par défaut, contenu dans le HTML', () => {
     for (const C of [MiniSim, MiniSimAutonome]) {
       const h = renderToStaticMarkup(createElement(C, { kind: 'k', lang: 'en', defaults: { st: 1 } }));
-      expect(h).toMatch(/<details data-details="true"[^>]*><summary[^>]*>Details<\/summary>/);
-      expect(h).toMatch(/<details data-sources="true"[^>]*><summary[^>]*>Sources<\/summary>[\s\S]*read on 25 November 2026/);
+      expect(h).toMatch(/<details data-details="true"[^>]*><summary[^>]*>Details(?:<svg[\s\S]*?<\/svg>)?<\/summary>/); // 2026-11-27 : chevron
+      expect(h).toMatch(/<details data-sources="true"[^>]*><summary[^>]*>Sources(?:<svg[\s\S]*?<\/svg>)?<\/summary>[\s\S]*read on 25 November 2026/);
       expect(h).not.toMatch(/<details[^>]*data-(details|sources)[^>]*\bopen/);
     }
   });

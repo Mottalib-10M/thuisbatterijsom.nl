@@ -16,3 +16,5 @@ export const leverancierOpties = (l: L) => [
   { value: 'eigen', label: T(l, 'Ander contract', 'Other contract') },
 ];
 export const nettoVan = (keuze: string, eigen: number) => keuze === 'eigen' ? eigen : keuze === 'gem' ? gemiddeldNetto() : nettoTerug(P.leveranciers.find((x) => x.id === keuze) ?? P.leveranciers[0]);
+/** Links voor de « volgende stap » onder het resultaat (route() is server-side : de pagina geeft ze mee). */
+export type Liens = { home?: string; kosten?: string; terug?: string; dyn?: string; vergoeding?: string };

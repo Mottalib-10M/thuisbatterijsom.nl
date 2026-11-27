@@ -148,7 +148,18 @@ ISO_DATE = re.compile(r'\b20\d{2}-\d{2}-\d{2}\b')
 # l'élément <time> daté qu'il faut trouver, en haut comme en bas.
 TIME_DATE = re.compile(r'<time[^>]+datetime="20\d{2}-\d{2}-\d{2}', re.I)
 # Champ de simulateur dans le <main> (même définition que check-simulateurs.py).
-SIMU_INPUT = re.compile(r'<input\b(?![^>]*type="(?:hidden|search|checkbox|radio|submit|button)")[^>]*>|<select\b|<button\b[^>]*\baria-pressed=|role="slider"', re.I)
+# 2026-11-26 (défauts de la vague de portage, point 4) : un lien vers l'outil qui porte la valeur de la page
+# (`data-lien-outil`, « /tool/?debt=30000 », §9.3) tient lieu de simulateur, comme dans check-simulateurs : la page
+# n'est pas une « page de lecture » à date en haut.
+SIMU_INPUT = re.compile(r'<input\b(?![^>]*type="(?:hidden|search|checkbox|radio|submit|button)")[^>]*>|<select\b|<button\b[^>]*\baria-pressed=|role="slider"'
+                        r'|<a\b(?=[^>]*\bdata-lien-outil\b)[^>]*\bhref="[^"]*\?[^"]*=', re.I)
+
+
+# Mots de position (19 langues de libelles-trame) : interdits dans les libellés de la trame (2026-11-26).
+POSITION = re.compile(
+    r'\b(?:above|below|ci-dessus|ci-dessous|plus haut|plus bas|oben|unten|obigen|hierboven|hieronder|arriba|abajo'
+    r'|sopra|sotto|acima|abaixo|powyżej|poniżej|ovan|nedan|ovenfor|nedenfor|yllä|alla olevi\w*|yukarı\w*|aşağı\w*'
+    r'|di atas|di bawah|παραπάνω|παρακάτω)\b|위에|아래|上方|下方|上で|上に|下に|أعلاه|أدناه', re.I)
 
 
 def _norm(t: str) -> str:
@@ -458,6 +469,16 @@ for f in sorted(x for x in glob.glob(f'{site}/{sortie}/**/index.html', recursive
         for nom, motif in FOOTER_LINKS.items():
             if not re.search(rf'href="[^"]*{motif}', foot, re.I):
                 flags.append(f'pied sans lien {nom}')
+
+    # ---- §17.9 : un libellé de trame ne dit jamais où se trouve un autre élément (2026-11-26) ----
+    # « Type your own figures above » alors que les champs sont à côté (ordinateur) ou dessous (outil du site) :
+    # 3 testeurs sur 3 sur debtoptionscheck.co.uk. On lit la mention d'exemple, l'invite, la mémoire, la ligne fixe.
+    for _bloc in re.findall(r'<(p|div|span)\b[^>]*\bdata-(?:exemple|attente|memoire|fixe|en-direct)\b[^>]*>(.*?)</\1>', doc, re.S):
+        _t = html.unescape(strip_tags(_bloc[1]))
+        _m = POSITION.search(_t)
+        if _m:
+            flags.append(f'libellé de trame qui suppose une mise en page (« {_m.group(0)} ») : « {_t.strip()[:70]} » — '
+                         'dire quoi faire, jamais où (libelles-trame.ts, §17.9)')
 
     # ---- §10.1 marqueurs de template ------------------------------------
     marqueurs = [nom for nom, motif in TEMPLATE_MARKERS.items()

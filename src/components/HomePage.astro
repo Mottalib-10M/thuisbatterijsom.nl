@@ -6,6 +6,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import BatterijTool from './tools/BatterijTool';
 import Clamp from './Clamp.astro';
+import { exempleEnLigne } from '../lib/exemple-page';
 import { HOME } from '../content/accueil';
 import { route, type Locale } from '../i18n/routes';
 import { label, navCategories } from '../i18n/nav';
@@ -19,7 +20,7 @@ const x = HOME[lang];
 const H = helpers(lang);
 const nl = lang === 'nl';
 const path = route('home', lang);
-const resume = x.resume(H);
+const resume = exempleEnLigne(x.resume(H), 'batterij', lang); // rekenvoorbeeld tussen <!--ex--> en <!--/ex-->
 const body = x.body(H);
 const faqs = x.faqs(H);
 const keys: SourceKey[] = ['stb2025', 'stcrt2026', 'rijksSalderen', 'rijksRekening', 'belastingdienstEB', 'sleuteltabel2027', 'eersteKamer', 'btwBatterij', 'cbs', 'mcBatterij', 'mcPanelen', 'mcVerbruik', 'cbBatterij', 'essent', 'delta', 'innova', 'coolblue'];
@@ -31,7 +32,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
     <h1 class="text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base max-sm:text-[0.95rem] sm:text-lg">{x.intro}</p>
   </header>
-  <div data-outil class="relative -mt-12"><BatterijTool client:load lang={lang} id="accueil" methodHref={route('method', lang)} /></div>
+  <div data-outil class="relative -mt-12"><BatterijTool client:load lang={lang} id="accueil" methodHref={route('method', lang)} liens={{ kosten: route('thuisbatterij-kosten', lang), terug: route('terugleverkosten', lang) }} /></div>
   <p class="mt-4 text-base font-medium"><a href={route('salderingsregeling-zonnepanelen', lang)} class="text-accent-700 underline">{nl ? 'Wat kost het einde van salderen u zonder batterij? Bereken het →' : 'What does the end of net metering cost you without a battery? Work it out →'}</a></p>
   <p class="mt-3 text-sm text-navy-800">{nl ? 'Gratis en onafhankelijk: we verkopen geen batterij en geen contract en vragen geen naam, e-mail of telefoonnummer.' : 'Free and independent: we sell no battery and no contract and ask for no name, email or phone number.'}</p>
   <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mt-8 border-t border-navy-200 pt-4" />

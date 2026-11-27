@@ -3,9 +3,15 @@ import { formatNumber, nombreBrut, parseLocaleNumber } from '../../lib/format';
 
 interface Props { id: string; label: string; value: number; onChange: (v: number) => void; unit?: string; min?: number; max?: number; help?: string; className?: string; decimals?: number;
   /** Langue de la page (2026-11-25) : « 2,430 » en anglais, « 2.430 » en néerlandais, à l'affichage comme à la lecture. */
-  lang?: string }
+  lang?: string;
+  /** 2026-11-26 : `groupe={false}` pour une année ou un code (« 2026 », pas « 2,026 »). */
+  groupe?: boolean }
 
-export default function NumberField({ id, label, value, onChange, unit = '', min = 0, max = 10_000_000, help, className = '', decimals = 0, lang }: Props) {
+/** Marge droite selon la longueur de l'unité : `pr-14` fixe laissait « €/month » recouvrir le dernier chiffre tapé
+ *  (défauts 40, 46 ; correctif de visabyincome.com 66cd81d). */
+export const margeUnite = (unit: string) => `${unit.length * 0.5 + 1.25}rem`;
+
+export default function NumberField({ id, label, value, onChange, unit = '', min = 0, max = 10_000_000, help, className = '', decimals = 0, lang, groupe = true }: Props) {
   const [focused, setFocused] = useState(false);
   const [raw, setRaw] = useState('');
   const [over, setOver] = useState(false);
@@ -15,7 +21,7 @@ export default function NumberField({ id, label, value, onChange, unit = '', min
   const selectPending = useRef(false);
   const guardMouseUp = useRef(false);
   useLayoutEffect(() => { if (selectPending.current) { selectPending.current = false; input.current?.select(); } });
-  const display = focused ? raw : (value === 0 ? '' : formatNumber(value, Number.isInteger(value) ? 0 : decimals, lang)); // « 6 semaines », pas « 6.0 » (travel-vaccines, 2026-10-24)
+  const display = focused ? raw : (value === 0 ? '' : groupe ? formatNumber(value, Number.isInteger(value) ? 0 : decimals, lang) : nombreBrut(value, lang)); // « 6 semaines », pas « 6.0 » (travel-vaccines, 2026-10-24)
   const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     const filtered = e.target.value.replace(/[^0-9.,\s-]/g, '');
     setRaw(filtered);
@@ -31,7 +37,8 @@ export default function NumberField({ id, label, value, onChange, unit = '', min
       <label htmlFor={id} className="mb-1 block text-sm font-medium text-navy-700">{label}</label>
       <div className="relative self-start">
         <input ref={input} id={id} onMouseUp={(e) => { if (guardMouseUp.current) { guardMouseUp.current = false; e.preventDefault(); } }} type="text" inputMode="decimal" data-max={max} value={display} onChange={handleChange} onFocus={handleFocus} onBlur={handleBlur} placeholder="0" aria-describedby={help || over ? `${id}-help` : undefined}
-          className={`tabular-nums w-full rounded-lg border border-navy-300 bg-white h-12 px-4 ${unit ? 'pr-14' : ''} text-right text-lg text-navy-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20`} />
+          className={`tabular-nums w-full rounded-lg border border-navy-300 bg-white h-12 px-4 text-right text-lg text-navy-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20`}
+          style={unit ? { paddingRight: margeUnite(unit) } : undefined} />
         {unit && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-navy-500" aria-hidden="true">{unit}</span>}
       </div>
       {over

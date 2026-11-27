@@ -5,11 +5,13 @@ import LeverancierTool from './LeverancierTool';
 import SalderenTool from './SalderenTool';
 import VergelijkTool from './VergelijkTool';
 import type { Tool } from '../../lib/guide-types';
+import { route } from '../../i18n/routes';
 interface Props { tool: Tool; lang: 'nl' | 'en'; id: string; opts?: Record<string, unknown>; methodHref?: string }
 const { tool, lang, id, opts = {}, methodHref } = Astro.props;
 const o = opts as any;
+const liens = { kosten: route('thuisbatterij-kosten', lang), terug: route('terugleverkosten', lang), vergoeding: route('terugleververgoeding', lang), home: route('home', lang), dyn: route('dynamisch-energiecontract', lang) };
 ---
-{tool === 'batterij' && <BatterijTool client:load lang={lang} id={id} methodHref={methodHref} {...o} />}
-{tool === 'leverancier' && <LeverancierTool client:load lang={lang} id={id} methodHref={methodHref} {...o} />}
-{tool === 'salderen' && <SalderenTool client:load lang={lang} id={id} methodHref={methodHref} />}
-{tool === 'vergelijk' && <VergelijkTool client:load lang={lang} id={id} methodHref={methodHref} />}
+{tool === 'batterij' && <BatterijTool client:load lang={lang} id={id} methodHref={methodHref} liens={liens} {...o} />}
+{tool === 'leverancier' && <LeverancierTool client:load lang={lang} id={id} methodHref={methodHref} liens={liens} {...o} />}
+{tool === 'salderen' && <SalderenTool client:load lang={lang} id={id} methodHref={methodHref} liens={liens} />}
+{tool === 'vergelijk' && <VergelijkTool client:load lang={lang} id={id} methodHref={methodHref} liens={liens} />}

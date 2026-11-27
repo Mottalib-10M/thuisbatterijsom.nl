@@ -8,18 +8,18 @@ import { useEffect, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import Toggle from '../ui/Toggle';
-import { Shell, Head, Rows, Note } from '../calc/kit';
-import MentionExemple from '../calc/MentionExemple';
+import { Shell, Head, Rows, Note, EtapeSuivante } from '../calc/kit';
+import { annoncerSaisie } from '../../lib/mini-etat';
 import { batterij, maxPrijs } from '../../lib/engine/batterij';
 import { P } from '../../lib/engine/params';
 import { readParams, num, str, updateURL } from '../../lib/url-state';
-import { T, eur, ecart, kwh, ct, jaren, leverancierOpties, nettoVan, type L } from './common';
+import { T, eur, ecart, kwh, ct, jaren, leverancierOpties, nettoVan, type L, type Liens } from './common';
 
-interface Props { lang: L; id: string; methodHref?: string; modus?: 'standaard' | 'capaciteit' | 'zonderPanelen' | 'prijs'; capaciteit?: number; prijs?: number; dynamisch?: boolean; panelen?: number }
+interface Props { lang: L; id: string; methodHref?: string; liens?: Liens; modus?: 'standaard' | 'capaciteit' | 'zonderPanelen' | 'prijs'; capaciteit?: number; prijs?: number; dynamisch?: boolean; panelen?: number }
 const A = P.batterij.aanname;
 
 const maand = (l: L) => new Date(`${P.kaal.maand}-01T12:00:00Z`).toLocaleDateString(l === 'en' ? 'en-GB' : 'nl-NL', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaard', capaciteit = 5, prijs = 5000, dynamisch = false, panelen = P.huishouden.panelen }: Props) {
+export default function BatterijTool({ lang: l, id, methodHref, liens = {}, modus = 'standaard', capaciteit = 5, prijs = 5000, dynamisch = false, panelen = P.huishouden.panelen }: Props) {
   const [verbruik, setVerbruik] = useState(P.huishouden.verbruik);
   const [pan, setPan] = useState(panelen);
   const [cap, setCap] = useState(capaciteit);
@@ -32,6 +32,8 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
   const [duur, setDuur] = useState(A.levensduur_jaar);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const t = (k: string) => setTouched((x) => ({ ...x, [k]: true }));
+  // Een <Exemple> van de pagina (tekst in het citeerbare blok) verdwijnt bij de eerste invoer (trame 2026-11-27).
+  useEffect(() => { if (Object.values(touched).some(Boolean)) annoncerSaisie('batterij'); }, [touched]);
   useEffect(() => {
     const sp = readParams(window.location.search);
     if (!sp.has('cap')) return;
@@ -44,15 +46,22 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
   const netto = nettoVan(lev, eigen / 100);
   const basis = { verbruik, panelen: pan, prijs: kost, netto, kaalExcl: kaalCt / 100, rendement: rend / 100, levensduur: duur, dynamisch: contract === 'dyn' };
   const r = batterij({ ...basis, capaciteit: cap });
-  const verdict = r.terugverdiend
-    ? T(l, `Terugverdiend na ${jaren(r.terugverdientijd, l)}, binnen de levensduur van ${duur} jaar.`, `Pays back after ${jaren(r.terugverdientijd, l)}, within its ${duur}-year life.`)
-    : T(l, `Bij deze prijs verdient de batterij zich niet terug: u legt er ${eur(-r.saldoLevensduur, l)} op toe. Advies: betaal hooguit ${eur(maxPrijs(r.perJaar, duur), l)} voor deze batterij. Een batterij loont vooral bij veel stroomverbruik in de avond (warmtepomp, elektrische auto).`, `At this price the battery does not pay back: you are ${eur(-r.saldoLevensduur, l)} out of pocket. Advice: pay at most ${eur(maxPrijs(r.perJaar, duur), l)} for this battery. It pays mainly with high evening use (heat pump, EV).`);
+  const verdict = T(l, `U legt er ${eur(-r.saldoLevensduur, l)} op toe. Betaal hooguit ${eur(maxPrijs(r.perJaar, duur), l)} voor deze batterij.`, `You are ${eur(-r.saldoLevensduur, l)} out of pocket. Pay at most ${eur(maxPrijs(r.perJaar, duur), l)} for this battery.`);
+  const reponse = r.terugverdiend ? T(l, `Ja, terugverdiend na ${jaren(r.terugverdientijd, l)}`, `Yes, pays back after ${jaren(r.terugverdientijd, l)}`)
+    : Number.isFinite(r.terugverdientijd) ? T(l, `Nee, pas terugverdiend na ${jaren(r.terugverdientijd, l)}`, `No, pays back only after ${jaren(r.terugverdientijd, l)}`)
+    : T(l, 'Nee, nooit terugverdiend', 'No, never pays back');
+  // Regel 2026-11-27 : eerst het geld (wat u ontvangt, dan het saldo), hooguit 3 regels.
   const rows: Array<[string, string] | [string, string, boolean]> = [
-    [T(l, 'Zonnestroom die de batterij per jaar opslaat', 'Solar power the battery stores per year'), kwh(r.geladen, l)],
-    ...(contract === 'dyn' ? [[T(l, 'Laden en ontladen op uurprijzen', 'Charging and discharging on hourly prices'), eur(r.dyn, l)] as [string, string]] : []),
     [T(l, 'Opbrengst per jaar vanaf 2027', 'Gain per year from 2027'), eur(r.perJaar, l), true],
+    ...(contract === 'dyn' ? [[T(l, 'waarvan laden en ontladen op uurprijzen', 'of which charging on hourly prices'), eur(r.dyn, l)] as [string, string]] : []),
     [T(l, `Saldo na ${duur} jaar`, `Balance after ${duur} years`), ecart(r.saldoLevensduur, l), true],
   ];
+  // Banc 2026-11-27 : 4.100 kWh getypt, uitkomst onveranderd (de batterij was al vol). Zeggen welke grens telt.
+  const grens = r.geladen >= cap * A.zonnecycli_per_jaar - 0.5 ? T(l, `de batterij is dan vol (${kwh(cap, l)} × ${A.zonnecycli_per_jaar} zonnige dagen), dus meer verbruik of meer panelen veranderen de uitkomst niet`, `the battery is then full (${kwh(cap, l)} × ${A.zonnecycli_per_jaar} sunny days), so more use or more panels do not change the result`)
+    : r.geladen >= r.overschot - 0.5 ? T(l, 'meer kan niet: dat is uw hele zonne-overschot', 'that is your whole solar surplus')
+    : T(l, "meer kan niet: dat is wat u 's avonds en 's nachts nog inkoopt", 'that is what you still buy in the evening and at night');
+  const opgeslagen = T(l, `De batterij slaat ${kwh(r.geladen, l)} zonnestroom per jaar op; ${grens}.`, `The battery stores ${kwh(r.geladen, l)} of solar power a year; ${grens}.`);
+  const haast = T(l, 'Haast is niet nodig: tot 1 januari 2027 saldeert u nog. Tot die tijd levert een batterij bijna niets op.', 'No need to hurry: until 1 January 2027 you still net-meter. Until then a battery earns almost nothing.');
   const form = (
     <>
       <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
@@ -65,7 +74,7 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
       {lev === 'eigen' && <NumberField id={`${id}-e`} lang={l} label={T(l, 'Netto per teruggeleverde kWh', 'Net per kWh fed back')} unit="ct" decimals={1} value={eigen} max={100} onChange={(x) => { setEigen(x); t('e'); }} help={T(l, 'Vergoeding min terugleverkosten, in cent; negatief kan niet in dit veld, vul dan 0 in', 'Tariff minus feed-in costs, in cents; enter 0 if negative')} />}
       <Toggle id={`${id}-c`} label={dynamisch ? T(l, 'Dynamisch contract (prijs wisselt elk uur)? Deze pagina rekent met Ja', 'Dynamic contract (price changes hourly)? This page assumes Yes') : T(l, 'Dynamisch contract (prijs wisselt elk uur)? Niet zeker: Nee', 'Dynamic contract (price changes hourly)? Not sure: No')} value={contract} onChange={(x) => { setContract(x); t('c'); }} options={[{ value: 'vast', label: T(l, 'Nee', 'No') }, { value: 'dyn', label: T(l, 'Ja', 'Yes') }]} />
       <details className="rounded-lg border border-navy-200 px-3 py-2">
-        <summary className="cursor-pointer text-sm font-medium text-navy-900">{T(l, 'Andere gegevens aanpassen (facultatief, voorbeeldwaarden staan al ingevuld)', 'Change the other figures (optional, example values already filled in)')}</summary>
+        <summary className="cursor-pointer text-sm font-medium text-navy-900">{T(l, 'Aannames van de berekening aanpassen: stroomprijs, rendement, levensduur', 'Change the assumptions: power price, efficiency, lifetime')}</summary>
         <div className="mt-3 grid gap-x-4 gap-y-5 sm:grid-cols-2">
           <NumberField id={`${id}-kaal`} lang={l} label={T(l, 'Kale stroomprijs zonder btw', 'Bare power price excl. VAT')} unit="ct" decimals={2} value={kaalCt} max={100} onChange={setKaalCt} help={T(l, `CBS-gemiddelde, ${maand(l)}`, `CBS average, ${maand(l)}`)} />
           <NumberField id={`${id}-r`} lang={l} label={T(l, 'Rendement laden en ontladen', 'Round-trip efficiency')} unit="%" value={rend} max={100} onChange={setRend} />
@@ -75,26 +84,34 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
     </>
   );
   const max = maxPrijs(r.perJaar, duur);
+  // Trame 2026-11-26 (§17.1) : geen oordeel (ja/nee) zolang de cijfers die van het voorbeeld zijn.
+  const voorbeeld = !Object.values(touched).some(Boolean);
   // Pagina kosten : eigen vraag « wat mag hij kosten? » ; de grens is het antwoord, de offerte wordt ernaast gezet.
   const result = modus === 'prijs' ? (
     <>
-      <MentionExemple lang={l} touched={touched} modifiables={6} suppose={T(l, `Voorbeeld: gemiddeld huishouden (${kwh(P.huishouden.verbruik, l)} per jaar), ${panelen} zonnepanelen, batterij van ${capaciteit} kWh`, `Example: average household (${kwh(P.huishouden.verbruik, l)} a year), ${panelen} solar panels, ${capaciteit} kWh battery`)} />
-      <Head label={T(l, `Hoogste prijs die zich in ${duur} jaar terugverdient`, `Highest price that pays back in ${duur} years`)} value={eur(max, l)} sub={T(l, `Batterij van ${kwh(cap, l)}, installatie en btw inbegrepen; ${eur(cap > 0 ? max / cap : 0, l)} per kWh opslag`, `${kwh(cap, l)} battery, installation and VAT included; ${eur(cap > 0 ? max / cap : 0, l)} per kWh of storage`)} />
-      <p className={`mt-2 text-sm font-semibold ${kost <= max ? 'text-green-800' : 'text-rood'}`} data-verdict>{kost <= max
-        ? T(l, `Uw prijs van ${eur(kost, l)} ligt ${eur(max - kost, l)} onder die grens: terugverdiend na ${jaren(r.terugverdientijd, l)}.`, `Your price of ${eur(kost, l)} is ${eur(max - kost, l)} below that limit: pays back after ${jaren(r.terugverdientijd, l)}.`)
-        : T(l, `Uw prijs van ${eur(kost, l)} ligt ${eur(kost - max, l)} boven die grens: de batterij verdient zich in ${duur} jaar niet terug. Onderhandel tot onder die grens, of wacht: bij de winkelprijzen van nu verdient een batterij zich bij een gemiddeld huis meestal niet terug.`, `Your price of ${eur(kost, l)} is ${eur(kost - max, l)} above that limit: the battery does not pay back in ${duur} years. Negotiate below that limit, or wait: at today’s shop prices a battery rarely pays back in an average home.`)}</p>
+      <Head label={T(l, `Hoogste prijs die zich in ${duur} jaar terugverdient`, `Highest price that pays back in ${duur} years`)} value={eur(max, l)} sub={T(l, `Batterij van ${kwh(cap, l)}, installatie en btw inbegrepen; ${eur(cap > 0 ? max / cap : 0, l)} per kWh batterij`, `${kwh(cap, l)} battery, installation and VAT included; ${eur(cap > 0 ? max / cap : 0, l)} per kWh of battery`)} />
+      <p className={`mt-2 text-sm font-semibold ${kost <= max ? 'text-green-800' : 'text-rood'}`} data-verdict hidden={voorbeeld}>{kost <= max
+        ? T(l, `${touched.k ? 'Uw prijs' : 'De voorbeeldprijs'} van ${eur(kost, l)} ligt ${eur(max - kost, l)} onder die grens: terugverdiend na ${jaren(r.terugverdientijd, l)}.`, `${touched.k ? 'Your price' : 'The example price'} of ${eur(kost, l)} is ${eur(max - kost, l)} below that limit: pays back after ${jaren(r.terugverdientijd, l)}.`)
+        : T(l, `${touched.k ? 'Uw prijs' : 'De voorbeeldprijs'} van ${eur(kost, l)} ligt ${eur(kost - max, l)} boven die grens: de batterij verdient zich in ${duur} jaar niet terug.`, `${touched.k ? 'Your price' : 'The example price'} of ${eur(kost, l)} is ${eur(kost - max, l)} above that limit: the battery does not pay back in ${duur} years.`)}</p>
       <Rows rows={[[T(l, 'Opbrengst per jaar vanaf 2027', 'Gain per year from 2027'), eur(r.perJaar, l), true], [T(l, 'Zonnestroom die de batterij per jaar opslaat', 'Solar power the battery stores per year'), kwh(r.geladen, l)], [T(l, 'Prijzen in de winkel (Consumentenbond)', 'Shop prices (Consumentenbond)'), `${eur(P.batterij.prijs_laag, l)} – ${eur(P.batterij.prijs_hoog, l)}`]]} />
       <Note>{T(l, `Hoogste prijs = opbrengst per jaar × ${duur} jaar levensduur.`, `Highest price = gain per year × ${duur}-year life.`)} {methodHref && <a href={methodHref} className="underline">{T(l, 'Zo rekenen we', 'How we calculate')}</a>}</Note>
+      <EtapeSuivante texte={voorbeeld || kost <= max
+        ? T(l, `Leg elke offerte (met installatie en btw) naast deze grens van ${eur(max, l)}. ${haast}`, `Hold every quote (installation and VAT included) against this limit of ${eur(max, l)}. ${haast}`)
+        : T(l, `Onderhandel tot onder ${eur(max, l)}, of wacht. ${haast}`, `Negotiate below ${eur(max, l)}, or wait. ${haast}`)} />
     </>
   ) : (
     <>
-      <MentionExemple lang={l} touched={touched} modifiables={6} suppose={T(l, `Voorbeeld: gemiddeld huishouden (${kwh(P.huishouden.verbruik, l)} per jaar), ${panelen} zonnepanelen, batterij van ${capaciteit} kWh`, `Example: average household (${kwh(P.huishouden.verbruik, l)} a year), ${panelen} solar panels, ${capaciteit} kWh battery`)} />
-      <Head label={r.terugverdiend ? T(l, 'Ja, terugverdiend na', 'Yes, pays back after') : T(l, `Nee: een batterij gaat ± ${duur} jaar mee, deze verdient zich pas terug na`, `No: a battery lasts about ${duur} years, this one pays back only after`)} value={jaren(r.terugverdientijd, l)} sub={T(l, `Opbrengst ${eur(r.perJaar, l)} per jaar vanaf 2027`, `Gain ${eur(r.perJaar, l)} a year from 2027`)} />
-      <p className={`mt-2 text-sm font-semibold ${r.terugverdiend ? 'text-green-800' : 'text-rood'}`} data-verdict>{verdict}</p>
-        {/* Testeurs (tours 5 et 6) : « faut-il acheter avant 2027 ? » sans réponse visible. */}
-        <div className="mt-1 text-sm text-navy-800" data-haast>{T(l, 'Haast is niet nodig: tot 1 januari 2027 saldeert u nog, en dan levert een batterij bijna niets op.', 'No need to hurry: until 1 January 2027 you still net-meter, and a battery earns almost nothing until then.')}</div>
+      {/* Testeurs tour 8 (3/3) : le verdict de l'exemple lu comme le sien → « Voorbeeld » dans la ligne même. */}
+      {voorbeeld
+        ? <Head label={T(l, 'Voorbeeld: terugverdientijd', 'Example: payback time')} value={jaren(r.terugverdientijd, l)} sub={T(l, `Een batterij gaat ± ${duur} jaar mee`, `A battery lasts about ${duur} years`)} />
+        : <Head reponse={reponse} label={T(l, 'Levensduur van een batterij', 'Lifetime of a battery')} value={`± ${jaren(duur, l)}`} />}
+      {!voorbeeld && !r.terugverdiend && <p className="mt-2 text-sm font-semibold text-rood" data-verdict>{verdict}</p>}
       <Rows rows={rows} />
-      <Note>{T(l, `Stroom kost in 2027 ${ct(r.pIn27, l)} per kWh (alles inbegrepen); teruglevering levert ${ct(netto, l)} op.`, `Worked out with ${ct(r.pIn27, l)} per kWh you pay for power in 2027 (all included) and ${ct(netto, l)} per kWh you keep for exports.`)} {methodHref && <a href={methodHref} className="underline">{T(l, 'Zo rekenen we', 'How we calculate')}</a>}</Note>
+      <Note>{opgeslagen} {T(l, `Stroom kost in 2027 ${ct(r.pIn27, l)} per kWh (alles inbegrepen); teruglevering levert ${ct(netto, l)} op.`, `Worked out with ${ct(r.pIn27, l)} per kWh you pay for power in 2027 (all included) and ${ct(netto, l)} per kWh you keep for exports.`)} {methodHref && <a href={methodHref} className="underline">{T(l, 'Zo rekenen we', 'How we calculate')}</a>}</Note>
+      {/* Testeurs tour 8 : « Haast is niet nodig… en dan » ambigu → deux phrases, et l'étape suit la réponse. */}
+      <EtapeSuivante {...(voorbeeld ? { texte: haast }
+        : r.terugverdiend ? { texte: T(l, `${haast} Vraag vóór u tekent wat uw leverancier vanaf 2027 per teruggeleverde kWh rekent.`, `${haast} Before you sign, check what your supplier charges per exported kWh from 2027.`), lien: liens.terug ? [T(l, 'Terugleverkosten per leverancier', 'Feed-in costs per supplier'), liens.terug] as [string, string] : undefined }
+        : { texte: T(l, `Koop niet voor ${eur(kost, l)}: vraag een offerte onder ${eur(maxPrijs(r.perJaar, duur), l)}, of wacht. ${haast}`, `Do not buy at ${eur(kost, l)}: ask for a quote below ${eur(maxPrijs(r.perJaar, duur), l)}, or wait. ${haast}`), lien: liens.kosten ? [T(l, 'Wat mag een batterij kosten?', 'What may a battery cost?'), liens.kosten] as [string, string] : undefined })} />
     </>
   );
   let after = null;
@@ -103,7 +120,7 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
     const caps = [3, 5, 7, 10, 15];
     after = (
       <div className="mt-6 overflow-x-auto" data-capaciteit>
-        <table className="w-full text-sm"><caption className="mb-2 text-left text-sm font-semibold text-navy-900">{T(l, `Zelfde huishouden, andere capaciteit (prijs ${eur(perKwh, l)} per kWh zoals hierboven)`, `Same household, other capacities (price ${eur(perKwh, l)} per kWh as above)`)}</caption>
+        <table className="w-full text-sm"><caption className="mb-2 text-left text-sm font-semibold text-navy-900">{T(l, `Zelfde huishouden, andere capaciteit (prijs ${eur(perKwh, l)} per kWh, als in uw berekening)`, `Same household, other capacities (price ${eur(perKwh, l)} per kWh, as in your calculation)`)}</caption>
           <thead><tr><th scope="col" className="border-b border-navy-300 px-2 py-2 text-left">{T(l, 'Capaciteit', 'Capacity')}</th><th scope="col" className="border-b border-navy-300 px-2 py-2 text-right">{T(l, 'Prijs', 'Price')}</th><th scope="col" className="border-b border-navy-300 px-2 py-2 text-right">{T(l, 'Per jaar', 'Per year')}</th><th scope="col" className="border-b border-navy-300 px-2 py-2 text-right">{T(l, 'Terugverdientijd', 'Payback')}</th></tr></thead>
           <tbody>{caps.map((c) => { const x = batterij({ ...basis, capaciteit: c, prijs: perKwh * c }); return <tr key={c} className={c === cap ? 'bg-accent-50 font-semibold' : ''}><td className="border-b border-navy-100 px-2 py-2">{kwh(c, l)}</td><td className="tabular-nums border-b border-navy-100 px-2 py-2 text-right">{eur(perKwh * c, l)}</td><td className="tabular-nums border-b border-navy-100 px-2 py-2 text-right">{eur(x.perJaar, l)}</td><td className="tabular-nums border-b border-navy-100 px-2 py-2 text-right">{jaren(x.terugverdientijd, l)}</td></tr>; })}</tbody>
         </table>
@@ -123,5 +140,5 @@ export default function BatterijTool({ lang: l, id, methodHref, modus = 'standaa
       </div>
     );
   }
-  return <Shell id={id} form={form} result={result} after={after} />;
+  return <Shell id={id} lang={l} exemple={{ touched, suppose: T(l, `Voorbeeld: gemiddeld huishouden (${kwh(P.huishouden.verbruik, l)} per jaar), ${panelen} zonnepanelen, batterij van ${capaciteit} kWh`, `Example: average household (${kwh(P.huishouden.verbruik, l)} a year), ${panelen} solar panels, ${capaciteit} kWh battery`) }} form={form} result={result} after={after} />;
 }
