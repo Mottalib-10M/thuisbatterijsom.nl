@@ -111,9 +111,9 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
           {avances.length > 0 && (
             <details data-repli className="group rounded-lg border px-3 py-2" style={{ borderColor: C.border }}>
               <summary className="flex cursor-pointer list-none flex-col text-sm [&::-webkit-details-marker]:hidden">
-                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border bg-white px-3 py-1.5 font-medium" style={{ borderColor: C.link, color: C.link }}>{lib.plusDeReglages}<Chevron /></span>
+                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border bg-white px-3 py-1.5 font-medium" style={{ borderColor: C.link, color: C.link }}>{lib.plusDeReglages(avances.length)}<Chevron /></span>
                 <span data-actuellement className="mt-1 block text-xs font-normal" style={{ color: C.muted }}>
-                  <span className="block">{lib.actuellement}{dp}</span>
+                  <span className="block">{lib.actuellement(avances.length)}{dp}</span>
                   {avances.map((i) => <span key={i.id} data-suppose className="block pl-2">{libelleDp(i.label, lang)} <span className="font-semibold" style={{ color: C.text }}>{valeur(i)}</span></span>)}
                 </span></summary>
               <div className="mt-3 space-y-3">{avances.map(champ)}</div>

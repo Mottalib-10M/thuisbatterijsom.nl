@@ -17,7 +17,7 @@
  * 2026-11-09 (testeurs naïfs de 11 sites, RECETTE §15.8 ; toutes les nouveautés sont facultatives) :
  * - mention d'exemple : dit ce que l'exemple suppose (`exemple` de la spec, ou prop `exemple` de la page) ;
  *   aucune mention quand il n'y a aucun champ à changer ;
- * - repli : « Ce que nous avons supposé », une ligne « libellé : valeur » par champ, valeur en gras ;
+ * - repli : « Affiner le calcul : N autres données », puis « Elles changent le résultat. Pour l’instant : » et une ligne « libellé : valeur » par champ, valeur en gras ;
  * - `out.alert` : ligne d'alerte sous le gros chiffre ; `out.go` : lien qui dépend de la réponse (remplace le cta) ;
  * - `locked` : champs fixés par la page (« … in Texas ») : ni redemandés ni modifiables, nommés sous les champs
  *   (« Set by this page: State: Texas ») ; leur valeur vient de `defaults`, sinon de `def` ;
@@ -111,9 +111,9 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
           {avances.length > 0 && (
             <details data-repli className="group rounded-lg border border-navy-200 px-3 py-2">
               <summary className="flex cursor-pointer list-none flex-col text-sm [&::-webkit-details-marker]:hidden">
-                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border border-accent-300 bg-white px-3 py-1.5 font-medium text-accent-700 hover:border-accent-500">{lib.plusDeReglages}<Chevron /></span>
+                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border border-accent-300 bg-white px-3 py-1.5 font-medium text-accent-700 hover:border-accent-500">{lib.plusDeReglages(avances.length)}<Chevron /></span>
                 <span data-actuellement className="mt-1 block text-xs font-normal text-navy-600">
-                  <span className="block">{lib.actuellement}{dp}</span>
+                  <span className="block">{lib.actuellement(avances.length)}{dp}</span>
                   {avances.map((i) => <span key={i.id} data-suppose className="block pl-2">{libelleDp(i.label, lang)} <span className="font-semibold text-navy-900">{valeurAffichee(i, v[i.id], lang)}</span></span>)}
                 </span></summary>
               <div className="mt-3 space-y-3">{avances.map(champ)}</div>
