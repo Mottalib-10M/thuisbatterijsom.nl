@@ -1,0 +1,20 @@
+--sans-statique : aucun statique vert relevé sur ce code exact, relancé
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/thuisbatterijsom.nl/reports/logs/thuisbatterijsom.nl-statique-2026-11-27T16-21-21.log
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright : toujours en attente (15 min)
+verrou Playwright : toujours en attente (20 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/thuisbatterijsom.nl/reports/logs/thuisbatterijsom.nl-navigateur-2026-11-27T16-46-10.log
+
+> thuisbatterijsom.nl@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 26 pages × 4 largeurs, 4 défaut(s)
+  [desktop] /en/best-home-battery/ — aide coincée dans une demi-colonne : « One cycle = one full charge and discharg… »
+  [desktop] /en/best-home-battery/ — aide coincée dans une demi-colonne : « One cycle = one full charge and discharg… »
+  [desktop] /nl/beste-thuisbatterij/ — aide coincée dans une demi-colonne : « Eén cyclus = één keer helemaal laden en … »
+  [desktop] /nl/beste-thuisbatterij/ — aide coincée dans une demi-colonne : « Eén cyclus = één keer helemaal laden en … »
+check:navigateur en échec : pas de captures
+rc 1

@@ -1,0 +1,24 @@
+01 / → /nl/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /nl/thuisbatterij-kosten/
+03 même page, replis ouverts (« 03-nl-thuisbatterij-kosten-replis-… »)
+04 /nl/salderingsregeling-zonnepanelen/
+04 même page, replis ouverts (« 04-nl-salderingsregeling-zonnepanelen-replis-… »)
+05 /nl/batterij-zonnepanelen/
+05 même page, replis ouverts (« 05-nl-batterij-zonnepanelen-replis-… »)
+06 /nl/beste-thuisbatterij/
+06 même page, replis ouverts (« 06-nl-beste-thuisbatterij-replis-… »)
+07 /nl/thuisbatterij-kopen/
+07 même page, replis ouverts (« 07-nl-thuisbatterij-kopen-replis-… »)
+08 /nl/terugleverkosten/
+08 même page, replis ouverts (« 08-nl-terugleverkosten-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /nl/salderingsregeling-zonnepanelen/ → /nl/salderingsregeling-zonnepanelen/?v=3200&p=9&lev=gem (gestes : taper=#outil-salderingsregeling-zonnepanelen-v=3200 · taper=#outil-salderingsregeling-zonnepanelen-p=9)
+09 même page, replis ouverts (« 09-nl-salderingsregeling-zonnepanelen-3200-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /nl/thuisbatterij-kosten/ → /nl/thuisbatterij-kosten/?v=2430&p=7&cap=5&k=4800&lev=gem&c=vast (gestes : taper=#outil-thuisbatterij-kosten-p=7 · taper=#outil-thuisbatterij-kosten-k=4800)
+10 même page, replis ouverts (« 10-nl-thuisbatterij-kosten-7-4800-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+11 /nl/ → /nl/?v=4100&p=11&cap=5&k=5500&lev=gem&c=vast (gestes : taper=#accueil-v=4100 · taper=#accueil-p=11 · taper=#accueil-k=5500)
+11 même page, replis ouverts (« 11-nl-4100-11-5500-replis-… »)

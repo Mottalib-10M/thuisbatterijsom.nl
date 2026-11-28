@@ -1,0 +1,21 @@
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/thuisbatterijsom.nl/reports/logs/thuisbatterijsom.nl-statique-2026-11-27T16-47-29.log
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright : toujours en attente (15 min)
+verrou Playwright : toujours en attente (20 min)
+verrou Playwright : toujours en attente (25 min)
+verrou Playwright : toujours en attente (30 min)
+verrou Playwright : toujours en attente (35 min)
+verrou Playwright : toujours en attente (40 min)
+verrou Playwright : toujours en attente (45 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/thuisbatterijsom.nl/reports/logs/thuisbatterijsom.nl-navigateur-2026-11-27T17-33-41.log
+port libre : 57187
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/thuisbatterijsom.nl/reports/logs/thuisbatterijsom.nl-captures-2026-11-27T17-33-41.log
+captures : / → /nl/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-nl-thuisbatterij-kosten-replis, 04-nl-salderingsregeling-zonnepanelen-replis, 05-nl-batterij-zonnepanelen-replis, 06-nl-beste-thuisbatterij-replis, 07-nl-thuisbatterij-kopen, 07-nl-thuisbatterij-kopen-replis, 08-nl-terugleverkosten-replis, 09-nl-salderingsregeling-zonnepanelen-3200-replis, 10-nl-thuisbatterij-kosten-7-4800-replis, 11-nl-4100-11-5500-replis
+découpe : 107 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 24 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/thuisbatterijsom.nl/reports/test-naif-2026-11-27-tour09/captures · nl-NL Europe/Amsterdam · erreurs JS : 0
+rc 0
