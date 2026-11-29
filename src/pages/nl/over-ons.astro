@@ -9,7 +9,9 @@ import { P } from '../../lib/engine/params';
 const lang = 'nl';
 ---
 <PageLayout title="Thuisbatterijsom: wie de onafhankelijke rekenhulp maakt" description="Wie Thuisbatterijsom uitgeeft, waarom er een neutrale rekenhulp voor de thuisbatterij na salderen is, waar de bedragen vandaan komen en hoe u een fout meldt." lang={lang} noindex={false} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: lang === 'nl' ? 'Start' : 'Home', path: route('home', lang) }, { name: 'Over ons', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Over ons' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Over Thuisbatterijsom</h1></header>
+  <header class="bandeau mb-6 pt-5 pb-6">
+    <h1 class="text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">Over Thuisbatterijsom</h1>
+  </header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Thuisbatterijsom wordt uitgegeven door Radif Partners. De site beantwoordt de vraag die veel huishoudens met zonnepanelen zich stellen nu het salderen op 1 januari 2027 stopt: verdient een thuisbatterij zich bij mij terug, en zo niet, wat mag hij dan kosten?</p>

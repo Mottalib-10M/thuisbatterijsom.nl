@@ -20,7 +20,9 @@ const sources = Object.values(P.sources);
 const A = P.batterij.aanname;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: nl ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header class="bandeau mb-6 pt-5 pb-6">
+    <h1 class="text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1>
+  </header>
   {nl ? (
   <div class="prose prose-slate max-w-none">
     <p>Alle bedragen staan in één centrale lijst, gecontroleerd op {h.date(P.retrieved_at)}. Geen pagina typt een getal met de hand: elke tabel en elke zin rekent met dezelfde motor als de rekenhulp.</p>
