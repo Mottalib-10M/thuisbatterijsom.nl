@@ -7,7 +7,7 @@ import { annoncerSaisie } from '../../lib/mini-etat';
 import { salderen, allIn } from '../../lib/engine/batterij';
 import { P } from '../../lib/engine/params';
 import { readParams, num, str, updateURL } from '../../lib/url-state';
-import { T, eur, kwh, ct, leverancierOpties, nettoVan, type L, type Liens } from './common';
+import { T, eur, ecart, kwh, ct, leverancierOpties, nettoVan, type L, type Liens } from './common';
 
 interface Props { lang: L; id: string; methodHref?: string; liens?: Liens }
 export default function SalderenTool({ lang: l, id, methodHref, liens = {} }: Props) {
@@ -20,7 +20,9 @@ export default function SalderenTool({ lang: l, id, methodHref, liens = {} }: Pr
   useEffect(() => { updateURL({ v: verbruik, p: pan, lev, e: lev === 'eigen' ? eigen : undefined }); }, [verbruik, pan, lev, eigen]);
   useEffect(() => { if (Object.values(touched).some(Boolean)) annoncerSaisie('salderen'); }, [touched]);
   const netto = nettoVan(lev, eigen / 100);
-  const s = salderen({ verbruik, panelen: pan, netto });
+  const gekozen = P.leveranciers.find((x) => x.id === lev);
+  const s = salderen({ verbruik, panelen: pan, netto, leveranciers2026: gekozen ? [gekozen] : undefined });
+  const gem = gekozen ? '' : T(l, ' (gemiddelde van de leveranciers)', ' (supplier average)');
   const form = (
     <>
       <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
@@ -45,7 +47,8 @@ export default function SalderenTool({ lang: l, id, methodHref, liens = {} }: Pr
         [T(l, 'Direct zelf verbruikt (≈ 30%)', 'Used straight away (≈ 30%)'), kwh(s.direct, l)],
         [T(l, 'Teruggeleverd', 'Fed back'), kwh(s.overschot, l)],
         [T(l, '2026: gesaldeerd tegen de volle prijs', '2026: netted at the full price'), `${kwh(s.gesaldeerd, l)} × ${ct(allIn('2026'), l)}`],
-        ...(s.overschot > s.gesaldeerd ? [[T(l, '2026: de rest tegen de netto vergoeding', '2026: the rest at the net tariff'), `${kwh(s.overschot - s.gesaldeerd, l)} × ${ct(netto, l)}`] as [string, string]] : []),
+        ...(s.overschot > s.gesaldeerd ? [[T(l, '2026: de rest tegen de vergoeding van 2026', '2026: the rest at the 2026 feed-in tariff') + gem, `${kwh(s.overschot - s.gesaldeerd, l)} × ${ct(s.vergoeding2026, l)}`] as [string, string]] : []),
+        [T(l, '2026: terugleverkosten over alles wat u teruglevert', '2026: feed-in costs on everything you export') + gem, ecart(-s.kosten2026, l)],
         [T(l, '2027: alles tegen de netto vergoeding', '2027: everything at the net tariff'), `${kwh(s.overschot, l)} × ${ct(netto, l)}`],
       ]} /></details>
       <Note>{T(l, 'Uw zonnestroom die u direct verbruikt blijft even veel waard.', 'Solar power you use straight away keeps its value.')} {methodHref && <a href={methodHref} className="underline">{T(l, 'Zo rekenen we', 'How we calculate')}</a>}</Note>

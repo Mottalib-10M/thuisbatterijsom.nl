@@ -3,7 +3,7 @@ import { definePage } from '../../lib/guide-types';
 export default definePage({
   id: 'salderingsregeling-zonnepanelen', group: 'terugleveren', order: 30, tool: 'salderen',
   related: ['terugleververgoeding', 'home', 'batterij-zonnepanelen'],
-  sources: ['stb2025', 'rijksSalderen', 'eersteKamer', 'mcPanelen', 'cbs', 'sleuteltabel2027'],
+  sources: ['stb2025', 'rijksSalderen', 'eersteKamer', 'mcPanelen', 'cbs', 'sleuteltabel2027', 'coolblue', 'innova', 'essentStaffel', 'delta2026'],
   nl: {
     slug: 'salderingsregeling-zonnepanelen', nav: 'Einde salderingsregeling', card: 'Wat het einde van salderen op 1 januari 2027 u per jaar kost.',
     title: 'Salderingsregeling zonnepanelen 2027: wat kost het einde?',
@@ -24,7 +24,8 @@ ${h.table(['', '2026', '2027'], [
   ['Waarde van een teruggeleverde kWh', `${h.ct(h.M.allIn('2026'))} (gesaldeerd)`, `${h.ct(h.M.gemiddeldNetto())} (netto gemiddeld)`],
   ['Waarde van een zelf verbruikte kWh', h.ct(h.M.allIn('2026')), h.ct(h.M.allIn('2027'))],
   ['Teruglevering voorbeeldhuishouden per jaar', h.eur(s.waarde2026), h.eur(s.waarde2027)],
-], `Gemiddeld huishouden, ${h.num(h.P.huishouden.panelen)} panelen; netto vergoeding als gemiddelde van de leveranciers met een gepubliceerd 2027-tarief`, ['l', 'r', 'r'])}
+], `Gemiddeld huishouden, ${h.num(h.P.huishouden.panelen)} panelen; 2026 met de vergoeding en terugleverkosten van 2026, 2027 met de netto vergoeding, beide als gemiddelde van de leveranciers met een gepubliceerd 2027-tarief`, ['l', 'r', 'r'])}
+<p>Ook in 2026 is de teruglevering minder waard dan de volle prijs maal de kWh: de vier leveranciers in onze tabel rekenen nu al terugleverkosten over alles wat u teruglevert, ook over het deel dat wordt weggestreept. In het voorbeeld is dat gemiddeld ${h.eur(s.kosten2026)} per jaar. Wat u boven uw verbruik teruglevert, krijgt de vergoeding van 2026 (gemiddeld ${h.ct(s.vergoeding2026)} per kWh).</p>
 <p>Tot ${h.date(h.P.salderen.min_vergoeding_tot)} moet de vergoeding minstens ${h.pct(h.P.salderen.min_vergoeding_aandeel)} van de kale leveringsprijs zijn. Daar mogen de terugleverkosten nog af. Wat de leveranciers concreet betalen, staat op de pagina ${h.a('terugleververgoeding', 'terugleververgoeding 2027')}.</p>
 <h2>Het verlies beperken</h2>
 <p>Alles wat u op het moment zelf verbruikt, valt buiten de regeling en houdt zijn waarde: zet de wasmachine, de vaatwasser en het laden van de auto op het middaguur. Een ${h.a('batterij-zonnepanelen', 'batterij bij uw zonnepanelen')} verschuift een deel van het overschot naar de avond. Of die zich terugverdient, rekent de ${h.a('home', 'startpagina')} uit.</p>`; },
@@ -49,7 +50,8 @@ ${h.table(['', '2026', '2027'], [
   ['Value of an exported kWh', `${h.ct(h.M.allIn('2026'))} (netted)`, `${h.ct(h.M.gemiddeldNetto())} (average net)`],
   ['Value of a kWh you use yourself', h.ct(h.M.allIn('2026')), h.ct(h.M.allIn('2027'))],
   ['Example household exports per year', h.eur(s.waarde2026), h.eur(s.waarde2027)],
-], `Average household, ${h.num(h.P.huishouden.panelen)} panels; net tariff as the average of suppliers with a published 2027 rate`, ['l', 'r', 'r'])}
+], `Average household, ${h.num(h.P.huishouden.panelen)} panels; 2026 with the 2026 feed-in tariff and costs, 2027 with the net tariff, both as the average of suppliers with a published 2027 rate`, ['l', 'r', 'r'])}
+<p>Even in 2026 your exports are worth less than the full price times the kWh: the four suppliers in our table already charge feed-in costs on everything you export, including the part that is netted. In the example that is ${h.eur(s.kosten2026)} a year on average. What you export above your use earns the 2026 feed-in tariff (on average ${h.ct(s.vergoeding2026)} per kWh).</p>
 <p>Until ${h.date(h.P.salderen.min_vergoeding_tot)} the tariff must be at least ${h.pct(h.P.salderen.min_vergoeding_aandeel)} of the bare supply price. Feed-in costs may still be deducted. What suppliers actually pay is on the ${h.a('terugleververgoeding', 'feed-in tariff 2027')} page.</p>
 <h2>Limiting the loss</h2>
 <p>Everything you use at the moment it is generated falls outside the scheme and keeps its value: run the washing machine, dishwasher and car charging at midday. A ${h.a('batterij-zonnepanelen', 'battery next to your solar panels')} moves part of the surplus to the evening. Whether it pays back is worked out on the ${h.a('home', 'home page')}.</p>`; },

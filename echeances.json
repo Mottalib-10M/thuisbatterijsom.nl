@@ -1,0 +1,7 @@
+[
+  {"page": "/nl/", "chiffre": "Energiebelasting elektriciteit 2027 (8,8 cent, wetsvoorstel): stemming Eerste Kamer 15-12-2026, tarief definitief; nagaan welke wet het tarief echt vastlegt", "source": "eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027 ; Belastingdienst, tabel tarieven energiebelasting", "relireLe": "2026-12-16"},
+  {"page": "/nl/salderingsregeling-zonnepanelen/", "chiffre": "Zin « de Eerste Kamer moet nog stemmen … passen we het tarief en de datum aan » (NL en EN)", "source": "eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027", "relireLe": "2026-12-16"},
+  {"page": "/nl/terugleververgoeding/", "chiffre": "Leveranciers zonder gepubliceerd 2027-tarief per kWh (Vattenfall, Eneco, Greenchoice, Budget Energie, Oxxio): op 2026-12-11 niets gevonden", "source": "tariefbladen op de eigen site van elke leverancier", "relireLe": "2026-12-16"},
+  {"page": "/nl/", "chiffre": "Einde salderen 1 januari 2027: zinnen in toekomende tijd (« tot 1 januari 2027 saldeert u nog », « stopt op 1 januari 2027 ») en tarieven 2026 van de leveranciers in de salderen-rekenhulp; NL en EN", "source": "Staatsblad 2025, 17, art. V", "relireLe": "2027-01-01"},
+  {"page": "/nl/methode/", "chiffre": "Kale stroomprijs CBS november 2026 (voorlopig): decembercijfer", "source": "CBS 85592NED, opendata.cbs.nl", "relireLe": "2027-01-14"}
+]

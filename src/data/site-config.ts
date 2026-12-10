@@ -10,7 +10,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-25';
-export const LAST_UPDATED = '2026-11-25';
+// Date du dernier commit qui touche src/ (scripts/date-maj.mjs, prebuild) : plus de date saisie à la main (MASTERFACTORY IV.8.2).
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"nl": "Onafhankelijke uitgever van een rekenhulp voor de thuisbatterij na het einde van salderen, met de terugleverkosten en terugleververgoeding per energieleverancier", "en": "Independent publisher of a home-battery calculator for the Netherlands after net metering ends, with feed-in costs and feed-in tariffs per energy supplier"};
 export const AUTHOR_DESC: Record<string, string> = {"nl": "Radif Partners bouwt rekenhulpen op publieke regels. Op deze site: wat een thuisbatterij u oplevert vanaf 1 januari 2027, als salderen stopt. We lezen de energiebelasting bij de Belastingdienst, de regels voor terugleveren bij de Rijksoverheid en de tarieven op de sites van de leveranciers zelf, met datum. We verkopen geen batterij, geen contract en geven geen gegevens door. Alles rekent in uw browser.", "en": "Radif Partners builds calculators on public rules. On this site: what a home battery earns you from 1 January 2027, when net metering ends in the Netherlands. We read the energy tax at the Tax Administration, the feed-in rules at the central government and each supplier's tariffs on its own site, with the date. We sell no battery and no contract and pass on no data. Everything runs in your browser."};

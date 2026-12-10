@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { batterij, salderen, allIn, gemiddeldNetto, nettoTerug, kostenPerKwh, zonnebalans } from './batterij';
+import { batterij, salderen, allIn, gemiddeldNetto, nettoTerug, kostenPerKwh, zonnebalans, kosten2026 } from './batterij';
 import { P } from './params';
 
 const basis = { verbruik: 2430, panelen: 10, capaciteit: 5, prijs: 5000, netto: gemiddeldNetto() };
@@ -11,8 +11,8 @@ describe('parameters (audit §17.4)', () => {
     expect(P.eb['2027'].status).toBe('wetsvoorstel');
   });
   it('all-in prijs = (kaal + EB) × 1,21', () => {
-    expect(allIn('2026')).toBeCloseTo((0.1323 + 0.09161) * 1.21, 6);
-    expect(allIn('2027')).toBeCloseTo((0.1323 + 0.088) * 1.21, 6);
+    expect(allIn('2026')).toBeCloseTo((0.1405 + 0.09161) * 1.21, 6);
+    expect(allIn('2027')).toBeCloseTo((0.1405 + 0.088) * 1.21, 6);
   });
   it('Essent 2027 netto = 0,1133 − 0,03117', () => {
     expect(nettoTerug(P.leveranciers.find((l) => l.id === 'essent')!)).toBeCloseTo(0.08213, 5);
@@ -58,6 +58,28 @@ describe('salderen', () => {
     const s = salderen(basis);
     expect(s.verschil).toBeLessThan(0);
     expect(s.gesaldeerd).toBe(Math.min(s.overschot, s.tekort));
+  });
+  const lev = (id: string) => P.leveranciers.find((l) => l.id === id)!;
+  it('Coolblue 2026 : terugleverkosten over alle teruglevering, rest tegen de vergoeding 2026 (audit 2026-12-10)', () => {
+    const c = lev('coolblue');
+    const s = salderen({ ...basis, netto: nettoTerug(c), leveranciers2026: [c] });
+    expect(s.overschot).toBe(2660);
+    expect(s.gesaldeerd).toBe(1290);
+    expect(s.waarde2026).toBeCloseTo(1290 * allIn('2026') + 1370 * 0.12 - 2660 * 0.11495, 6);
+    expect(s.waarde2026).toBeGreaterThan(215); expect(s.waarde2026).toBeLessThan(225); // ≈ € 221 met CBS november 2026
+    expect(s.waarde2027).toBeCloseTo(2660 * (0.0935 - 0.0885), 6);
+  });
+  it('staffels 2026 : Essent per dag, DELTA per jaar', () => {
+    expect(kosten2026(lev('essent'), 2660)).toBeCloseTo(0.93485 * 365, 6); // 2.501 t/m 2.750 kWh
+    expect(kosten2026(lev('essent'), 200)).toBe(0);
+    expect(kosten2026(lev('delta'), 2660)).toBe(383.7); // schaal 24 : 2.600 tot 2.800 kWh
+    expect(kosten2026(lev('delta'), 1e6)).toBe(13495.8);
+  });
+  it('gemiddelde 2026 = gemiddelde van de leveranciers', () => {
+    const s = salderen(basis);
+    const los = P.leveranciers.map((l) => salderen({ ...basis, leveranciers2026: [l] }).waarde2026);
+    expect(s.waarde2026).toBeCloseTo(los.reduce((a, b) => a + b, 0) / los.length, 6);
+    expect(s.gesaldeerd * allIn('2026') + (s.overschot - s.gesaldeerd) * s.vergoeding2026 - s.kosten2026).toBeCloseTo(s.waarde2026, 6);
   });
 });
 

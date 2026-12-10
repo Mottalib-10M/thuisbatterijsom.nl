@@ -1,7 +1,7 @@
 {
-  "_lisezmoi": "Tous les paramètres du site (RECETTE §4). Chaque valeur relue sur sa source le 2026-11-25 (recherche complète : reports/recherche-nl-batterij.json). Les valeurs marquées aanname ne sont pas officielles : elles sont dites comme telles sur le site et modifiables dans le calculateur.",
+  "_lisezmoi": "Tous les paramètres du site (RECETTE §4). Chaque valeur relue sur sa source le 2026-11-25, relue le 2026-12-11 (CBS novembre, tarifs fournisseurs 2026 et 2027) (recherche complète : reports/recherche-nl-batterij.json). Les valeurs marquées aanname ne sont pas officielles : elles sont dites comme telles sur le site et modifiables dans le calculateur.",
   "year": 2026,
-  "retrieved_at": "2026-11-25",
+  "retrieved_at": "2026-12-11",
   "valid_from": "2026-01-01",
   "valid_to": "2027-12-31",
   "btw": 0.21,
@@ -26,9 +26,9 @@
     "factuur_per_kwh_vanaf": "2027-01-01"
   },
   "kaal": {
-    "gemiddeld_excl": 0.1323,
-    "dynamisch_excl": 0.1896,
-    "maand": "2026-10",
+    "gemiddeld_excl": 0.1405,
+    "dynamisch_excl": 0.251,
+    "maand": "2026-11",
     "source": "cbs"
   },
   "huishouden": {
@@ -68,7 +68,178 @@
       },
       "vergoeding": 0.1133,
       "kosten": 0.03117,
-      "source": "essent"
+      "source": "essent",
+      "vergoeding2026": 0.15,
+      "staffel2026": {
+        "per": "dag",
+        "schalen": [
+          [
+            250,
+            0
+          ],
+          [
+            500,
+            0.13367
+          ],
+          [
+            750,
+            0.22277
+          ],
+          [
+            1000,
+            0.31148
+          ],
+          [
+            1250,
+            0.40059
+          ],
+          [
+            1500,
+            0.4897
+          ],
+          [
+            1750,
+            0.57882
+          ],
+          [
+            2000,
+            0.66792
+          ],
+          [
+            2250,
+            0.75702
+          ],
+          [
+            2500,
+            0.84574
+          ],
+          [
+            2750,
+            0.93485
+          ],
+          [
+            3000,
+            1.02396
+          ],
+          [
+            3250,
+            1.11307
+          ],
+          [
+            3500,
+            1.20217
+          ],
+          [
+            3750,
+            1.29129
+          ],
+          [
+            4000,
+            1.37999
+          ],
+          [
+            4250,
+            1.46911
+          ],
+          [
+            4500,
+            1.55821
+          ],
+          [
+            4750,
+            1.64732
+          ],
+          [
+            5000,
+            1.73643
+          ],
+          [
+            5250,
+            1.82514
+          ],
+          [
+            5500,
+            1.91426
+          ],
+          [
+            5750,
+            2.00336
+          ],
+          [
+            6000,
+            2.09248
+          ],
+          [
+            6250,
+            2.18158
+          ],
+          [
+            6500,
+            2.27069
+          ],
+          [
+            6750,
+            2.3594
+          ],
+          [
+            7000,
+            2.44851
+          ],
+          [
+            7250,
+            2.53762
+          ],
+          [
+            7500,
+            2.62673
+          ],
+          [
+            7750,
+            2.71583
+          ],
+          [
+            8000,
+            2.80495
+          ],
+          [
+            8250,
+            2.89365
+          ],
+          [
+            8500,
+            2.98277
+          ],
+          [
+            8750,
+            3.07188
+          ],
+          [
+            9000,
+            3.16098
+          ],
+          [
+            9250,
+            3.2501
+          ],
+          [
+            9500,
+            3.3392
+          ],
+          [
+            9750,
+            3.42792
+          ],
+          [
+            10000,
+            3.51702
+          ],
+          [
+            1000000000,
+            3.65069
+          ]
+        ]
+      },
+      "source2026": "essentStaffel"
     },
     {
       "id": "delta",
@@ -79,7 +250,194 @@
       },
       "vergoeding": 0.09878,
       "kosten": 0.06378,
-      "source": "delta"
+      "source": "delta",
+      "vergoeding2026": 0.165,
+      "staffel2026": {
+        "per": "jaar",
+        "schalen": [
+          [
+            100,
+            0
+          ],
+          [
+            200,
+            21.3
+          ],
+          [
+            300,
+            35.5
+          ],
+          [
+            400,
+            49.6
+          ],
+          [
+            500,
+            63.9
+          ],
+          [
+            600,
+            78
+          ],
+          [
+            700,
+            92.3
+          ],
+          [
+            800,
+            106.5
+          ],
+          [
+            900,
+            120.7
+          ],
+          [
+            1000,
+            135
+          ],
+          [
+            1100,
+            149.1
+          ],
+          [
+            1200,
+            163.4
+          ],
+          [
+            1300,
+            177.6
+          ],
+          [
+            1400,
+            191.8
+          ],
+          [
+            1500,
+            206
+          ],
+          [
+            1600,
+            220.2
+          ],
+          [
+            1700,
+            234.4
+          ],
+          [
+            1800,
+            248.7
+          ],
+          [
+            1900,
+            262.8
+          ],
+          [
+            2000,
+            277.1
+          ],
+          [
+            2200,
+            298.3
+          ],
+          [
+            2400,
+            326.7
+          ],
+          [
+            2600,
+            355.2
+          ],
+          [
+            2800,
+            383.7
+          ],
+          [
+            3000,
+            412.1
+          ],
+          [
+            3300,
+            447.6
+          ],
+          [
+            3600,
+            490.1
+          ],
+          [
+            4000,
+            539.9
+          ],
+          [
+            4500,
+            603.8
+          ],
+          [
+            5000,
+            674.8
+          ],
+          [
+            6000,
+            781.3
+          ],
+          [
+            7500,
+            958.9
+          ],
+          [
+            10000,
+            1237
+          ],
+          [
+            12500,
+            1598.2
+          ],
+          [
+            15000,
+            1953.3
+          ],
+          [
+            20000,
+            2474.6
+          ],
+          [
+            25000,
+            3196.4
+          ],
+          [
+            30000,
+            3906.7
+          ],
+          [
+            40000,
+            4949.6
+          ],
+          [
+            50000,
+            6392.9
+          ],
+          [
+            60000,
+            7813.5
+          ],
+          [
+            70000,
+            9234.1
+          ],
+          [
+            80000,
+            10654.7
+          ],
+          [
+            90000,
+            12075.2
+          ],
+          [
+            1000000000,
+            13495.8
+          ]
+        ]
+      },
+      "source2026": "delta2026"
     },
     {
       "id": "innova",
@@ -90,7 +448,10 @@
       },
       "vergoeding": 0.101,
       "kosten": 0.0983,
-      "source": "innova"
+      "source": "innova",
+      "vergoeding2026": 0.101,
+      "kosten2026": 0.1331,
+      "source2026": "innova"
     },
     {
       "id": "coolblue",
@@ -101,7 +462,10 @@
       },
       "vergoeding": 0.0935,
       "kosten": 0.0885,
-      "source": "coolblue"
+      "source": "coolblue",
+      "vergoeding2026": 0.12,
+      "kosten2026": 0.11495,
+      "source2026": "coolblue"
     }
   ],
   "dynamischeLeveranciers": [
@@ -188,7 +552,7 @@
         "nl": "CBS: gemiddelde energietarieven voor consumenten (85592NED)",
         "en": "Statistics Netherlands: average consumer energy prices (85592NED)"
       },
-      "published": "2026-11-10"
+      "published": "2026-12-08"
     },
     "mcBatterij": {
       "url": "https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/",
@@ -289,6 +653,21 @@
         "nl": "ANWB Energie: salderen en terugleveren",
         "en": "ANWB Energie: net metering and feeding in"
       }
+    },
+    "essentStaffel": {
+      "url": "https://www.essent.nl/zonnepanelen/kosten/terugleverkosten",
+      "label": {
+        "nl": "Essent: terugleverkosten tot 1 januari 2027, staffel per dag",
+        "en": "Essent: feed-in costs until 1 January 2027, daily scale"
+      }
+    },
+    "delta2026": {
+      "url": "https://www.deltaenergie.nl/media/eudmw5rj/variabele-prijzen-delta-groene-stroom-delta-gas-en-delta-mixgroen-gas.pdf",
+      "label": {
+        "nl": "DELTA Energie: variabele prijzen per 1 oktober 2026, vaste terugleverkosten per schaal",
+        "en": "DELTA Energie: variable prices from 1 October 2026, fixed feed-in costs per scale"
+      },
+      "published": "2026-10-01"
     }
   },
   "exemple": {

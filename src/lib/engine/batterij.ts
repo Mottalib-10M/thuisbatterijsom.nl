@@ -70,13 +70,26 @@ export function batterij(v: Invoer) {
   return { ...b, geladen, geleverd, pIn27, pIn26, zon2027, zon2026, dyn, perJaar, terugverdientijd, levensduur, saldoLevensduur, terugverdiend: terugverdientijd <= levensduur };
 }
 
-/** Wat het einde van salderen kost, zonder batterij : waarde van de teruglevering in 2026 en in 2027. */
-export function salderen(v: Pick<Invoer, 'verbruik' | 'panelen' | 'opbrengstPaneel' | 'zelfverbruik' | 'netto' | 'kaalExcl'>) {
+/** Terugleverkosten 2026 in € per jaar voor een teruglevering van `kwh` : per kWh, of de schaal waarin die valt. */
+export function kosten2026(l: Leverancier, kwh: number) {
+  if (!l.staffel2026) return kwh * (l.kosten2026 ?? 0);
+  const { per, schalen } = l.staffel2026;
+  const bedrag = (schalen.find(([tot]) => kwh <= tot) ?? schalen[schalen.length - 1])[1];
+  return bedrag * (per === 'dag' ? 365 : 1);
+}
+
+/** Wat het einde van salderen kost, zonder batterij : waarde van de teruglevering in 2026 en in 2027.
+ *  2026 (audit 2026-12-10) : gesaldeerd tegen de all-in prijs, de rest tegen de vergoeding 2026 van de leverancier,
+ *  min zijn terugleverkosten 2026 over ALLE teruglevering (ook de gesaldeerde). Zonder gekozen leverancier : gemiddelde. */
+export function salderen(v: Pick<Invoer, 'verbruik' | 'panelen' | 'opbrengstPaneel' | 'zelfverbruik' | 'netto' | 'kaalExcl'> & { leveranciers2026?: Leverancier[] }) {
   const b = zonnebalans(v);
   const gesaldeerd = Math.min(b.overschot, b.tekort);
-  const waarde2026 = gesaldeerd * allIn('2026', v.kaalExcl) + (b.overschot - gesaldeerd) * v.netto;
+  const lijst = v.leveranciers2026 ?? P.leveranciers;
+  const vergoeding2026 = lijst.reduce((s, l) => s + l.vergoeding2026, 0) / lijst.length;
+  const kosten = lijst.reduce((s, l) => s + kosten2026(l, b.overschot), 0) / lijst.length;
+  const waarde2026 = gesaldeerd * allIn('2026', v.kaalExcl) + (b.overschot - gesaldeerd) * vergoeding2026 - kosten;
   const waarde2027 = b.overschot * v.netto;
-  return { ...b, gesaldeerd, waarde2026, waarde2027, verschil: waarde2027 - waarde2026 };
+  return { ...b, gesaldeerd, vergoeding2026, kosten2026: kosten, waarde2026, waarde2027, verschil: waarde2027 - waarde2026 };
 }
 
 /** Kosten per geleverde kWh over de levensduur van een batterij (vergelijken op specificaties). */
