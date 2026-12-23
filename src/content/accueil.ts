@@ -30,7 +30,7 @@ export const HOME: Record<'nl' | 'en', Home> = {
       { q: 'Heeft een thuisbatterij in 2026 al zin?', a: `Nauwelijks. In 2026 saldeert u nog: teruggeleverde stroom wordt weggestreept tegen afgenomen stroom tegen de volle prijs. Een batterij verliest dan alleen wat er bij laden en ontladen weglekt, in ons voorbeeld ongeveer ${h.eur(-r.zon2026)} per jaar. Pas vanaf 1 januari 2027 levert opslaan iets op.` },
       { q: 'Krijg ik subsidie op een thuisbatterij?', a: 'Er is geen subsidie van het Rijk, schrijft Milieu Centraal. Sommige provincies of gemeenten hadden tijdelijke regelingen; vraag het na bij uw gemeente. Btw terugvragen kan alleen als u met de batterij als ondernemer stroom inkoopt en verkoopt, met een dynamisch contract en een energiebeheersysteem, volgens de Belastingdienst.' },
       { q: 'Welke capaciteit past bij mijn huis?', a: `Een batterij die groter is dan wat u na zonsondergang verbruikt, staat een deel van het jaar half leeg. Milieu Centraal noemt ${h.num(h.P.batterij.mc_capaciteit)} kWh als gangbare maat. Op de pagina over 10 kWh ziet u in een tabel hoe de opbrengst per extra kWh afvlakt.` },
-      { q: 'Wat verandert er aan de energiebelasting in 2027?', a: `Volgens de gecorrigeerde sleuteltabel van het Belastingplan 2027 gaat de energiebelasting op stroom van ${h.ct(h.P.eb['2026'].tarief_excl)} naar ${h.ct(h.P.eb['2027'].tarief_excl)} per kWh, zonder btw. De Tweede Kamer stemde in november 2026 in; de Eerste Kamer moet nog stemmen. Een lagere belasting maakt elke zelf gebruikte kWh iets minder waard.` },
+      { q: 'Wat verandert er aan de energiebelasting in 2027?', a: `Volgens de gecorrigeerde sleuteltabel van het Belastingplan 2027 gaat de energiebelasting op stroom van ${h.ct(h.P.eb['2026'].tarief_excl)} naar ${h.ct(h.P.eb['2027'].tarief_excl)} per kWh, zonder btw. De Tweede Kamer stemde in november 2026 in; de Eerste Kamer nam het Belastingplan 2027 op 15 december 2026 aan (Staatsblad 2026, 484). Een lagere belasting maakt elke zelf gebruikte kWh iets minder waard.` },
       { q: 'Wat als mijn leverancier niet in de lijst staat?', a: 'Kies in de rekenhulp « Ander contract » en vul het netto bedrag per kWh in: de vergoeding uit uw aanbod min de terugleverkosten. Vanaf 1 januari 2027 moet uw leverancier de terugleverkosten per kWh op de factuur zetten, zo staat in Staatscourant 2026, 28208.' },
     ]; },
     body: (h) => { const r = basis(h); return `<h2>Hoe we de thuisbatterij doorrekenen</h2>
@@ -51,7 +51,7 @@ ${h.table(['Onderdeel', '2026', '2027', 'Bron'], [
   ['All-in prijs per kWh (met btw)', h.ct(h.M.allIn('2026')), h.ct(h.M.allIn('2027')), 'berekend'],
   ['Salderen', 'ja', 'nee', h.src('stb2025', 'Staatsblad 2025, 17')],
   ['Minimale terugleververgoeding', '–', `${h.pct(h.P.salderen.min_vergoeding_aandeel)} van kaal`, h.src('stb2025', 'art. 2.34 lid 9 Energiewet')],
-], 'Het tarief 2027 komt uit het Belastingplan 2027; de Eerste Kamer moet het nog aannemen', ['l', 'r', 'r', 'l'])}
+], 'Het tarief 2027 komt uit de sleuteltabel van het Belastingplan 2027, dat de Eerste Kamer op 15 december 2026 heeft aangenomen', ['l', 'r', 'r', 'l'])}
 <p>De vermindering energiebelasting is een vast bedrag per aansluiting: ze verandert niet als u een batterij neemt, dus ze speelt in de rekensom geen rol. De kale prijs nemen we gelijk voor beide jaren, omdat niemand de prijs van 2027 kent; in de rekenhulp past u hem aan onder « andere gegevens ».</p>
 <h2>Voorbeelden</h2>
 <p>Vier huishoudens, gerekend met de gemiddelde netto vergoeding van ${h.ct(h.M.gemiddeldNetto())} per kWh en een vast of variabel contract:</p>
@@ -69,7 +69,7 @@ ${h.table(['Huishouden', 'Verbruik', 'Panelen', 'Batterij', 'Prijs', 'Per jaar',
 <li>Reken eerst zonder subsidie en zonder btw-teruggave: die gelden maar in uitzonderlijke gevallen.</li>
 </ol>
 <h2>Wat we niet weten, en zeggen</h2>
-<p>De tarieven van leveranciers zonder gepubliceerd 2027-bedrag laten we weg; zodra ze hun tariefblad publiceren, nemen we ze op. Het tarief van de energiebelasting voor 2027 is nog een wetsvoorstel. Rendement, levensduur en het aantal cycli per jaar zijn aannames, geen officiële cijfers: ze staan als zodanig in de ${h.a('method', 'methode')} en u kunt ze in de rekenhulp veranderen. De netbeheerder rekent in 2027 nog geen tarief per teruggeleverde kWh voor huishoudens; de ACM werkt aan tijdsafhankelijke nettarieven vanaf 2029 (${h.src('acmTijd', 'voorstel van de ACM')}). Die kunnen een batterij later meer waard maken.</p>`; },
+<p>De tarieven van leveranciers zonder gepubliceerd 2027-bedrag laten we weg; zodra ze hun tariefblad publiceren, nemen we ze op. Het tarief van de energiebelasting voor 2027 komt uit de sleuteltabel van het Belastingplan 2027, dat de Eerste Kamer op 15 december 2026 heeft aangenomen; de Belastingdienst had zijn tabel voor 2027 op 23 december 2026 nog niet gepubliceerd. Rendement, levensduur en het aantal cycli per jaar zijn aannames, geen officiële cijfers: ze staan als zodanig in de ${h.a('method', 'methode')} en u kunt ze in de rekenhulp veranderen. De netbeheerder rekent in 2027 nog geen tarief per teruggeleverde kWh voor huishoudens; de ACM werkt aan tijdsafhankelijke nettarieven vanaf 2029 (${h.src('acmTijd', 'voorstel van de ACM')}). Die kunnen een batterij later meer waard maken.</p>`; },
   },
   en: {
     title: 'Home Battery Netherlands 2027: Payback Without Net Metering',
@@ -83,7 +83,7 @@ ${h.table(['Huishouden', 'Verbruik', 'Panelen', 'Batterij', 'Prijs', 'Per jaar',
       { q: 'Does a battery make sense in 2026?', a: `Hardly. In 2026 you still net: exported power is offset against imported power at the full price. A battery then only loses what leaks away when charging and discharging, about ${h.eur(-r.zon2026)} a year in our example. Storing starts to pay only from 1 January 2027.` },
       { q: 'Is there a subsidy for a home battery?', a: 'There is no national subsidy, according to Milieu Centraal. Some provinces or towns ran temporary schemes, so ask your municipality. Reclaiming VAT is only possible if you buy and sell power with the battery as a business, with a dynamic contract and an energy management system, according to the Dutch Tax Administration.' },
       { q: 'Which battery size suits my home?', a: `A battery bigger than what you use after sunset sits half empty part of the year. Milieu Centraal mentions ${h.num(h.P.batterij.mc_capaciteit)} kWh as a common size. The 10 kWh page shows in a table how the gain per extra kWh flattens out.` },
-      { q: 'What changes in the Dutch energy tax in 2027?', a: `According to the corrected key table of the 2027 Tax Plan, energy tax on power goes from ${h.ct(h.P.eb['2026'].tarief_excl)} to ${h.ct(h.P.eb['2027'].tarief_excl)} per kWh before VAT. The lower house approved it in November 2026; the Senate has yet to vote. Lower tax makes each kWh you use yourself slightly less valuable.` },
+      { q: 'What changes in the Dutch energy tax in 2027?', a: `According to the corrected key table of the 2027 Tax Plan, energy tax on power goes from ${h.ct(h.P.eb['2026'].tarief_excl)} to ${h.ct(h.P.eb['2027'].tarief_excl)} per kWh before VAT. The lower house approved it in November 2026; the Senate adopted the 2027 Tax Plan on 15 December 2026 (Bulletin of Acts and Decrees 2026, 484). Lower tax makes each kWh you use yourself slightly less valuable.` },
       { q: 'My supplier is not in the list. What do I enter?', a: 'Choose « Other contract » in the calculator and enter the net figure per kWh: the feed-in tariff in your offer minus the feed-in costs. From 1 January 2027 suppliers must show feed-in costs per kWh on the bill, under Government Gazette 2026, 28208.' },
     ]; },
     body: (h) => { const r = basis(h); return `<h2>How we work out a home battery in the Netherlands</h2>
@@ -104,7 +104,7 @@ ${h.table(['Item', '2026', '2027', 'Source'], [
   ['All-in price per kWh (with VAT)', h.ct(h.M.allIn('2026')), h.ct(h.M.allIn('2027')), 'calculated'],
   ['Net metering', 'yes', 'no', h.src('stb2025', 'Bulletin of Acts 2025, 17')],
   ['Minimum feed-in tariff', '–', `${h.pct(h.P.salderen.min_vergoeding_aandeel)} of bare price`, h.src('stb2025', 'art. 2.34(9) Energy Act')],
-], 'The 2027 rate comes from the 2027 Tax Plan; the Senate has yet to adopt it', ['l', 'r', 'r', 'l'])}
+], 'The 2027 rate comes from the key table of the 2027 Tax Plan, which the Senate adopted on 15 December 2026', ['l', 'r', 'r', 'l'])}
 <p>The energy tax reduction is a fixed amount per connection: it does not change if you add a battery, so it plays no part in the sums. We keep the bare price the same for both years because nobody knows the 2027 price; you can change it in the calculator under « other figures ».</p>
 <h2>Examples</h2>
 <p>Four households, worked out with the average net feed-in tariff of ${h.ct(h.M.gemiddeldNetto())} per kWh on a fixed or variable contract:</p>
@@ -122,6 +122,6 @@ ${h.table(['Household', 'Use', 'Panels', 'Battery', 'Price', 'Per year', 'Pays b
 <li>Work it out first without subsidy and without a VAT refund: both apply only in exceptional cases.</li>
 </ol>
 <h2>What we do not know, and say so</h2>
-<p>We leave out suppliers that have not published a 2027 figure; once they publish their tariff sheet, we add them. The 2027 energy tax rate is still a bill. Efficiency, lifetime and cycles per year are assumptions, not official figures: they are labelled as such in the ${h.a('method', 'method')} and you can change them in the calculator. Grid operators do not charge households per exported kWh in 2027; the regulator ACM is working on time-of-use network tariffs from 2029 (${h.src('acmTijd', 'ACM proposal')}). Those could make a battery worth more later.</p>`; },
+<p>We leave out suppliers that have not published a 2027 figure; once they publish their tariff sheet, we add them. The 2027 energy tax rate comes from the key table of the 2027 Tax Plan, which the Senate adopted on 15 December 2026; on 23 December 2026 the Tax Administration had not yet published its 2027 table. Efficiency, lifetime and cycles per year are assumptions, not official figures: they are labelled as such in the ${h.a('method', 'method')} and you can change them in the calculator. Grid operators do not charge households per exported kWh in 2027; the regulator ACM is working on time-of-use network tariffs from 2029 (${h.src('acmTijd', 'ACM proposal')}). Those could make a battery worth more later.</p>`; },
   },
 };

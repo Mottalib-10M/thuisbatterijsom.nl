@@ -5,10 +5,10 @@ import { P } from './params';
 const basis = { verbruik: 2430, panelen: 10, capaciteit: 5, prijs: 5000, netto: gemiddeldNetto() };
 
 describe('parameters (audit §17.4)', () => {
-  it('energiebelasting 2026 = Belastingdienst, 2027 = sleuteltabel (wetsvoorstel)', () => {
+  it('energiebelasting 2026 = Belastingdienst, 2027 = sleuteltabel (Belastingplan aangenomen 15-12-2026)', () => {
     expect(P.eb['2026'].tarief_excl).toBe(0.09161);
     expect(P.eb['2027'].tarief_excl).toBe(0.088);
-    expect(P.eb['2027'].status).toBe('wetsvoorstel');
+    expect(P.eb['2027'].status).toBe('sleuteltabel');
   });
   it('all-in prijs = (kaal + EB) × 1,21', () => {
     expect(allIn('2026')).toBeCloseTo((0.1405 + 0.09161) * 1.21, 6);

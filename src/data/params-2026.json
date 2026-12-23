@@ -15,7 +15,7 @@
     "2027": {
       "tarief_excl": 0.088,
       "vermindering_excl": 519.58,
-      "status": "wetsvoorstel",
+      "status": "sleuteltabel",
       "source": "sleuteltabel2027"
     }
   },
@@ -535,8 +535,8 @@
     "eersteKamer": {
       "url": "https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027",
       "label": {
-        "nl": "Eerste Kamer: Belastingplan 2027 (37 022), stand van behandeling",
-        "en": "Senate: Tax Plan 2027 (37 022), progress"
+        "nl": "Eerste Kamer: Belastingplan 2027 (37 022), aangenomen op 15 december 2026",
+        "en": "Senate: Tax Plan 2027 (37 022), adopted on 15 December 2026"
       }
     },
     "btwBatterij": {
