@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { batterij, salderen, allIn, gemiddeldNetto, nettoTerug, kostenPerKwh, zonnebalans, kosten2026 } from './batterij';
 import { P } from './params';
 
@@ -19,6 +19,17 @@ describe('parameters (audit §17.4)', () => {
   });
   it('Milieu Centraal : 10 panelen ≈ 3.800 kWh', () => {
     expect(zonnebalans({ verbruik: 2430, panelen: 10 }).productie).toBe(3800);
+  });
+});
+
+describe('zinnen met twee vormen (einde salderen)', () => {
+  it('kiezen hun tijd op de bouwdatum, gelijk aan P.salderen.einde', async () => {
+    expect(P.salderen.einde).toBe('2027-01-01');
+    for (const [dag, na] of [['2026-12-31', false], ['2027-01-01', true]] as const) {
+      vi.stubEnv('DATE_SIMULEE', dag); vi.resetModules();
+      expect((await import('../today')).NA_SALDEREN, dag).toBe(na);
+    }
+    vi.unstubAllEnvs();
   });
 });
 

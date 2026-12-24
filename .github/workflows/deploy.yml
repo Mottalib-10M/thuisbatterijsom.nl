@@ -9,6 +9,11 @@ on:
     workflows: [update-data]
     types: [completed]
   workflow_dispatch:
+  # Herbouw op 1 januari 2027 (00:10 en 07:30 in Amsterdam) : de zinnen over het einde van salderen
+  # (NA_SALDEREN in src/lib/today.ts) gaan dan vanzelf naar de verleden tijd.
+  schedule:
+    - cron: '10 23 31 12 *'
+    - cron: '30 6 1 1 *'
 
 permissions:
   contents: read

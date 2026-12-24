@@ -6,6 +6,7 @@ import { route } from '../../i18n/routes';
 import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
 import { displayDate } from '../../lib/format';
 import { P } from '../../lib/engine/params';
+import { NA_SALDEREN } from '../../lib/today';
 const lang = 'nl';
 ---
 <PageLayout title="Thuisbatterijsom: wie de onafhankelijke rekenhulp maakt" description="Wie Thuisbatterijsom uitgeeft, waarom er een neutrale rekenhulp voor de thuisbatterij na salderen is, waar de bedragen vandaan komen en hoe u een fout meldt." lang={lang} noindex={false} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: lang === 'nl' ? 'Start' : 'Home', path: route('home', lang) }, { name: 'Over ons', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Over ons' }]}>
@@ -14,7 +15,7 @@ const lang = 'nl';
   </header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
-    <p>Thuisbatterijsom wordt uitgegeven door Radif Partners. De site beantwoordt de vraag die veel huishoudens met zonnepanelen zich stellen nu het salderen op 1 januari 2027 stopt: verdient een thuisbatterij zich bij mij terug, en zo niet, wat mag hij dan kosten?</p>
+    <p>Thuisbatterijsom wordt uitgegeven door Radif Partners. De site beantwoordt de vraag die veel huishoudens met zonnepanelen zich stellen {NA_SALDEREN ? 'nu het salderen op 1 januari 2027 is gestopt' : 'nu het salderen op 1 januari 2027 stopt'}: verdient een thuisbatterij zich bij mij terug, en zo niet, wat mag hij dan kosten?</p>
 <h2>Waarom deze site er is</h2><p>Wie die vraag zoekt, vindt vooral leveranciers en winkels die hun eigen batterij of contract verkopen, en artikelen met terugverdientijden van vijf tot meer dan twintig jaar, zonder te zeggen voor welk huishouden. Geen enkele rekenhulp die we vonden vroeg naar de terugleverkosten van uw leverancier, terwijl die na 2027 het verschil maken. Wij verzamelen de gepubliceerde tarieven, met datum en bron, en rekenen ze voor uw huis door.</p>
 <h2>Waar de getallen vandaan komen</h2><p>De regels uit het Staatsblad en de Staatscourant, de energiebelasting van de Belastingdienst en het Belastingplan 2027, de stroomprijs van het CBS, de opbrengst van panelen van Milieu Centraal, de prijzen van batterijen van de Consumentenbond, de tarieven van de leveranciers van hun eigen tariefbladen. Gelezen op {displayDate(P.retrieved_at, LANG_TAGS[lang])}; de rekensom staat in de <a href={route('method', lang)}>methode</a>.</p>
 <h2>Wat we niet zijn</h2><p>Radif Partners is geen energieleverancier, geen installateur, geen vergelijkingssite en geen overheid. We verkopen geen batterij en geen contract, geven geen gegevens door en krijgen geen provisie.</p>

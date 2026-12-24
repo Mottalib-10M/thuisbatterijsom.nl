@@ -12,6 +12,7 @@ import { Shell, Head, Rows, Note, EtapeSuivante } from '../calc/kit';
 import { annoncerSaisie } from '../../lib/mini-etat';
 import { batterij, maxPrijs } from '../../lib/engine/batterij';
 import { P } from '../../lib/engine/params';
+import { NA_SALDEREN } from '../../lib/today';
 import { readParams, num, str, updateURL } from '../../lib/url-state';
 import { T, eur, ecart, kwh, ct, jaren, leverancierOpties, nettoVan, type L, type Liens } from './common';
 
@@ -61,7 +62,10 @@ export default function BatterijTool({ lang: l, id, methodHref, liens = {}, modu
     : r.geladen >= r.overschot - 0.5 ? T(l, 'meer kan niet: dat is uw hele zonne-overschot', 'that is your whole solar surplus')
     : T(l, "meer kan niet: dat is wat u 's avonds en 's nachts nog inkoopt", 'that is what you still buy in the evening and at night');
   const opgeslagen = T(l, `De batterij slaat ${kwh(r.geladen, l)} zonnestroom per jaar op; ${grens.replace('de batterij is', 'hij is')}.`, `The battery stores ${kwh(r.geladen, l)} of solar power a year; ${grens.replace('the battery is', 'it is')}.`);
-  const haast = T(l, 'Haast is niet nodig: tot 1 januari 2027 saldeert u nog. Tot die tijd levert een batterij bijna niets op.', 'No need to hurry: until 1 January 2027 you still net-meter. Until then a battery earns almost nothing.');
+  // Bouwdatum, niet de klok van de bezoeker : zelfde tekst bij de build en na hydratatie (deploy.yml bouwt op 1 januari opnieuw).
+  const haast = NA_SALDEREN
+    ? T(l, 'Sinds 1 januari 2027 saldeert u niet meer: wat u opslaat in plaats van teruglevert, telt nu mee.', 'Since 1 January 2027 you no longer net-meter: what you store instead of exporting now counts.')
+    : T(l, 'Haast is niet nodig: tot 1 januari 2027 saldeert u nog. Tot die tijd levert een batterij bijna niets op.', 'No need to hurry: until 1 January 2027 you still net-meter. Until then a battery earns almost nothing.');
   const form = (
     <>
       <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">

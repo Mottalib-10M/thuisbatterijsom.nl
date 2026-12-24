@@ -6,6 +6,7 @@ import { route } from '../../i18n/routes';
 import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
 import { displayDate } from '../../lib/format';
 import { P } from '../../lib/engine/params';
+import { NA_SALDEREN } from '../../lib/today';
 const lang = 'en';
 ---
 <PageLayout title="Thuisbatterijsom: who makes the independent calculator" description="Who publishes Thuisbatterijsom, why there is a neutral Dutch home battery calculator after net metering, where the figures come from, how to report errors." lang={lang} noindex={false} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: lang === 'nl' ? 'Start' : 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
@@ -14,7 +15,7 @@ const lang = 'en';
   </header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
-    <p>Thuisbatterijsom is published by Radif Partners. The site answers the question many Dutch households with solar panels ask now that net metering ends on 1 January 2027: will a home battery pay back in my home, and if not, what may it cost?</p>
+    <p>Thuisbatterijsom is published by Radif Partners. The site answers the question many Dutch households with solar panels ask {NA_SALDEREN ? 'now that net metering ended on 1 January 2027' : 'now that net metering ends on 1 January 2027'}: will a home battery pay back in my home, and if not, what may it cost?</p>
 <h2>Why this site exists</h2><p>Search for that question and you mostly find suppliers and shops selling their own battery or contract, and articles quoting paybacks from five to over twenty years without saying for which household. None of the calculators we found asked for your supplier's feed-in costs, yet after 2027 they make the difference. We collect the published tariffs, with date and source, and work them out for your home.</p>
 <h2>Where the figures come from</h2><p>Rules from the Dutch Bulletin of Acts and Government Gazette, energy tax from the Tax Administration and the 2027 Tax Plan, power prices from Statistics Netherlands, panel yields from Milieu Centraal, battery prices from the Consumentenbond, supplier tariffs from their own tariff sheets. Read on {displayDate(P.retrieved_at, LANG_TAGS[lang])}; the sums are in the <a href={route('method', lang)}>method</a>.</p>
 <h2>What we are not</h2><p>Radif Partners is not an energy supplier, an installer, a comparison site or a government body. We sell no battery and no contract, pass on no data and take no commission.</p>
